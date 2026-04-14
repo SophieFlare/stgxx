@@ -8,8 +8,9 @@ const ITSupport = () => {
   return (
     <div><Navbar/>
     <Hero/>
-      <About />
-      <NetworkMap /></div>
+    
+      <NetworkMap />
+        <About /></div>
   )
 }
 

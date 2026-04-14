@@ -1,79 +1,162 @@
 import React from "react";
 
+const nodes = [
+  { img: "/assets/cat.gif", label: "CLIENT_DEVICE", info: "User Layer | OS Active" },
+  { img: "/assets/router.jpg", label: "ROUTER_GATEWAY", info: "Network Layer | Packet Routing" },
+  { img: "/assets/silknet_logo.png", label: "ISP_NODE", info: "ISP Connection | WAN Active" },
+  { img: "/assets/earth.mp4", label: "INTERNET_CORE", info: "Backbone Network | Global Routing" },
+  { img: "/assets/cat.gif", label: "CLIENT_DEVICE", info: "User Layer | OS Active" },
+];
+
 export default function NetworkMap() {
   return (
-<div
-  className="relative w-full h-screen flex items-center justify-center overflow-hidden bg-black bg-no-repeat bg-center"
-  style={{
-    backgroundImage: "url('/assets/world.gif')",
-    backgroundSize: "40%",
-  }}
->
-      {/* NODES */}
+    <div className="relative w-full h-[300vh] bg-black text-red-500 overflow-hidden">
 
-      <div className="absolute top-10 text-center">
-        <div className="text-4xl">🌍</div>
-        <p className="text-red-500">INTERNET</p>
+      {/* LEFT SYSTEM MAP */}
+      <div className="absolute left-0 top-0 w-[60%] pl-16">
+
+        <div className="flex flex-col gap-24 relative">
+
+          {nodes.map((n, i) => (
+            <Node key={i} {...n} />
+          ))}
+
+        </div>
+
       </div>
 
-      <div className="absolute top-40 text-center">
-        <div className="text-3xl">🌐</div>
-        <p className="text-gray-300">ISP</p>
+      {/* CENTER LINE (NOW PERFECTLY ALIGNED) */}
+      <div className="absolute left-[11%] top-0 h-full w-[2px]">
+        <div className="relative h-full">
+
+          {/* BACKBONE */}
+          <div className="absolute left-0 top-0 w-[2px] h-full bg-red-500/20" />
+
+       {/* CENTER LINE (MORE GLOW DOTS) */}
+<div className="absolute left-[20%] top-0 h-full w-[2px]">
+  <div className="relative h-full">
+
+    {/* BACKBONE */}
+    <div className="absolute left-0 top-0 w-[2px] h-full bg-red-500/20" />
+
+    {/* GLOW DOTS */}
+    <div className="absolute top-[60px] left-[-3px] w-2 h-2 bg-red-500 rounded-full shadow-[0_0_12px_red]" />
+    <div className="absolute top-[120px] left-[-3px] w-1.5 h-1.5 bg-red-500 rounded-full shadow-[0_0_10px_red]" />
+    <div className="absolute top-[180px] left-[-3px] w-2 h-2 bg-red-500 rounded-full shadow-[0_0_14px_red]" />
+
+    <div className="absolute top-[260px] left-[-3px] w-1.5 h-1.5 bg-red-500 rounded-full shadow-[0_0_10px_red]" />
+    <div className="absolute top-[320px] left-[-3px] w-2 h-2 bg-red-500 rounded-full shadow-[0_0_16px_red]" />
+
+    <div className="absolute top-[400px] left-[-3px] w-1.5 h-1.5 bg-red-500 rounded-full shadow-[0_0_10px_red]" />
+    <div className="absolute top-[460px] left-[-3px] w-2 h-2 bg-red-500 rounded-full shadow-[0_0_14px_red]" />
+
+    <div className="absolute top-[540px] left-[-3px] w-1.5 h-1.5 bg-red-500 rounded-full shadow-[0_0_10px_red]" />
+    <div className="absolute top-[600px] left-[-3px] w-2 h-2 bg-red-500 rounded-full shadow-[0_0_16px_red]" />
+
+    <div className="absolute top-[680px] left-[-3px] w-1.5 h-1.5 bg-red-500 rounded-full shadow-[0_0_10px_red]" />
+    <div className="absolute top-[740px] left-[-3px] w-2 h-2 bg-red-500 rounded-full shadow-[0_0_14px_red]" />
+
+    <div className="absolute top-[820px] left-[-3px] w-1.5 h-1.5 bg-red-500 rounded-full shadow-[0_0_10px_red]" />
+    <div className="absolute top-[880px] left-[-3px] w-2 h-2 bg-red-500 rounded-full shadow-[0_0_16px_red]" />
+
+    <div className="absolute top-[960px] left-[-3px] w-1.5 h-1.5 bg-red-500 rounded-full shadow-[0_0_10px_red]" />
+    <div className="absolute top-[1020px] left-[-3px] w-2 h-2 bg-red-500 rounded-full shadow-[0_0_14px_red]" />
+
+    <div className="absolute top-[1100px] left-[-3px] w-1.5 h-1.5 bg-red-500 rounded-full shadow-[0_0_10px_red]" />
+    <div className="absolute top-[1180px] left-[-3px] w-2 h-2 bg-red-500 rounded-full shadow-[0_0_16px_red]" />
+
+  </div>
+</div>
+        </div>
       </div>
 
-      <div className="absolute top-72 text-center">
-        <div className="text-3xl">📡</div>
-        <p className="text-gray-300">ROUTER</p>
+      {/* RIGHT PANEL */}
+      <div className="absolute right-10 top-20 w-[30%] font-mono text-xs space-y-4">
+        <Terminal />
+        <SystemStatus />
       </div>
-
-      <div className="absolute bottom-60 left-1/3 text-center">
-        <div className="text-3xl">💻</div>
-        <p className="text-gray-300">PC</p>
-      </div>
-
-      <div className="absolute bottom-60 right-1/3 text-center">
-        <div className="text-3xl">📱</div>
-        <p className="text-gray-300">DEVICE</p>
-      </div>
-
-      {/* CONNECTION LINES */}
-      <svg className="absolute w-full h-full">
-
-        <line x1="50%" y1="15%" x2="50%" y2="30%" stroke="red" strokeWidth="2" />
-        <line x1="50%" y1="30%" x2="50%" y2="50%" stroke="red" strokeWidth="2" />
-        <line x1="50%" y1="50%" x2="30%" y2="75%" stroke="red" strokeWidth="2" />
-        <line x1="50%" y1="50%" x2="70%" y2="75%" stroke="red" strokeWidth="2" />
-
-        {/* 🔥 PACKET ANIMATION 1 (World → ISP) */}
-        <circle r="4" fill="lime">
-          <animateMotion dur="2s" repeatCount="indefinite">
-            <path d="M 50 15 L 50 30" />
-          </animateMotion>
-        </circle>
-
-        {/* ISP → Router */}
-        <circle r="4" fill="lime">
-          <animateMotion dur="2s" repeatCount="indefinite">
-            <path d="M 50 30 L 50 50" />
-          </animateMotion>
-        </circle>
-
-        {/* Router → PC */}
-        <circle r="4" fill="lime">
-          <animateMotion dur="2.5s" repeatCount="indefinite">
-            <path d="M 50 50 L 30 75" />
-          </animateMotion>
-        </circle>
-
-        {/* Router → Phone */}
-        <circle r="4" fill="lime">
-          <animateMotion dur="2.5s" repeatCount="indefinite">
-            <path d="M 50 50 L 70 75" />
-          </animateMotion>
-        </circle>
-
-      </svg>
 
     </div>
   );
+}
+
+/* NODE */
+function Node({ img, label, info }) {
+  return (
+    <div className="flex items-center gap-6 h-[240px]">
+
+      <img
+        src={img}
+        className="h-[160px] w-[200px] object-cover rounded-md border border-red-500/20"
+      />
+
+      <div className="node-text">
+        {label}
+        <div className="text-[10px] opacity-70">{info}</div>
+      </div>
+
+    </div>
+  );
+}
+
+/* TERMINAL */
+function Terminal() {
+  return (
+    <div className="p-4 border border-red-500/30 bg-red-500/5 font-mono text-red-400">
+      <div className="mb-2">SYSTEM_TERMINAL</div>
+      <pre className="text-[11px]">
+{`> ipconfig
+IPv4: 192.168.1.24
+
+> ping google.com
+STATUS: SUCCESS
+
+> tracert isp
+HOPS: 12 NODES
+
+> dns lookup
+8.8.8.8 ACTIVE`}
+      </pre>
+    </div>
+  );
+}
+
+/* STATUS */
+function SystemStatus() {
+  return (
+    <div className="border border-red-500/30 p-3 bg-red-500/5 text-red-400">
+      <div>NETWORK STATUS</div>
+      <div>✓ DHCP ACTIVE</div>
+      <div>✓ DNS RESOLVING</div>
+      <div>✓ ROUTING STABLE</div>
+      <div>✓ LATENCY: LOW</div>
+    </div>
+  );
+}
+
+/* STYLE */
+const style = `
+.node-text {
+  font-family: monospace;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: rgba(255, 0, 0, 0.85);
+  text-transform: uppercase;
+  text-shadow: 0 0 8px rgba(255,0,0,0.5);
+  padding: 6px 10px;
+  border-left: 2px solid rgba(255,0,0,0.4);
+  background: rgba(255,0,0,0.03);
+  white-space: nowrap;
+}
+
+.node-text::before {
+  content: ">> ";
+  color: rgba(255, 0, 0, 0.6);
+}
+`;
+
+if (typeof document !== "undefined") {
+  const styleTag = document.createElement("style");
+  styleTag.innerHTML = style;
+  document.head.appendChild(styleTag);
 }

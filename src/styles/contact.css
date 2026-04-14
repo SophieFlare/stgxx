@@ -1,122 +1,237 @@
-/* Purple neon glitch noise */
-.contact-noise {
-  position: absolute;
-  inset: 0;
-  background: url("https://grainy-gradients.vercel.app/noise.svg");
-  opacity: 0.12;
-  mix-blend-overlay;
-  pointer-events: none;
+@import url('https://fonts.googleapis.com/css2?family=UnifrakturCook:wght@700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "Plain Germanica";
+  src: url("../fonts/Plain Germanica.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
 }
 
-/* Scanline effect */
-.contact-scan {
+/* =========================
+   BASE THEME (BLACK + RED)
+========================= */
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #000000; /* pure black */
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  color: #ff2a2a;
+}
+
+/* dark red fog layer */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: rgba(30, 0, 0, 0.65);
+  backdrop-filter: blur(6px);
+  z-index: -1;
+}
+
+/* disable selection */
+body, *, *::before, *::after {
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -moz-user-select: none !important;
+  -ms-user-select: none !important;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "JetBrains Mono", monospace;
+  scroll-behavior: smooth;
+  color-scheme: dark;
+  color: #ff3b3b;
+}
+
+/* =========================
+   TERMINAL THEME FIX
+========================= */
+
+.bg-terminal {
+  @apply bg-black text-red-500 font-mono overflow-hidden;
+}
+
+.terminal-text {
+  color: #ff4d4d;
+  animation: flicker 1.5s infinite;
+}
+
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* =========================
+   GRADIENT TEXT → RED ONLY
+========================= */
+
+.red-text-gradient {
+  background: linear-gradient(to top, #ff0000, #ff4d4d);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.pink-text-gradient,
+.red-pink-text-gradient {
+  background: linear-gradient(to top, #ff1a1a, #ff6666);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* =========================
+   LOADER
+========================= */
+
+.canvas-loader {
+  font-size: 10px;
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  position: relative;
+  text-indent: -9999em;
+  animation: spin 1.1s infinite ease;
+}
+
+@keyframes spin {
+  0%, 100% {
+    box-shadow: 0 -2.6em 0 #ff0000;
+  }
+  50% {
+    box-shadow: 0 2.6em 0 #ff4d4d;
+  }
+}
+
+/* =========================
+   TERMINAL FRAME (RED GLOW)
+========================= */
+
+.terminal-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(60, 0, 0, 0.85);
+  z-index: 0;
+}
+
+/* scanlines */
+.terminal-overlay::before {
+  content: "";
   position: absolute;
   inset: 0;
   background: repeating-linear-gradient(
     to bottom,
-    rgba(255, 255, 255, 0.02) 0px,
-    rgba(255, 255, 255, 0.02) 1px,
-    transparent 2px,
-    transparent 4px
+    rgba(255, 0, 0, 0.05) 0px,
+    rgba(255, 0, 0, 0.05) 1px,
+    transparent 3px,
+    transparent 6px
   );
-  opacity: 0.2;
-  pointer-events: none;
+  animation: scan 6s linear infinite;
 }
 
-/* Gothic panel edge glow */
-.gothic-panel {
-  box-shadow: 0 0 25px #bb86fc55, inset 0 0 20px #5e1e7c55;
-}
-
-/* Glitch heading typing effect */
-.contact-heading {
-  font-size: 3rem;
-  font-weight: 700;
-  color: #e7cfff;
-  font-family: "Share Tech Mono", monospace;
-  text-shadow: 0 0 10px #bb86fc, 0 0 25px #9b6aff;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.cursor {
-  animation: blink 0.9s infinite steps(2);
-}
-@keyframes blink {
-  50% { opacity: 0; }
-}
-
-/* Labels */
-.contact-label {
-  position: relative;
-  font-family: "Share Tech Mono", monospace;
-  color: #bb86fc;
-  font-size: 0.9rem;
-  letter-spacing: 2px;
-}
-.label-glitch {
+/* noise glow */
+.terminal-overlay::after {
+  content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  color: #ff00ff44;
-  text-shadow: -2px 0 #8a2be2, 2px 0 #ff00ff;
-  opacity: 0;
-  pointer-events: none;
-  animation: labelGlitch 2s infinite;
-}
-@keyframes labelGlitch {
-  0%, 97%, 100% { opacity: 0; }
-  50% { opacity: 0.4; transform: translate(1px); }
+  inset: 0;
+  background: rgba(255, 0, 0, 0.08);
+  animation: flicker 2s infinite;
 }
 
-/* Inputs */
-.contact-input {
-  background: #190024;
-  padding: 12px 18px;
-  border-radius: 8px;
-  border: 1px solid #bb86fc55;
-  color: #eab8ff;
-  outline: none;
-  transition: 0.25s;
-  font-family: "Share Tech Mono", monospace;
+/* scan animation */
+@keyframes scan {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(5px); }
 }
 
-.contact-input:hover {
-  box-shadow: 0 0 15px #bb86fc55;
+/* =========================
+   HEADINGS GLOW (RED ONLY)
+========================= */
+
+.glow-heading {
+  text-shadow:
+    0 0 5px #ff1a1a,
+    0 0 15px #ff0000,
+    0 0 25px #ff4d4d,
+    2px 2px 0 #000;
 }
 
-.contact-input:focus {
-  border-color: #bb86fc;
-  box-shadow: 0 0 25px #bb86fc, inset 0 0 10px #bb86fc55;
+/* =========================
+   BUTTONS (RED THEME)
+========================= */
+
+.game-launch-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  padding: 12px 20px;
+  border-radius: 50px;
+  border: 1px solid #ff0000;
+  background: #000;
+  color: #ff4d4d;
+  box-shadow: 0 0 10px #ff0000, 0 0 25px #ff1a1a inset;
+  cursor: pointer;
+  transition: 0.2s;
 }
 
-/* Button */
-.contact-btn {
-  padding: 12px 28px;
-  font-family: "Share Tech Mono", monospace;
-  background: #bb86fc22;
-  border: 1px solid #bb86fc66;
-  color: #bb86fc;
-  border-radius: 10px;
-  text-shadow: 0 0 15px #bb86fc;
-  transition: 0.25s;
-  letter-spacing: 3px;
-}
-.contact-btn:hover {
-  background: #bb86fc44;
-  box-shadow: 0 0 30px #bb86fc;
+.game-launch-btn:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 20px #ff0000, 0 0 35px #ff4d4d inset;
 }
 
-/* Glitch flash when sending */
-.glitch-flash {
+.game-fullscreen {
   position: fixed;
   inset: 0;
-  background: #bb86fc44;
-  mix-blend-mode: screen;
-  animation: flash 0.4s ease-out;
+  background: #000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.game-fullscreen .close-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  color: #ff4d4d;
+  border: 2px solid #ff0000;
+  background: transparent;
+  padding: 8px 12px;
+  border-radius: 8px;
+}
+
+.game-fullscreen .close-btn:hover {
+  background: rgba(255, 0, 0, 0.1);
+}
+
+/* =========================
+   IMAGE RULE
+========================= */
+
+img {
+  -webkit-user-drag: none;
   pointer-events: none;
 }
-@keyframes flash {
-  0% { opacity: 1; }
-  100% { opacity: 0; }
+
+/* =========================
+   REMOVE ALL OLD COLORS OVERRIDE
+========================= */
+
+/* force override any purple/pink/green */
+.text-purple-500,
+.text-pink-500,
+.text-green-500,
+.text-cyan-500 {
+  color: #ff3b3b !important;
 }

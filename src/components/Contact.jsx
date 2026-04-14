@@ -35,68 +35,76 @@ const Contact = () => {
       .then(
         () => {
           setLoading(false);
-          alert("✔ TRANSMISSION SUCCESS — Packet linked with Sophie_Flare.");
+          alert("✔ TRANSMISSION SUCCESS");
           setForm({ name: "", email: "", message: "" });
         },
         (err) => {
           setLoading(false);
-          console.error("EmailJS Error:", err);
-          alert("✖ FATAL ERROR — Packet Lost in the void.");
+          console.error(err);
+          alert("✖ TRANSMISSION FAILED");
         }
       );
   };
 
-  // Generate animated matrix lines
   const [matrixLinesTop, setMatrixLinesTop] = useState([]);
   const [matrixLinesBottom, setMatrixLinesBottom] = useState([]);
 
   useEffect(() => {
-    setMatrixLinesTop(Array.from({ length: 8 }, () => Math.random().toString(2).slice(2, 14)));
-    setMatrixLinesBottom(Array.from({ length: 8 }, () => Math.random().toString(2).slice(2, 14)));
-    const interval = setInterval(() => {
-      setMatrixLinesTop(Array.from({ length: 8 }, () => Math.random().toString(2).slice(2, 14)));
-      setMatrixLinesBottom(Array.from({ length: 8 }, () => Math.random().toString(2).slice(2, 14)));
-    }, 300);
+    const generate = () => {
+      setMatrixLinesTop(
+        Array.from({ length: 8 }, () =>
+          Math.random().toString(2).slice(2, 14)
+        )
+      );
+      setMatrixLinesBottom(
+        Array.from({ length: 8 }, () =>
+          Math.random().toString(2).slice(2, 14)
+        )
+      );
+    };
+
+    generate();
+    const interval = setInterval(generate, 300);
     return () => clearInterval(interval);
   }, []);
 
   return (
     <div className="relative flex flex-col xl:flex-row gap-6 overflow-hidden mt-4">
-      {/* Flash Glitch Effect */}
+      {/* FLASH EFFECT (RED ONLY) */}
       {flash && (
-        <div className="fixed inset-0 bg-purple-400/20 mix-blend-screen animate-ping pointer-events-none"></div>
+        <div className="fixed inset-0 bg-red-500/20 mix-blend-screen animate-ping pointer-events-none"></div>
       )}
 
-      {/* Terminal Form Panel */}
+      {/* LEFT PANEL */}
       <motion.div
         variants={slideIn("left", "tween", 0.2, 1)}
         className="
           w-full xl:w-[45%]
-          bg-[#0a0010] border border-[#915EFF55] rounded-xl
-          shadow-[0_0_10px_#915EFF] p-6
-          flex flex-col gap-4 relative
-          font-mono text-[#bb86fc]
+          bg-black border border-red-500
+          rounded-xl shadow-[0_0_15px_#ff0000]
+          p-6 flex flex-col gap-4 relative
+          font-mono text-red-400
           overflow-hidden
         "
       >
-        {/* Terminal Header */}
+        {/* HEADER */}
         <div className="flex justify-between items-center mb-2">
-          <span className="text-[#ffffff]">SOPHIE_TERMINAL.EXE</span>
-          <span className="text-xs text-[#915EFF] opacity-70">ONLINE</span>
+          <span className="text-white">CONTACT_TERMINAL.EXE</span>
+          <span className="text-xs text-red-500 opacity-70">ONLINE</span>
         </div>
 
-        {/* Matrix Top Strip */}
-        <div className="flex justify-between mb-3 text-xs text-[#915EFF]">
+        {/* MATRIX TOP */}
+        <div className="flex justify-between mb-3 text-xs text-red-500">
           {matrixLinesTop.map((line, i) => (
             <p key={i}>{line}</p>
           ))}
         </div>
 
-        {/* Form Fields */}
+        {/* FORM */}
         <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-4">
-          {/* USERNAME */}
+
           <div className="flex flex-col">
-            <label className="tracking-widest text-[#ffffff] text-xs mb-1">USER:</label>
+            <label className="text-white text-xs mb-1 tracking-widest">USER:</label>
             <input
               type="text"
               name="name"
@@ -104,33 +112,31 @@ const Contact = () => {
               onChange={handleChange}
               placeholder="enter_id..."
               className="
-                bg-[#190024] border border-[#915EFF33]
-                rounded-md px-3 py-2 text-[#bb86fc]
-                focus:outline-none focus:ring-2 focus:ring-[#915EFF]
+                bg-black border border-red-500
+                rounded-md px-3 py-2 text-red-400
+                focus:outline-none focus:ring-2 focus:ring-red-600
               "
             />
           </div>
 
-          {/* EMAIL */}
           <div className="flex flex-col">
-            <label className="tracking-widest text-[#ffffff] text-xs mb-1">EMAIL:</label>
+            <label className="text-white text-xs mb-1 tracking-widest">EMAIL:</label>
             <input
               type="email"
               name="email"
               value={form.email}
               onChange={handleChange}
-              placeholder="upload_contact@domain..."
+              placeholder="contact@domain..."
               className="
-                bg-[#190024] border border-[#915EFF33]
-                rounded-md px-3 py-2 text-[#bb86fc]
-                focus:outline-none focus:ring-2 focus:ring-[#915EFF]
+                bg-black border border-red-500
+                rounded-md px-3 py-2 text-red-400
+                focus:outline-none focus:ring-2 focus:ring-red-600
               "
             />
           </div>
 
-          {/* MESSAGE */}
           <div className="flex flex-col">
-            <label className="tracking-widest text-[#fefefe] text-xs mb-1">PAYLOAD:</label>
+            <label className="text-white text-xs mb-1 tracking-widest">MESSAGE:</label>
             <textarea
               rows={6}
               name="message"
@@ -138,27 +144,30 @@ const Contact = () => {
               onChange={handleChange}
               placeholder="type_packet_here..."
               className="
-                bg-[#190024] border border-[#915EFF33]
-                rounded-md px-3 py-2 text-[#bb86fc]
-                resize-none focus:outline-none focus:ring-2 focus:ring-[#915EFF]
+                bg-black border border-red-500
+                rounded-md px-3 py-2 text-red-400
+                resize-none
+                focus:outline-none focus:ring-2 focus:ring-red-600
               "
             />
           </div>
 
-          {/* Matrix Bottom Strip */}
-          <div className="flex justify-between text-xs text-[#915EFF]">
+          {/* MATRIX BOTTOM */}
+          <div className="flex justify-between text-xs text-red-500">
             {matrixLinesBottom.map((line, i) => (
               <p key={i}>{line}</p>
             ))}
           </div>
 
-          {/* Submit Button */}
+          {/* BUTTON */}
           <button
             type="submit"
             className="
-              w-full bg-[#915EFF22] border border-[#915EFF]
-              text-[#bb86fc] font-mono tracking-widest
-              py-2 rounded-md hover:bg-[#915EFF33] hover:shadow-[0_0_15px_#BB86FC] transition-all
+              w-full bg-black border border-red-500
+              text-red-400 font-mono tracking-widest
+              py-2 rounded-md
+              hover:bg-red-950 hover:shadow-[0_0_20px_red]
+              transition-all
             "
           >
             {loading ? "SENDING_PACKET..." : "SEND_PACKET()"}
@@ -166,21 +175,19 @@ const Contact = () => {
         </form>
       </motion.div>
 
-     {/* RIGHT PANEL - Earth Hologram */}
- <motion.div
-  variants={slideIn("right", "tween", 0.2, 1)}
-  className="
-    w-full xl:w-[55%] 
-    flex-1
-    flex justify-center items-center
-    min-h-[400px] md:min-h-[500px] xl:min-h-[600px]
-  "
->
-  <div className="w-full h-full">
-    <EarthCanvas />
-  </div>
-</motion.div>
-
+      {/* RIGHT PANEL */}
+      <motion.div
+        variants={slideIn("right", "tween", 0.2, 1)}
+        className="
+          w-full xl:w-[55%]
+          flex-1 flex justify-center items-center
+          min-h-[400px] md:min-h-[500px] xl:min-h-[600px]
+        "
+      >
+        <div className="w-full h-full">
+          <EarthCanvas />
+        </div>
+      </motion.div>
     </div>
   );
 };

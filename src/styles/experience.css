@@ -2,7 +2,7 @@
 
 :root {
   --background: #000;
-  --border: hsl(269, 57%, 70%);
+  --border: hsl(345, 100%, 48%);
   --text: #ffffff;
 }
 
@@ -19,8 +19,8 @@
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(187, 134, 252, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(187, 134, 252, 0.03) 1px, transparent 1px);
+    linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
   background-size: 40px 40px;
   pointer-events: none;
   z-index: 0;

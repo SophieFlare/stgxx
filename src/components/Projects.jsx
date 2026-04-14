@@ -82,7 +82,7 @@ const ProjectCard = ({
               className="flex justify-between items-center cursor-pointer"
               onClick={() => isMobile && setOpen(!open)}
             >
-              <h3 className="text-[#bb86fc] font-bold text-[20px] sm:text-[22px]">
+              <h3 className="text-[#fc8690] font-bold text-[20px] sm:text-[22px]">
                 <GlitchText>{name}</GlitchText>
               </h3>
               {isMobile && (

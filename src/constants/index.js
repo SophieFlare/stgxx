@@ -198,9 +198,9 @@ const projects = [
     description:
       "A modern dental studio website built with a strong focus on 3D interaction, smooth transitions, and a premium user experience. I designed and developed the full platform — crafting a clean visual identity, animated 3D elements, and an elevated digital presence for the clinic.",
     tags: [
-      { name: "next", color: "purple-text-gradient" },
-      { name: "threejs", color: "purple-text-gradient" },
-      { name: "tailwind", color: "purple-text-gradient" },
+      { name: "next", color: "red-text-gradient" },
+      { name: "threejs", color: "red-text-gradient" },
+      { name: "tailwind", color: "red-text-gradient" },
     ],
     image: jobit,
     source_code_link: "https://optimus-dental-frontend-website.vercel.app/",
@@ -210,9 +210,9 @@ const projects = [
     description:
       "A wellness-driven brand created from my own café concept, MOCVI represents health-focused living and mindful design. I developed the official website to establish the brand’s digital identity — blending minimal aesthetics, smooth UX, and a clean visual presence.",
     tags: [
-      { name: "nextjs", color: "purple-text-gradient" },
-      { name: "threejs", color: "purple-text-gradient" },
-      { name: "tailwind", color: "purple-text-gradient" },
+      { name: "nextjs", color: "red-text-gradient" },
+      { name: "threejs", color: "red-text-gradient" },
+      { name: "tailwind", color: "red-text-gradient" },
     ],
     image: carrent,
     source_code_link: "https://mocvi.co",
@@ -222,9 +222,9 @@ const projects = [
     description:
       "NERFSPIN is a table-tennis club I founded, where I train both children and adults. I built the website to represent the club’s energy, provide class info, and create an engaging digital home for students and members.",
     tags: [
-      { name: "nextjs", color: "purple-text-gradient" },
-      { name: "supabase", color: "purple-text-gradient" },
-      { name: "css", color: "purple-text-gradient" },
+      { name: "nextjs", color: "red-text-gradient" },
+      { name: "supabase", color: "red-text-gradient" },
+      { name: "css", color: "red-text-gradient" },
     ],
     image: tripguide,
     source_code_link: "https://www.nerfspin.com/",
