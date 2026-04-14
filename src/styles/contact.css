@@ -1,0 +1,122 @@
+/* Purple neon glitch noise */
+.contact-noise {
+  position: absolute;
+  inset: 0;
+  background: url("https://grainy-gradients.vercel.app/noise.svg");
+  opacity: 0.12;
+  mix-blend-overlay;
+  pointer-events: none;
+}
+
+/* Scanline effect */
+.contact-scan {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.02) 0px,
+    rgba(255, 255, 255, 0.02) 1px,
+    transparent 2px,
+    transparent 4px
+  );
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+/* Gothic panel edge glow */
+.gothic-panel {
+  box-shadow: 0 0 25px #bb86fc55, inset 0 0 20px #5e1e7c55;
+}
+
+/* Glitch heading typing effect */
+.contact-heading {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #e7cfff;
+  font-family: "Share Tech Mono", monospace;
+  text-shadow: 0 0 10px #bb86fc, 0 0 25px #9b6aff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.cursor {
+  animation: blink 0.9s infinite steps(2);
+}
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Labels */
+.contact-label {
+  position: relative;
+  font-family: "Share Tech Mono", monospace;
+  color: #bb86fc;
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+}
+.label-glitch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: #ff00ff44;
+  text-shadow: -2px 0 #8a2be2, 2px 0 #ff00ff;
+  opacity: 0;
+  pointer-events: none;
+  animation: labelGlitch 2s infinite;
+}
+@keyframes labelGlitch {
+  0%, 97%, 100% { opacity: 0; }
+  50% { opacity: 0.4; transform: translate(1px); }
+}
+
+/* Inputs */
+.contact-input {
+  background: #190024;
+  padding: 12px 18px;
+  border-radius: 8px;
+  border: 1px solid #bb86fc55;
+  color: #eab8ff;
+  outline: none;
+  transition: 0.25s;
+  font-family: "Share Tech Mono", monospace;
+}
+
+.contact-input:hover {
+  box-shadow: 0 0 15px #bb86fc55;
+}
+
+.contact-input:focus {
+  border-color: #bb86fc;
+  box-shadow: 0 0 25px #bb86fc, inset 0 0 10px #bb86fc55;
+}
+
+/* Button */
+.contact-btn {
+  padding: 12px 28px;
+  font-family: "Share Tech Mono", monospace;
+  background: #bb86fc22;
+  border: 1px solid #bb86fc66;
+  color: #bb86fc;
+  border-radius: 10px;
+  text-shadow: 0 0 15px #bb86fc;
+  transition: 0.25s;
+  letter-spacing: 3px;
+}
+.contact-btn:hover {
+  background: #bb86fc44;
+  box-shadow: 0 0 30px #bb86fc;
+}
+
+/* Glitch flash when sending */
+.glitch-flash {
+  position: fixed;
+  inset: 0;
+  background: #bb86fc44;
+  mix-blend-mode: screen;
+  animation: flash 0.4s ease-out;
+  pointer-events: none;
+}
+@keyframes flash {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}

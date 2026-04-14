@@ -1,0 +1,151 @@
+/* Music Player Container */
+.music-player-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 9999;
+  animation: fadeIn 1.5s ease-out; /* Fade-in effect */
+}
+
+/* Main Player Style - Retro Computer MP3 Player */
+.music-player {
+  width: 180px;
+  height: 240px;
+  background: #2b003e; /* Purple background */
+  border: 2px solid #bb86fc; /* Neon purple border */
+  border-radius: 15px;
+  padding: 15px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(187, 134, 252, 0.8); /* Neon purple glow */
+}
+
+/* Screen - Retro Computer Look */
+.phone-screen {
+  background: #000000; /* Darker purple screen */
+  color: #bb86fc; /* Neon purple text */
+  font-size: 14px;
+  padding: 40px;
+  text-align: center;
+  border-radius: 5px;
+  margin-bottom: 12px;
+  font-family: 'Courier New', Courier, monospace;
+  box-shadow: 0 0 8px #bb86fc;
+  position: relative;
+}
+
+/* Title inside the screen */
+.screen-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #BB86FC;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Control Buttons */
+.music-controls {
+  display: flex;
+  justify-content: space-between; /* Spread out the buttons */
+  align-items: center;
+  position: relative;
+  width: 100%; /* Make sure the control container spans the entire width */
+  padding: 0 15px; /* Padding to prevent buttons from touching the edges */
+}
+
+/* Back Arrow */
+.control-btn.back {
+  font-size: 24px; /* Font size for the back button */
+  order: 1; /* Ensure back button is on the left */
+  margin-right: 15px; /* Space between back button and Play/Pause */
+}
+
+/* Forward Arrow */
+.control-btn.skip {
+  font-size: 24px; /* Font size for the forward button */
+  order: 3; /* Ensure forward button is on the right */
+  margin-left: 15px; /* Space between forward button and Play/Pause */
+}
+
+/* Play/Pause Button */
+.control-btn.play-pause {
+  background: none;
+  border: none;
+  color: #bb86fc;
+  font-size: 36px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); /* Center the button */
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.control-btn.play-pause:hover {
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.control-btn:active {
+  background-color: #a255e0;
+  color: white;
+}
+
+/* Volume Slider (if needed) */
+.volume-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 80px;
+  height: 6px;
+  background: #bb86fc;
+  border-radius: 5px;
+  outline: none;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.volume-slider:hover {
+  background: #a255e0;
+}
+
+.volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #bb86fc;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(187, 134, 252, 0.7);
+}
+
+.volume-slider::-webkit-slider-thumb:hover {
+  background: #a255e0;
+}
+
+.volume-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #bb86fc;
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(187, 134, 252, 0.7);
+}
+
+.volume-slider::-moz-range-thumb:hover {
+  background: #a255e0;
+}
+
+/* Fade-in Animation */
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(50px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

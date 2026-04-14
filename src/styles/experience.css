@@ -1,0 +1,175 @@
+@import url("https://fonts.googleapis.com/css2?family=Poiret+One&family=Viaoda+Libre&display=swap");
+
+:root {
+  --background: #000;
+  --border: hsl(269, 57%, 70%);
+  --text: #ffffff;
+}
+
+/* ================= SECTION ================= */
+.experience-section {
+  position: relative;
+  background: var(--background);
+  padding: 5rem 1rem;
+  overflow: hidden; /* FIX: overlay stays inside */
+}
+
+/* ================= TERMINAL OVERLAY ================= */
+.terminal-overlay {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(187, 134, 252, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(187, 134, 252, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.scanline {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    transparent,
+    transparent 2px,
+    rgba(187, 134, 252, 0.04) 3px
+  );
+  animation: scan 6s linear infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes scan {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* ================= HEADING ================= */
+.experience-heading {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 4rem;
+}
+
+/* ================= TERMINAL CARD ================= */
+.terminal-frame {
+  position: relative;
+  background: #000;
+  border: 1px solid var(--border);
+  padding: 1.5rem;
+}
+
+/* Card content */
+.terminal-body {
+  font-family: "Poiret One";
+  color: var(--text);
+}
+
+/* Header */
+.terminal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+}
+
+.company-name {
+  opacity: 0.7;
+  margin-top: 0.25rem;
+  font-size: 0.9rem;
+}
+
+.experience-points {
+  margin-top: 1rem;
+  padding-left: 1rem;
+  font-size: 0.85rem;
+}
+
+.experience-points li {
+  margin-bottom: 0.5rem;
+}
+
+/* ================= TERMINAL CORNERS ================= */
+.corner {
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 1px solid var(--border);
+  position: absolute;
+}
+
+.corner::before,
+.corner::after {
+  content: "";
+  position: absolute;
+}
+
+.corner::after {
+  width: 2rem;
+  height: calc(1rem - 1px);
+}
+
+.corner::before {
+  width: calc(1rem - 1px);
+  height: 2rem;
+}
+
+.corner.left { left: -0.5rem; }
+.corner.right { right: -0.5rem; }
+.corner.top { top: -0.5rem; }
+.corner.bottom { bottom: -0.5rem; }
+
+.corner.left::after { left: calc(-2px + 1rem); border-left: 1px solid var(--border); }
+.corner.left::before { left: -1px; border-left: 1px solid var(--border); }
+
+.corner.right::after { right: calc(-2px + 1rem); border-right: 1px solid var(--border); }
+.corner.right::before { right: -1px; border-right: 1px solid var(--border); }
+
+.corner.top::after { top: -1px; border-top: 1px solid var(--border); }
+.corner.top::before { top: calc(-2px + 1rem); border-top: 1px solid var(--border); }
+
+.corner.bottom::after { bottom: -1px; border-bottom: 1px solid var(--border); }
+.corner.bottom::before { bottom: calc(-2px + 1rem); border-bottom: 1px solid var(--border); }
+
+/* ================= ICON ================= */
+.hacker-binary {
+  font-family: monospace;
+  font-size: 8px;
+  line-height: 9px;
+  color: var(--border);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ================= TIMELINE ================= */
+.vertical-timeline::before {
+  background: var(--border) !important;
+}
+
+/* DATE COLOR FIX */
+.timeline-date {
+  color: #ffffff !important;
+  font-family: monospace;
+}
+.hacker-binary-icon {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: monospace;
+  font-size: 0.9rem; /* adjust to fit */
+  line-height: 1;
+  overflow: hidden;
+  text-align: center;
+  color: hsl(269, 57%, 70%);
+  border-radius: 50%; /* ensure circle clipping */
+}
+
+.hacker-binary-icon span {
+  display: block;
+  width: 100%;
+  text-align: center;
+}

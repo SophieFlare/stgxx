@@ -1,0 +1,91 @@
+/* Glowing panel background */
+.blur-bg {
+  background: rgba(20, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+}
+
+/* Neon border */
+.neon-border {
+  border: 1px solid #ff003355;
+  box-shadow: 0 0 10px #ff003333;
+  border-radius: 6px;
+}
+
+/* Panel title */
+.panel-title {
+  font-size: 0.9rem;
+  color: #ff7a7a;
+  text-shadow: 0 0 8px #ff0033;
+  margin-bottom: 8px;
+}
+
+/* Stat lines */
+.stat {
+  display: flex;
+  justify-content: space-between;
+  font-family: "JetBrains Mono", monospace;
+  color: #ff9a9a;
+  font-size: 0.85rem;
+}
+
+.value {
+  color: #ff4d4d;
+  text-shadow: 0 0 5px #ff0033;
+}
+
+/* Matrix stream */
+.matrix-box {
+  margin-top: 8px;
+  height: 100px;
+  overflow: hidden;
+}
+
+.matrix-line {
+  color: #ff0033;
+  font-size: 0.75rem;
+  opacity: 0.7;
+  animation: matrixFade 2s infinite;
+}
+
+@keyframes matrixFade {
+  0% { opacity: 0.2; }
+  50% { opacity: 1; }
+  100% { opacity: 0.2; }
+}
+
+/* USER PFP PANEL */
+.pfp-panel {
+  position: absolute;
+  top: 32px;
+  left: 0;
+  width: 120px;
+  z-index: 10;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  border: 2px solid #ff0033;
+  border-radius: 6px;
+
+  background: rgba(20, 0, 0, 0.45);
+  backdrop-filter: blur(6px);
+
+  box-shadow: 0 0 10px #ff003333;
+  overflow: hidden;
+}
+
+/* Responsive: Move PFP Panel to Bottom-Right on Small Screens */
+@media (max-width: 640px) {
+  .pfp-panel {
+    top: auto;
+    right: 5px;
+    bottom: 30px;
+    left: auto;
+  }
+
+  .pfp-panel img {
+    width: 160px;
+  }
+}
