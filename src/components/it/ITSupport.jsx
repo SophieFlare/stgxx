@@ -1,0 +1,16 @@
+import React from 'react'
+import Navbar from "../layouts/Navbar"
+import Hero from "./Hero"
+import About from "./About"
+import NetworkMap from "./NetworkMap"
+
+const ITSupport = () => {
+  return (
+    <div><Navbar/>
+    <Hero/>
+      <About />
+      <NetworkMap /></div>
+  )
+}
+
+export default ITSupport

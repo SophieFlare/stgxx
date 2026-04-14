@@ -69,7 +69,16 @@ const Navbar = () => {
               )}
             </div>
 
-          
+          {/* CV BUTTON — SAME DESIGN AS HS */}
+
+<Link to="/it/itSupport"
+  className="w-12 h-12 flex items-center justify-center bg-[#f6052d] rounded-full shadow-[0_0_12px_#bb86fc]
+             hover:scale-110 hover:shadow-[0_0_20px_#ff00ff]
+             transition-all duration-300 font-bold text-white text-sm"
+>
+  IT
+</Link>
+
             
   {/* RADIAL MENU */}
             <div className="relative">

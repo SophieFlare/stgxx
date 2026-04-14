@@ -17,10 +17,15 @@ import JourneyRm from "./JourneyRm";
 import Footer from "./layouts/Footer";
 import Carousel from "./Carousel";
 
+/* ✅ GLOBAL FLAG — remembers if loading already happened */
+let hasLoadedOnce = false;
+
 export default function Home() {
-  const [showIntro, setShowIntro] = useState(true);
+  /* ✅ only show loader first time */
+  const [showIntro, setShowIntro] = useState(!hasLoadedOnce);
 
   const handleFinish = () => {
+    hasLoadedOnce = true; // remember forever (until refresh)
     setShowIntro(false);
   };
 
