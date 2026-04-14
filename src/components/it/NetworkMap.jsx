@@ -1,5 +1,5 @@
 import React from "react";
-
+import About from "./About";
 const nodes = [
   { img: "/assets/cat.gif", label: "CLIENT_DEVICE", info: "User Layer | OS Active" },
   { img: "/assets/router.jpg", label: "ROUTER_GATEWAY", info: "Network Layer | Packet Routing" },
@@ -10,7 +10,7 @@ const nodes = [
 
 export default function NetworkMap() {
   return (
-    <div className="relative w-full h-[300vh] bg-black text-red-500 overflow-hidden">
+    <div className="relative w-full h-[300vh]  text-red-500 overflow-hidden">
 
       {/* LEFT SYSTEM MAP */}
       <div className="absolute left-0 top-0 w-[60%] pl-16">
@@ -74,6 +74,7 @@ export default function NetworkMap() {
       <div className="absolute right-10 top-20 w-[30%] font-mono text-xs space-y-4">
         <Terminal />
         <SystemStatus />
+        <About />
       </div>
 
     </div>
