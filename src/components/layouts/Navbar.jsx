@@ -5,7 +5,6 @@ import { navLinks } from "../../constants";
 import GlitchText from "../atoms/GlitchText";
 import sLogo from "/favicon.ico";
 import { HomeSlider } from "../ui/buttons/HomeSlider";
-import RadialMenuBtn from "../ui/buttons/RadialMenuBtn";
 import Menu from "../ui/buttons/Menu";
 
 const Navbar = () => {
@@ -13,7 +12,7 @@ const Navbar = () => {
   const [toggle, setToggle] = useState(false);
   const [phoneFullScreen, setPhoneFullScreen] = useState(false);
   const [showHomeSlider, setShowHomeSlider] = useState(false);
-
+const [terminalOpen, setTerminalOpen] = useState(false);
   const lenisRef = useRef(null);
 
   const handleScrollToSection = (id) => {
@@ -72,28 +71,31 @@ const Navbar = () => {
           {/* CV BUTTON — SAME DESIGN AS HS */}
 
 <Link to="/it/itSupport"
-  className="w-12 h-12 flex items-center justify-center bg-[#f6052d] rounded-full shadow-[0_0_12px_#bb86fc]
-             hover:scale-110 hover:shadow-[0_0_20px_#ff00ff]
+  className="w-12 h-12 flex items-center justify-center bg-[#8b0000] rounded-full shadow-[0_0_12px_#bb86fc]
+             hover:scale-110 hover:shadow-[0_0_20px_#ca3f3f]
              transition-all duration-300 font-bold text-white text-sm"
 >
   IT
 </Link>
+<Link to="/pages/cv"
+  className="w-12 h-12 flex items-center justify-center bg-[#8b0000] rounded-full shadow-[0_0_12px_#bb86fc]
+             hover:scale-110 hover:shadow-[0_0_20px_#ca3f3f]
+             transition-all duration-300 font-bold text-white text-sm"
+>
+  CV
+</Link>
 
-            
-  {/* RADIAL MENU */}
-            <div className="relative">
-              <RadialMenuBtn />
-            </div>
-            {/* MENU */}
-            <Menu
-              isOpen={toggle}
-              setIsOpen={setToggle}
-              navLinks={navLinks}
-              setActive={setActive}
-              handleScrollToSection={handleScrollToSection}
-            />
-
-          
+      <div className="w-12 h-12 flex items-center justify-center bg-[#8b0000] rounded-full shadow-[0_0_12px_#bb86fc]
+              hover:shadow-[0_0_20px_#ca3f3f]
+             transition-all duration-300 font-bold text-white text-sm">     
+  <Menu
+  isOpen={toggle}
+  setIsOpen={setToggle}
+  navLinks={navLinks}
+  setActive={setActive}
+  setTerminalOpen={setTerminalOpen}
+/>
+     </div>     
 
           </div>
         </div>

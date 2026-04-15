@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   Overview,
-  Contact,
+  
   Experience,
   Hero,
   Navbar,
@@ -13,7 +13,7 @@ import {
 import LoadingPage from "./LoadingPage";
 import About from "./About";
 import Skills from "./Skills";
-import JourneyRm from "./JourneyRm";
+import Journey from "./Journey";
 import Footer from "./layouts/Footer";
 import Carousel from "./Carousel";
 
@@ -49,7 +49,7 @@ export default function Home() {
 
           {/* JOURNEY */}
           <section id="journey">
-            <JourneyRm />
+            <Journey />
           </section>
 
           {/* OVERVIEW */}
@@ -82,10 +82,7 @@ export default function Home() {
             <Carousel />
           </section>
 
-          {/* CONTACT */}
-          <section id="contact">
-            <Contact />
-          </section>
+       
 
           <StarsCanvas />
           <Footer />
