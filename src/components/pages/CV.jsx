@@ -1,10 +1,10 @@
 import React from "react";
 import Navbar from "../layouts/Navbar";
 
-const CV = () => {
+const CV = ({ setMpt }) => {
   return (
     <>
-      <Navbar />
+      <Navbar setMpt={setMpt} />
 
       <div className="pt-24 px-6 flex flex-col xl:flex-row gap-10 items-center xl:items-start">
 

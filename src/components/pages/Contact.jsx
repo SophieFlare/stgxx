@@ -3,10 +3,10 @@ import Navbar from "../layouts/Navbar";
 import CForm from "./CForm";
 import CSH from "./CSH";
 
-const Contact = () => {
+const Contact = ({ setMpt }) => {
   return (
     <>
-      <Navbar />
+     <Navbar setMpt={setMpt} />
 
       {/* FULL SCREEN WRAPPER */}
       <div className="relative w-full min-h-screen pt-24 overflow-hidden flex items-center justify-center bg-terminal">

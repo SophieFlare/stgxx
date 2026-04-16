@@ -7,14 +7,14 @@ import sLogo from "/favicon.ico";
 import { HomeSlider } from "../ui/buttons/HomeSlider";
 import Menu from "../ui/buttons/Menu";
 import TerminalOv from "../it/TerminalOv";
-import MPT from "../ui/devices/MPT";
-const Navbar = () => {
+
+const Navbar = ({ setMpt }) => {
   const [active, setActive] = useState("");
   const [toggle, setToggle] = useState(false);
   const [phoneFullScreen, setPhoneFullScreen] = useState(false);
   const [showHomeSlider, setShowHomeSlider] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
-   const [showMpt, setMpt] = useState(false);
+  
   const lenisRef = useRef(null);
 
   const handleScrollToSection = (id) => {
@@ -68,21 +68,37 @@ const Navbar = () => {
                 </div>
               )}
             </div>
- <button
-                onClick={() => setMpt(prev => !prev)}
-                className="w-12 h-12 flex items-center justify-center
-                           bg-[#2a0000] rounded-full
-                           border border-[#ff0033]
-                           shadow-[0_0_10px_#ff0033,0_0_25px_#ff003344]
-                           hover:shadow-[0_0_15px_#ff0033,0_0_45px_#ff003388]
-                           hover:scale-110 transition-all duration-300"
-              >
-                {/* SVG GRID / NODE ICON */}
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <path d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z"
-                        stroke="#ff0033" strokeWidth="2" />
-                </svg>
-              </button>
+
+<button
+  onClick={() => setMpt(prev => !prev)}
+  className="relative group w-12 h-12 flex items-center justify-center
+             bg-[#2a0000] rounded-full
+             border border-[#ff0033]
+             shadow-[0_0_10px_#ff0033,0_0_25px_#ff003344]
+             hover:shadow-[0_0_15px_#ff0033,0_0_45px_#ff003388]
+             hover:scale-110 transition-all duration-300"
+>
+
+  {/* MUSIC SVG ICON */}
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+    <path
+      d="M9 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 0V6l10-2v10"
+      stroke="#ff0033"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+    <circle cx="19" cy="16" r="2" stroke="#ff0033" strokeWidth="2" />
+  </svg>
+
+  {/* HOVER TEXT */}
+  <span className="absolute left-1/2 -translate-x-1/2 top-14 
+                   text-[10px] text-[#ff0033] opacity-0 
+                   group-hover:opacity-100 transition-all">
+    MP3 Player
+  </span>
+
+</button>
             {/* ================= IT NODE ================= */}
             <Link
               to="/it/itSupport"
@@ -159,7 +175,7 @@ const Navbar = () => {
         <TerminalOv onClose={() => setTerminalOpen(false)} />
         
       )}
-       <MPT open={showMpt} onClose={() => setMpt(false)} />
+     
     </>
   );
 };

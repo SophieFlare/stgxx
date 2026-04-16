@@ -3,10 +3,10 @@ import Navbar from "../layouts/Navbar"
 import Hero from "./Hero"
 import About from "./About"
 import NetworkMap from "./NetworkMap"
-const ITSupport = () => {
+const ITSupport = ({ setMpt }) => {
 
 return (
-    <div><Navbar/>
+    <div><Navbar setMpt={setMpt} />
     <div className='bg-terminal'>
          <Hero/>
     

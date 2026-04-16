@@ -4,8 +4,8 @@ import Lenis from "lenis";
 
 import Home from "./components/Home";
 import ITSupport from "./components/it/ITSupport";
-import CV from "./components/pages/CV"
-import Contact from "./components/pages/Contact"
+import CV from "./components/pages/CV";
+import Contact from "./components/pages/Contact";
 import TerminalOv from "./components/it/TerminalOv";
 
 import { AudioProvider } from "./components/ui/devices/audio/AudiotContext";
@@ -15,19 +15,20 @@ const App = () => {
   new Lenis({ autoRaf: true });
 
   const [terminalOpen, setTerminalOpen] = useState(false);
+  const [showMpt, setMpt] = useState(false); // ✅ ADD THIS
 
   return (
     <BrowserRouter>
       <AudioProvider>
         <Routes>
-          <Route path="/" element={<Home setTerminalOpen={setTerminalOpen} />} />
-          <Route path="/it/itSupport" element={<ITSupport />} />
-          <Route path="/pages/cv" element={<CV />} />
-           <Route path="/pages/contact" element={<Contact />} />
+          <Route path="/" element={<Home setTerminalOpen={setTerminalOpen} setMpt={setMpt} />} />
+          <Route path="/it/itSupport" element={<ITSupport setMpt={setMpt} />} />
+          <Route path="/pages/cv" element={<CV setMpt={setMpt} />} />
+          <Route path="/pages/contact" element={<Contact setMpt={setMpt} />} />
         </Routes>
 
-      
-        <MPT />
+        {/* ✅ GLOBAL PLAYER */}
+        <MPT open={showMpt} onClose={() => setMpt(false)} />
 
         {terminalOpen && (
           <TerminalOv onClose={() => setTerminalOpen(false)} />
