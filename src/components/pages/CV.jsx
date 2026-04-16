@@ -1,6 +1,6 @@
 import React from "react";
 import Navbar from "../layouts/Navbar";
-
+import Ftr from "../layouts/Ftr";
 const CV = ({ setMpt }) => {
   return (
     <>
@@ -58,6 +58,7 @@ const CV = ({ setMpt }) => {
           </div>
         </div>
       </div>
+      <Ftr/>
     </>
   );
 };

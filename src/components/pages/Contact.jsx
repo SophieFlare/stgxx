@@ -2,7 +2,7 @@ import React from "react";
 import Navbar from "../layouts/Navbar";
 import CForm from "./CForm";
 import CSH from "./CSH";
-
+import Ftr from "../layouts/Ftr";
 const Contact = ({ setMpt }) => {
   return (
     <>
@@ -22,6 +22,7 @@ const Contact = ({ setMpt }) => {
         </div>
 
       </div>
+      <Ftr/>
     </>
   );
 };

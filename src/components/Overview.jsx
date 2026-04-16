@@ -126,10 +126,14 @@ const Overview = () => {
                      font-mono mx-auto"
         >
           <GlitchText>
-            I'm a skilled software developer with experience in JavaScript & Python,
-            and expertise in frameworks like React, Next.js, and Three.js.
-            I focus on building efficient, scalable, and visually immersive solutions.
-          </GlitchText>
+           I am a self-taught full-stack developer who learned by building, breaking, and solving.
+No shortcuts, no guidance — just systems, problems, and persistence.
+
+I work with JavaScript, Python, SQL, and modern frameworks, and I’m comfortable in terminal-based environments.
+I understand not just code, but how systems function — from computer architecture to networking and the OSI model.
+
+Right now, I am pushing deeper into networking and infrastructure.
+For me, technology isn’t just work — it’s a system I’m wired to understand. </GlitchText>
         </motion.p>
 
         {/* SERVICES */}

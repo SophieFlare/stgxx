@@ -7,9 +7,11 @@ import ITSupport from "./components/it/ITSupport";
 import CV from "./components/pages/CV";
 import Contact from "./components/pages/Contact";
 import TerminalOv from "./components/it/TerminalOv";
+import Projectss from "./components/pages/Projectss";
 
 import { AudioProvider } from "./components/ui/devices/audio/AudiotContext";
 import MPT from "./components/ui/devices/MPT";
+import Projects from "./components/Projects";
 
 const App = () => {
   new Lenis({ autoRaf: true });
@@ -23,6 +25,7 @@ const App = () => {
         <Routes>
           <Route path="/" element={<Home setTerminalOpen={setTerminalOpen} setMpt={setMpt} />} />
           <Route path="/it/itSupport" element={<ITSupport setMpt={setMpt} />} />
+            <Route path="/pages/projectss" element={<Projectss setMpt={setMpt} />} />
           <Route path="/pages/cv" element={<CV setMpt={setMpt} />} />
           <Route path="/pages/contact" element={<Contact setMpt={setMpt} />} />
         </Routes>

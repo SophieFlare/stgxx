@@ -3,6 +3,10 @@ import Navbar from "../layouts/Navbar"
 import Hero from "./Hero"
 import About from "./About"
 import NetworkMap from "./NetworkMap"
+import OSI from "./OSI"
+import Ftr from '../layouts/Ftr'
+
+
 const ITSupport = ({ setMpt }) => {
 
 return (
@@ -11,7 +15,7 @@ return (
          <Hero/>
     
       <NetworkMap />
-      
+   <Ftr/>
     </div>
  </div>
   )

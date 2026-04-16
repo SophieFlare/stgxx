@@ -15,7 +15,7 @@ const CSH = () => {
         <img
           src="/assets/client.png"
           alt="client"
-          className="w-40 h-40 object-contain drop-shadow-[0_0_20px_red]"
+          className="w-64 h-64 object-contain drop-shadow-[0_0_20px_red]"
         />
         <div className="text-[10px] mt-1 text-red-300">192.168.1.2</div>
       </div>
@@ -25,16 +25,14 @@ const CSH = () => {
         <img
           src="/assets/server.png"
           alt="server"
-          className="w-40 h-40  object-contain drop-shadow-[0_0_20px_red]"
+          className="w-64 h-64  object-contain drop-shadow-[0_0_20px_red]"
         />
         <div className="text-[10px] mt-1 text-white opacity-70">
           10.0.0.1 : 22 (SSH)
         </div>
       </div>
 
-      {/* CONNECTION LINE */}
-      <div className="absolute top-1/2 left-0 w-full h-[2px] bg-gradient-to-r from-red-500/40 via-red-500/10 to-red-500/40" />
-
+      
       {/* 🔴 FLOWING PACKETS */}
       <div className="absolute top-1/2 left-0 w-full flex items-center justify-between px-20">
         {[...Array(25)].map((_, i) => (

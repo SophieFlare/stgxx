@@ -29,17 +29,18 @@ import {
 
 export const navLinks = [
   { id: "home", title: "<HOME/>", type: "route", path: "/" },
-  { id: "itSupport", title: "IT", type: "route", path: "/it/itSupport" },
+  { id: "itSupport", title: "<IT/>", type: "route", path: "/it/itSupport" },
+ { id: "projectss", title: "<PROJECTS/>", type: "route", path: "/pages/projectss" },
   
-  { id: "cv", title: "CV", type: "route", path: "/pages/cv" },
-  { id: "terminal", title: "TERMINAL", type: "action" },
-  { id: "contact", title: "CONTACT", type: "route", path: "/pages/contact" },
+  { id: "cv", title: "<CV/>", type: "route", path: "/pages/cv" },
+  { id: "terminal", title: "<TERMINAL/>", type: "action" },
+  { id: "contact", title: "<CONTACT/>", type: "route", path: "/pages/contact" },
   
 ];
 
 const services = [
   {
-    title: "Frontend Developer",
+    title: "FullStack Developer",
     icon: web,
   },
   {
@@ -110,62 +111,53 @@ const technologies = [
     icon: docker,
   },
 ];
-
 const experiences = [
- {
-    title: "Freelance Developer",
-    company_name: "Self-employed",
-    icon: flLogo, // keep same
-    iconBg: "#383E56", // keep same
-    date: "2021 - Present",
+  {
+    title: "Freelance Full-Stack Developer",
+    company_name: "Optimus / MOCVI Café / Table Tennis Brand",
+    icon: flLogo,
+    iconBg: "#383E56",
+    date: "2024 - Present",
     points: [
-      "Worked on various client projects as a freelance developer using Next.js and React.",
-      "Implemented interactive web apps with modern UI/UX and responsive designs.",
-      "Collaborated directly with clients to deliver projects efficiently.",
-      "Managed project timelines and ensured high-quality, maintainable code.",
+      "Built modern websites with React / Next.js for real brands and businesses.",
+      "Focused on UI/UX, animations, and strong visual identity.",
+      "Worked directly with clients to deliver functional and polished products.",
     ],
   },
   {
-    title: "Frontend Developer",
-    company_name: "Optimus Dental Clinic",
-    icon: optimusLogo, // keep same
-    iconBg: "#E6DEDD", // keep same
-    date: "2022 - 2023",
+    title: "Call Center Operator",
+    company_name: "Customer Support",
+    icon: optimusLogo,
+    iconBg: "#E6DEDD",
+    date: "2025(sep) - 2025(dec)",
     points: [
-      "Developed frontend components using Next.js and integrated with backend APIs.",
-      "Improved user experience for clinic management systems and patient portals.",
-      "Worked closely with designers to maintain consistent visual standards.",
-      "Optimized web performance for faster loading and accessibility.",
+      "Handled customer communication and problem resolution under pressure.",
+      "Developed strong communication and fast decision-making skills.",
+      "Maintained efficiency and clarity in high-load environments.",
     ],
   },
   {
-    title: "Graphic Designer",
-    company_name: "Personal Projects (Krita)",
-    icon: shopify, // keep same
-    iconBg: "#383E56", // keep same
-    date: "2021 - Present",
+    title: "IT Support Administrator",
+    company_name: "Cyber-Club Arena",
+    icon: shopify,
+    iconBg: "#383E56",
+    date: "2023(jan) - 2023(july)",
     points: [
-      "Created visually appealing posters and graphics using Krita.",
-      "Designed UI assets that complement frontend projects and web apps.",
-      "Explored creative workflows to integrate design with development.",
-      "Maintained a personal portfolio to showcase design and frontend work.",
+      "Maintained systems, networks, and hardware in a live environment.",
+      "Solved technical issues quickly across multiple machines and users.",
+      "Worked with system setup, troubleshooting, and performance optimization.",
     ],
   },
   {
-    title: "Personal Projects",
-    company_name: "Fun / Life Projects",
-    icon: meta, // keep same
-    iconBg: "#E6DEDD", // keep same
-    date: "Ongoing",
+    title: "hotel Administrator",
+    company_name: "Tbilisi Inn/Just Inn/Banovani",
+    icon: meta,
+    iconBg: "#E6DEDD",
+    date: "2021-2023",
     points: [
-      "Experimenting with React, Three.js, and other web technologies.",
-      "Building side projects to learn new tools and improve skills.",
-      "Exploring creative coding, animations, and interactive experiences.",
-      "Developing projects purely for passion and learning purposes.",
-    ],
+      ""],
   },
 ];
-
 const testimonials = [
   {
     testimonial:

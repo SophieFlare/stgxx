@@ -33,11 +33,10 @@ const FinalScreen = ({ show, onReturn }) => {
             &gt; load_cv()
           </a>
           <a
-            href="https://github.com/"
-            target="_blank"
+            href="/pages/projectss"
             className="hover:text-white hover:translate-x-1 transition"
           >
-            &gt; cccc()
+            &gt; Projects()
           </a>
           <a
             href="/pages/contact"
