@@ -107,8 +107,16 @@ const LoadingPage = ({ onFinish }) => {
       {showButton && (
         <button
           onClick={handleButtonClick}
-          className="mt-6 sm:mt-10 px-4 sm:px-7 py-2 sm:py-3 border-2 border-red-700 bg-[#24000aaa] text-[#ff0b34] rounded-lg text-shadow font-mono text-sm sm:text-base md:text-lg transition-transform duration-300 transform hover:scale-110 hover:-translate-y-0.5 hover:bg-[#ff5e7c33] hover:shadow-[0_0_20px_#bb86fc,0_0_40px_#a97eee]"
-        >
+         className="mt-6 sm:mt-10 px-4 sm:px-7 py-2 sm:py-3 
+border-2 border-[#ff0b34] 
+bg-[#1a0005] 
+text-[#ff0b34] 
+rounded-lg font-mono text-sm sm:text-base md:text-lg 
+transition-all duration-300 transform 
+hover:scale-110 hover:-translate-y-0.5 
+hover:bg-[#ff0b3422] 
+hover:shadow-[0_0_15px_#ff0b34,0_0_35px_#ff2a55,0_0_60px_#ff5e89] 
+shadow-[0_0_10px_#ff0b34,0_0_25px_#ff0b34]" >
           <span className="animate-pulse">START</span>
         </button>
       )}

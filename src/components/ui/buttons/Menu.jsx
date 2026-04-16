@@ -1,9 +1,26 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-const Menu = ({ isOpen, setIsOpen, navLinks, setActive, setTerminalOpen
-}) => 
-  {return (
+const Menu = ({
+  isOpen,
+  setIsOpen,
+  navLinks,
+  setActive,
+  setTerminalOpen,
+}) => {
+
+  const handleClick = (nav) => {
+    setIsOpen(false);
+    setActive(nav.title);
+
+    if (nav.type === "action") {
+      if (nav.id === "terminal") {
+        setTerminalOpen(true);
+      }
+    }
+  };
+
+  return (
     <div className="relative z-50">
 
       {/* MENU BUTTON */}
@@ -19,6 +36,7 @@ const Menu = ({ isOpen, setIsOpen, navLinks, setActive, setTerminalOpen
       {/* MENU BOX */}
       {isOpen && (
         <div className="absolute top-[72px] right-0 w-64 bg-[#120303] border border-[#ff003344] rounded-xl p-6">
+
           <div className="flex flex-col gap-5">
 
             {navLinks.map((nav) =>
@@ -26,10 +44,7 @@ const Menu = ({ isOpen, setIsOpen, navLinks, setActive, setTerminalOpen
                 <Link
                   key={nav.id}
                   to={nav.path}
-                  onClick={() => {
-                    setIsOpen(false);
-                    setActive(nav.title);
-                  }}
+                  onClick={() => handleClick(nav)}
                   className="text-left text-white hover:text-red-400"
                 >
                   {nav.title}
@@ -37,14 +52,7 @@ const Menu = ({ isOpen, setIsOpen, navLinks, setActive, setTerminalOpen
               ) : (
                 <button
                   key={nav.id}
-                  onClick={() => {
-                    setIsOpen(false);
-                    setActive(nav.title);
-
-                 if (nav.id === "terminal") {
-                    setTerminalOpen(true);
-                  }
-                  }}
+                  onClick={() => handleClick(nav)}
                   className="text-left text-white hover:text-red-400"
                 >
                   {nav.title}
@@ -53,6 +61,7 @@ const Menu = ({ isOpen, setIsOpen, navLinks, setActive, setTerminalOpen
             )}
 
           </div>
+
         </div>
       )}
     </div>

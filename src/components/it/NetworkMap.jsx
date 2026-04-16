@@ -1,8 +1,11 @@
 import React from "react";
 import About from "./About";
 const nodes = [
+  { img: "/assets/world.png", label: "CLIENT_DEVICE", info: "User Layer | OS Active" },
+  { img: "/assets/worldd.gif", label: "ROUTER_GATEWAY", info: "Network Layer | Packet Routing" },
+  { img: "/assets/silknet_logo.png", label: "ISP_NODE", info: "ISP Connection | WAN Active" },
+  { img: "/assets/router.png", label: "INTERNET_CORE", info: "Backbone Network | Global Routing" },
   { img: "/assets/cat.gif", label: "CLIENT_DEVICE", info: "User Layer | OS Active" },
-  { img: "/assets/router.jpg", label: "ROUTER_GATEWAY", info: "Network Layer | Packet Routing" },
   { img: "/assets/silknet_logo.png", label: "ISP_NODE", info: "ISP Connection | WAN Active" },
   { img: "/assets/earth.mp4", label: "INTERNET_CORE", info: "Backbone Network | Global Routing" },
   { img: "/assets/cat.gif", label: "CLIENT_DEVICE", info: "User Layer | OS Active" },

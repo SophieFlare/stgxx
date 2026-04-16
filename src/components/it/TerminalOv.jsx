@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { runCommand } from "./terminalCommands";
 
 export default function TerminalOverlay({ onClose }) {
@@ -6,15 +6,31 @@ export default function TerminalOverlay({ onClose }) {
     "IT Support Terminal v1.0",
     "Type 'help' or click [?]",
   ]);
+
   const [input, setInput] = useState("");
   const [showHelp, setShowHelp] = useState(false);
-const handleKey = (e) => {
-  if (e.key === "Enter") {
-    runCommand(input, setHistory);
-    setInput("");
-  }
-};
- 
+
+  const bottomRef = useRef(null);
+
+  const handleKey = (e) => {
+    if (e.key === "Enter") {
+      if (!input.trim()) return;
+
+      // show command first
+      setHistory((prev) => [...prev, `> ${input}`]);
+
+      // run command
+      runCommand(input, setHistory);
+
+      setInput("");
+    }
+  };
+
+  // AUTO SCROLL TO BOTTOM
+  useEffect(() => {
+    bottomRef.current?.scrollIntoView({ behavior: "smooth" });
+  }, [history]);
+
   return (
     <div className="fixed inset-0 bg-black/95 z-[9999] flex flex-col p-6 text-red-500 font-mono">
 
@@ -23,6 +39,7 @@ const handleKey = (e) => {
         <div>TERMINAL_ACTIVE</div>
 
         <div className="flex gap-4 items-center">
+
           {/* HELP BUTTON */}
           <button
             onClick={() => setShowHelp(!showHelp)}
@@ -45,22 +62,26 @@ const handleKey = (e) => {
       {showHelp && (
         <div className="mb-4 border border-red-500/30 p-3 bg-red-500/5 text-sm">
           <div className="mb-2 text-red-400">AVAILABLE COMMANDS</div>
-
           <div>ipconfig → show IP address</div>
           <div>ping → test connectivity</div>
           <div>tracert → trace route</div>
+          <div>nslookup → DNS lookup</div>
+          <div>netstat → active connections</div>
+          <div>systeminfo → system details</div>
           <div>clear → clear terminal</div>
-          <div>help → show commands</div>
         </div>
       )}
 
       {/* TERMINAL BODY */}
       <div className="flex-1 overflow-y-auto border border-red-500/30 p-4 bg-black">
+
         {history.map((line, i) => (
           <div key={i} className="text-sm whitespace-pre-wrap">
             {line}
           </div>
         ))}
+
+        <div ref={bottomRef} />
 
         <div className="flex mt-2">
           <span className="mr-2">{">"}</span>
@@ -72,6 +93,7 @@ const handleKey = (e) => {
             onKeyDown={handleKey}
           />
         </div>
+
       </div>
     </div>
   );

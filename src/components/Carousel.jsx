@@ -32,21 +32,20 @@ const Carousel = () => {
   }, []);
 
   const images = [
-    "/carousel/purple_1.jpg",
-    "/carousel/purple_2.jpg",
-    "/carousel/purple_3.jpg",
-    "/carousel/purple_4.jpg",
-    "/carousel/purple_5.jpg",
-    "/carousel/purple_6.jpg",
-    "/carousel/purple_7.jpg",
-    "/carousel/purple_8.jpg",
-    "/carousel/purple_9.jpg",
-    "/carousel/purple_10.jpg",
-    "/carousel/1.png",
-    "/carousel/1.png",
-    "/carousel/3.png",
-    "/carousel/4.jpg",
-    "/carousel/5.jpg",
+    "/red/1.jpg",
+    "/red/2.jpg",
+    "/red/3.jpg",
+    "/red/4.jpg",
+    "/red/5.jpg",
+    "/red/6.jpg",
+    "/red/6.jpg",
+    "/red/6.jpg",
+        "/red/7.jpg",
+    "/red/8.jpg",
+    "/red/9.jpg",
+    "/red/10.jpg",
+    "/red/11.jpg",
+    "/red/12.jpg",
   ];
 
   const goNext = () => {
@@ -90,7 +89,7 @@ const Carousel = () => {
 
   .banner {
     width: 100%;
-    height: 100vh;
+    height: 70vh;
     position: relative;
     overflow: hidden;
     display: flex;

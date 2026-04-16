@@ -12,8 +12,7 @@ export const HomeSlider = ({ lenis }) => {
     "tech",
     "projects",
     "skills",
-    "gallery",
-    "contact",
+    "gallery"
   ];
 
   const handleClick = (index) => {

@@ -6,13 +6,15 @@ import GlitchText from "../atoms/GlitchText";
 import sLogo from "/favicon.ico";
 import { HomeSlider } from "../ui/buttons/HomeSlider";
 import Menu from "../ui/buttons/Menu";
-
+import TerminalOv from "../it/TerminalOv";
+import MPT from "../ui/devices/MPT";
 const Navbar = () => {
   const [active, setActive] = useState("");
   const [toggle, setToggle] = useState(false);
   const [phoneFullScreen, setPhoneFullScreen] = useState(false);
   const [showHomeSlider, setShowHomeSlider] = useState(false);
-const [terminalOpen, setTerminalOpen] = useState(false);
+  const [terminalOpen, setTerminalOpen] = useState(false);
+   const [showMpt, setMpt] = useState(false);
   const lenisRef = useRef(null);
 
   const handleScrollToSection = (id) => {
@@ -26,80 +28,138 @@ const [terminalOpen, setTerminalOpen] = useState(false);
         <div className="flex justify-between items-center w-full">
 
           {/* LOGO */}
-          <Link
-            to="/"
-            onClick={() => {
-              setActive("");
-              setToggle(false);
-              setPhoneFullScreen(false);
-              window.scrollTo(0, 0);
-            }}
-            className="flex items-center gap-3 group"
-          >
-            <img
-              src={sLogo}
-              alt="S Logo"
-              className="w-10 h-10 object-contain group-hover:scale-105 transition"
-            />
-            <p className="text-[#ff0033] text-xl font-bold tracking-widest">
+          <Link to="/" className="flex items-center gap-3">
+            <img src={sLogo} className="w-10 h-10" />
+            <p className="text-[#ff0033] text-xl font-bold">
               <GlitchText>netcat</GlitchText>
             </p>
           </Link>
 
-          {/* RIGHT SIDE — HS | CV | MENU | RADIAL */}
+          {/* RIGHT SIDE */}
           <div className="flex items-center gap-4 ml-auto relative">
 
-            {/* HS BUTTON */}
-            <div className="relative">
+            {/* ================= HS NODE ================= */}
+            <div className="relative group">
               <button
                 onClick={() => setShowHomeSlider(!showHomeSlider)}
-                className="w-12 h-12 bg-[#8b0000] rounded-full shadow-[0_0_12px_#ff0033]
-                           hover:scale-110 hover:shadow-[0_0_20px_#ff0033]
-                           transition-all duration-300 font-bold text-white"
+                className="w-12 h-12 flex items-center justify-center
+                           bg-[#2a0000] rounded-full
+                           border border-[#ff0033]
+                           shadow-[0_0_10px_#ff0033,0_0_25px_#ff003344]
+                           hover:shadow-[0_0_15px_#ff0033,0_0_45px_#ff003388]
+                           hover:scale-110 transition-all duration-300"
               >
-                {showHomeSlider ? "X" : "HS"}
+                {/* SVG GRID / NODE ICON */}
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z"
+                        stroke="#ff0033" strokeWidth="2" />
+                </svg>
               </button>
 
-              {/* HS SLIDER — OPENS TO THE LEFT */}
+              <span className="absolute left-1/2 -translate-x-1/2 top-14 
+                               text-[10px] text-[#ff0033] opacity-0 
+                               group-hover:opacity-100 transition-all">
+                Home Slider
+              </span>
+
               {showHomeSlider && (
                 <div className="absolute top-1/2 -translate-y-1/2 right-full mr-4 z-30">
                   <HomeSlider lenis={lenisRef} />
                 </div>
               )}
             </div>
+ <button
+                onClick={() => setMpt(prev => !prev)}
+                className="w-12 h-12 flex items-center justify-center
+                           bg-[#2a0000] rounded-full
+                           border border-[#ff0033]
+                           shadow-[0_0_10px_#ff0033,0_0_25px_#ff003344]
+                           hover:shadow-[0_0_15px_#ff0033,0_0_45px_#ff003388]
+                           hover:scale-110 transition-all duration-300"
+              >
+                {/* SVG GRID / NODE ICON */}
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z"
+                        stroke="#ff0033" strokeWidth="2" />
+                </svg>
+              </button>
+            {/* ================= IT NODE ================= */}
+            <Link
+              to="/it/itSupport"
+              className="relative group w-12 h-12 flex items-center justify-center
+                         bg-[#2a0000] rounded-full
+                         border border-[#ff0033]
+                         shadow-[0_0_10px_#ff0033,0_0_25px_#ff003344]
+                         hover:shadow-[0_0_15px_#ff0033,0_0_45px_#ff003388]
+                         hover:scale-110 transition-all duration-300"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M12 2l4 7H8l4-7zm0 20l-4-7h8l-4 7z"
+                      stroke="#ff0033" strokeWidth="2" />
+              </svg>
 
-          {/* CV BUTTON — SAME DESIGN AS HS */}
+              <span className="absolute left-1/2 -translate-x-1/2 top-14 
+                               text-[10px] text-[#ff0033] opacity-0 
+                               group-hover:opacity-100">
+                IT Support
+              </span>
+            </Link>
 
-<Link to="/it/itSupport"
-  className="w-12 h-12 flex items-center justify-center bg-[#8b0000] rounded-full shadow-[0_0_12px_#bb86fc]
-             hover:scale-110 hover:shadow-[0_0_20px_#ca3f3f]
-             transition-all duration-300 font-bold text-white text-sm"
->
-  IT
-</Link>
-<Link to="/pages/cv"
-  className="w-12 h-12 flex items-center justify-center bg-[#8b0000] rounded-full shadow-[0_0_12px_#bb86fc]
-             hover:scale-110 hover:shadow-[0_0_20px_#ca3f3f]
-             transition-all duration-300 font-bold text-white text-sm"
->
-  CV
-</Link>
+            {/* ================= CV NODE ================= */}
+            <Link
+              to="/pages/cv"
+              className="relative group w-12 h-12 flex items-center justify-center
+                         bg-[#2a0000] rounded-full
+                         border border-[#ff0033]
+                         shadow-[0_0_10px_#ff0033,0_0_25px_#ff003344]
+                         hover:shadow-[0_0_15px_#ff0033,0_0_45px_#ff003388]
+                         hover:scale-110 transition-all duration-300"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                <path d="M6 2h9l3 3v17H6V2z"
+                      stroke="#ff0033" strokeWidth="2" />
+              </svg>
 
-      <div className="w-12 h-12 flex items-center justify-center bg-[#8b0000] rounded-full shadow-[0_0_12px_#bb86fc]
-              hover:shadow-[0_0_20px_#ca3f3f]
-             transition-all duration-300 font-bold text-white text-sm">     
-  <Menu
-  isOpen={toggle}
-  setIsOpen={setToggle}
-  navLinks={navLinks}
-  setActive={setActive}
-  setTerminalOpen={setTerminalOpen}
-/>
-     </div>     
+              <span className="absolute left-1/2 -translate-x-1/2 top-14 
+                               text-[10px] text-[#ff0033] opacity-0 
+                               group-hover:opacity-100">
+                CV
+              </span>
+            </Link>
+
+            {/* ================= MENU NODE ================= */}
+            <div className="relative group w-12 h-12 flex items-center justify-center
+                            bg-[#2a0000] rounded-full
+                            border border-[#ff0033]
+                            shadow-[0_0_10px_#ff0033,0_0_25px_#ff003344]
+                            hover:shadow-[0_0_15px_#ff0033,0_0_45px_#ff003388]
+                            hover:scale-110 transition-all duration-300">
+
+              <Menu
+                isOpen={toggle}
+                setIsOpen={setToggle}
+                navLinks={navLinks}
+                setActive={setActive}
+                setTerminalOpen={setTerminalOpen}
+              />
+
+              <span className="absolute left-1/2 -translate-x-1/2 top-14 
+                               text-[10px] text-[#ff0033] opacity-0 
+                               group-hover:opacity-100">
+                Menu
+              </span>
+            </div>
 
           </div>
         </div>
       </nav>
+
+      {/* TERMINAL OVERLAY */}
+      {terminalOpen && (
+        <TerminalOv onClose={() => setTerminalOpen(false)} />
+        
+      )}
+       <MPT open={showMpt} onClose={() => setMpt(false)} />
     </>
   );
 };
