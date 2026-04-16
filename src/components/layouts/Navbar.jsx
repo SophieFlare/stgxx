@@ -7,24 +7,24 @@ import sLogo from "/favicon.ico";
 import { HomeSlider } from "../ui/buttons/HomeSlider";
 import Menu from "../ui/buttons/Menu";
 import TerminalOv from "../it/TerminalOv";
+import { useAudio } from "../ui/devices/audio/AudiotContext";
+import MPT from "../ui/devices/MPT";
 
-const Navbar = ({ setMpt }) => {
+const Navbar = () => {
   const [active, setActive] = useState("");
   const [toggle, setToggle] = useState(false);
-  const [phoneFullScreen, setPhoneFullScreen] = useState(false);
   const [showHomeSlider, setShowHomeSlider] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
-  
+  const [showMPT, setShowMPT] = useState(false);
+
   const lenisRef = useRef(null);
 
-  const handleScrollToSection = (id) => {
-    const element = document.getElementById(id);
-    if (element) element.scrollIntoView({ behavior: "smooth" });
-  };
+  // AUDIO
+  const { toggleMusic, isPlaying } = useAudio();
 
   return (
     <>
-      <nav className="w-full fixed top-0 z-40 px-6 py-4 bg-[#0a0000]/40 backdrop-blur-md border-b border-[#ff003344] shadow-[0_0_12px_#ff003355]">
+      <nav className="w-full fixed top-0 z-40 px-6 py-4 bg-[#0a0000]/40 backdrop-blur-md border-b border-[#ff003344] shadow-[0_0_12px_#ff003355] overflow-visible">
         <div className="flex justify-between items-center w-full">
 
           {/* LOGO */}
@@ -38,117 +38,106 @@ const Navbar = ({ setMpt }) => {
           {/* RIGHT SIDE */}
           <div className="flex items-center gap-4 ml-auto relative">
 
-            {/* ================= HS NODE ================= */}
-            <div className="relative group">
+            {/* ================= HOME SLIDER ================= */}
+            <div className="relative group overflow-visible">
               <button
                 onClick={() => setShowHomeSlider(!showHomeSlider)}
                 className="w-12 h-12 flex items-center justify-center
                            bg-[#2a0000] rounded-full
                            border border-[#ff0033]
                            shadow-[0_0_10px_#ff0033,0_0_25px_#ff003344]
-                           hover:shadow-[0_0_15px_#ff0033,0_0_45px_#ff003388]
                            hover:scale-110 transition-all duration-300"
               >
-                {/* SVG GRID / NODE ICON */}
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                  <path d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z"
-                        stroke="#ff0033" strokeWidth="2" />
+                  <path
+                    d="M4 4h6v6H4V4zm10 0h6v6h-6V4zM4 14h6v6H4v-6zm10 0h6v6h-6v-6z"
+                    stroke="#ff0033"
+                    strokeWidth="2"
+                  />
                 </svg>
               </button>
 
-              <span className="absolute left-1/2 -translate-x-1/2 top-14 
-                               text-[10px] text-[#ff0033] opacity-0 
-                               group-hover:opacity-100 transition-all">
+              <span className="absolute left-1/2 -translate-x-1/2 top-14
+                               text-[10px] text-[#ff0033] opacity-0
+                               group-hover:opacity-100 transition-all z-[9999]">
                 Home Slider
               </span>
 
               {showHomeSlider && (
-                <div className="absolute top-1/2 -translate-y-1/2 right-full mr-4 z-30">
+                <div className="absolute top-1/2 -translate-y-1/2 right-full mr-4 z-50">
                   <HomeSlider lenis={lenisRef} />
                 </div>
               )}
             </div>
 
-<button
-  onClick={() => setMpt(prev => !prev)}
-  className="relative group w-12 h-12 flex items-center justify-center
-             bg-[#2a0000] rounded-full
-             border border-[#ff0033]
-             shadow-[0_0_10px_#ff0033,0_0_25px_#ff003344]
-             hover:shadow-[0_0_15px_#ff0033,0_0_45px_#ff003388]
-             hover:scale-110 transition-all duration-300"
->
+            {/* ================= MP3 BUTTON ================= */}
+            <button
+              onClick={() => {
+                toggleMusic();
+                setShowMPT((prev) => !prev);
+              }}
+              className="relative group w-12 h-12 flex items-center justify-center
+                         bg-[#2a0000] rounded-full
+                         border border-[#ff0033]
+                         shadow-[0_0_10px_#ff0033,0_0_25px_#ff003344]
+                         hover:scale-110 transition-all duration-300"
+            >
+              {isPlaying ? (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <rect x="6" y="5" width="4" height="14" fill="#ff0033" />
+                  <rect x="14" y="5" width="4" height="14" fill="#ff0033" />
+                </svg>
+              ) : (
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+                  <path d="M8 5v14l11-7z" fill="#ff0033" />
+                </svg>
+              )}
 
-  {/* MUSIC SVG ICON */}
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-    <path
-      d="M9 18a2 2 0 1 0 0-4 2 2 0 0 0 0 4zm0 0V6l10-2v10"
-      stroke="#ff0033"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <circle cx="19" cy="16" r="2" stroke="#ff0033" strokeWidth="2" />
-  </svg>
+              <span className="absolute left-1/2 -translate-x-1/2 top-14
+                               text-[10px] text-[#ff0033] opacity-0
+                               group-hover:opacity-100 z-[9999]">
+                MP3 Player
+              </span>
+            </button>
 
-  {/* HOVER TEXT */}
-  <span className="absolute left-1/2 -translate-x-1/2 top-14 
-                   text-[10px] text-[#ff0033] opacity-0 
-                   group-hover:opacity-100 transition-all">
-    MP3 Player
-  </span>
-
-</button>
-            {/* ================= IT NODE ================= */}
+            {/* ================= IT ================= */}
             <Link
               to="/it/itSupport"
-              className="relative group w-12 h-12 flex items-center justify-center
+              className="w-12 h-12 flex items-center justify-center
                          bg-[#2a0000] rounded-full
                          border border-[#ff0033]
-                         shadow-[0_0_10px_#ff0033,0_0_25px_#ff003344]
-                         hover:shadow-[0_0_15px_#ff0033,0_0_45px_#ff003388]
                          hover:scale-110 transition-all duration-300"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path d="M12 2l4 7H8l4-7zm0 20l-4-7h8l-4 7z"
-                      stroke="#ff0033" strokeWidth="2" />
+                <path
+                  d="M12 2l4 7H8l4-7zm0 20l-4-7h8l-4 7z"
+                  stroke="#ff0033"
+                  strokeWidth="2"
+                />
               </svg>
-
-              <span className="absolute left-1/2 -translate-x-1/2 top-14 
-                               text-[10px] text-[#ff0033] opacity-0 
-                               group-hover:opacity-100">
-                IT Support
-              </span>
             </Link>
 
-            {/* ================= CV NODE ================= */}
+            {/* ================= CV ================= */}
             <Link
               to="/pages/cv"
-              className="relative group w-12 h-12 flex items-center justify-center
+              className="w-12 h-12 flex items-center justify-center
                          bg-[#2a0000] rounded-full
                          border border-[#ff0033]
-                         shadow-[0_0_10px_#ff0033,0_0_25px_#ff003344]
-                         hover:shadow-[0_0_15px_#ff0033,0_0_45px_#ff003388]
                          hover:scale-110 transition-all duration-300"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-                <path d="M6 2h9l3 3v17H6V2z"
-                      stroke="#ff0033" strokeWidth="2" />
+                <path
+                  d="M6 2h9l3 3v17H6V2z"
+                  stroke="#ff0033"
+                  strokeWidth="2"
+                />
               </svg>
-
-              <span className="absolute left-1/2 -translate-x-1/2 top-14 
-                               text-[10px] text-[#ff0033] opacity-0 
-                               group-hover:opacity-100">
-                CV
-              </span>
             </Link>
 
-            {/* ================= MENU NODE ================= */}
-            <div className="relative group w-12 h-12 flex items-center justify-center
+            {/* ================= MENU ================= */}
+            <div className="w-12 h-12 flex items-center justify-center
                             bg-[#2a0000] rounded-full
                             border border-[#ff0033]
-                            shadow-[0_0_10px_#ff0033,0_0_25px_#ff003344]
-                            hover:shadow-[0_0_15px_#ff0033,0_0_45px_#ff003388]
                             hover:scale-110 transition-all duration-300">
 
               <Menu
@@ -158,24 +147,23 @@ const Navbar = ({ setMpt }) => {
                 setActive={setActive}
                 setTerminalOpen={setTerminalOpen}
               />
-
-              <span className="absolute left-1/2 -translate-x-1/2 top-14 
-                               text-[10px] text-[#ff0033] opacity-0 
-                               group-hover:opacity-100">
-                Menu
-              </span>
             </div>
 
           </div>
         </div>
       </nav>
 
-      {/* TERMINAL OVERLAY */}
+      {/* ================= TERMINAL ================= */}
       {terminalOpen && (
         <TerminalOv onClose={() => setTerminalOpen(false)} />
-        
       )}
-     
+
+      {/* ================= MP3 PLAYER (BOTTOM RIGHT) ================= */}
+      {showMPT && (
+        <div className="fixed bottom-6 right-6 z-[9999]">
+          <MPT />
+        </div>
+      )}
     </>
   );
 };

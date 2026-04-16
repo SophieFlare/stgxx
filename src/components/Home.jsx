@@ -1,31 +1,25 @@
 import { useState } from "react";
-import {
-  Overview,
-  
-  Experience,
-  Hero,
-  Navbar,
-  Tech,
-  Projects,
-  StarsCanvas,
-} from "./index";
-
 import LoadingPage from "./LoadingPage";
-import About from "./About";
-import Skills from "./Skills";
-import Journey from "./Journey";
-import Footer from "./layouts/Footer";
-import Carousel from "./Carousel";
 
-/* ✅ GLOBAL FLAG — remembers if loading already happened */
+import Navbar from "./layouts/Navbar";
+import Hero from "./Hero";
+import About from "./About";
+import Journey from "./Journey";
+import Overview from "./Overview";
+import Experience from "./Experience";
+import Tech from "./Tech";
+import Projects from "./Projects";
+import Skills from "./Skills";
+import Carousel from "./Carousel";
+import Footer from "./layouts/Footer";
+
 let hasLoadedOnce = false;
 
 export default function Home() {
-  /* ✅ only show loader first time */
   const [showIntro, setShowIntro] = useState(!hasLoadedOnce);
 
   const handleFinish = () => {
-    hasLoadedOnce = true; // remember forever (until refresh)
+    hasLoadedOnce = true;
     setShowIntro(false);
   };
 
@@ -34,58 +28,22 @@ export default function Home() {
       {showIntro ? (
         <LoadingPage onFinish={handleFinish} />
       ) : (
-        <div className="relative min-h-screen font-mono text-white overflow-x-hidden bg-terminal">
+        <div className="bg-terminal text-white min-h-screen">
+
           <Navbar />
 
-          {/* HOME */}
-          <section id="home">
-            <Hero />
-          </section>
+          <Hero />
+          <About />
+          <Journey />
+          <Overview />
+          <Experience />
+          <Tech />
+          <Projects />
+          <Skills />
+          <Carousel />
 
-          {/* ABOUT */}
-          <section id="about">
-            <About />
-          </section>
-
-          {/* JOURNEY */}
-          <section id="journey">
-            <Journey />
-          </section>
-
-          {/* OVERVIEW */}
-          <section id="overview">
-            <Overview />
-          </section>
-
-          {/* EXPERIENCE */}
-          <section id="experience">
-            <Experience />
-          </section>
-
-          {/* TECH */}
-          <section id="tech">
-            <Tech />
-          </section>
-
-          {/* PROJECTS */}
-          <section id="projects">
-            <Projects />
-          </section>
-
-          {/* SKILLS */}
-          <section id="skills">
-            <Skills />
-          </section>
-
-          {/* GALLERY / CAROUSEL */}
-          <section id="gallery">
-            <Carousel />
-          </section>
-
-       
-
-          <StarsCanvas />
           <Footer />
+
         </div>
       )}
     </>
