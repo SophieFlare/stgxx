@@ -13,10 +13,23 @@ import Skills from "./Skills";
 import Carousel from "./Carousel";
 import Footer from "./layouts/Footer";
 
+import Terminal from "./layouts/terminal/Terminal";
+import SoposTerm from "./server/SoposTerm";
+
+import { createRouter } from "./network/router";
+import { createPacket } from "./network/client";
+
 let hasLoadedOnce = false;
 
 export default function Home() {
   const [showIntro, setShowIntro] = useState(!hasLoadedOnce);
+
+  // ✅ logs state MUST be inside component
+  const [userLogs, setUserLogs] = useState([]);
+  const [sopoLogs, setSopoLogs] = useState([]);
+
+  // ✅ router MUST be inside component
+  const router = createRouter({ setUserLogs, setSopoLogs });
 
   const handleFinish = () => {
     hasLoadedOnce = true;
@@ -32,6 +45,21 @@ export default function Home() {
 
           <Navbar />
 
+          {/* USER TERMINAL */}
+          <Terminal
+            logs={userLogs}
+            onSend={(input) => {
+              const packet = createPacket(input);
+
+              setUserLogs((prev) => [...prev, `$ ${input}`]);
+
+              router.routePacket(packet);
+            }}
+          />
+
+          {/* SOPO TERMINAL */}
+          <SoposTerm logs={sopoLogs} />
+
           <Hero />
           <About />
           <Journey />
@@ -41,7 +69,6 @@ export default function Home() {
           <Projects />
           <Skills />
           <Carousel />
-
           <Footer />
 
         </div>

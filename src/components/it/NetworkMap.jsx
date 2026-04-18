@@ -92,19 +92,29 @@ export default function NetworkMap() {
 
       </div>
 
-      {/* RIGHT PANEL */}
-      <div className="absolute right-[10%] top-[32%] font-mono">
-    
-       <OSI/>
-        <div className="absolute right-[12%] top-[60%] font-mono">
-    
-<WiFi/>
-       <div className="absolute right-[12%] top-[122%] font-mono">
-    
-        <NetTopology/>
-      </div>
-       </div>
-       </div>
+   <div className="absolute right-[10%] top-0 h-full flex flex-col justify-between items-center font-mono">
+
+  <div className="h-1/3 flex items-start justify-center w-full">
+    <div className="w-[300px] flex justify-center">
+     <NetTopology /> 
+    </div>
+  </div>
+
+  <div className="h-1/3 flex items-center justify-center w-full">
+    <div className="w-[300px] flex justify-center">
+      <WiFi />
+    </div>
+  </div>
+
+  <div className="h-1/3 flex items-end justify-center w-full">
+    <div className="w-[300px] flex justify-center">
+      <OSI />
+    </div>
+  </div>
+
+</div>
+      
+ 
 
     </div>
   );

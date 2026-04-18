@@ -6,29 +6,13 @@ import "../styles/hero.css";
 import AkamePFP from "../assets/scarlet.jpg";
 
 const Hero = () => {
-  const [logs, setLogs] = useState([]);
+  
   const [systemStats, setSystemStats] = useState({ cpu: 12, ram: 24, temp: 41, gpu: 18 });
   const [monitorOpen, setMonitorOpen] = useState(false);
   const [scannerOpen, setScannerOpen] = useState(false);
   const [deviceLogs, setDeviceLogs] = useState([]);
 
-  useEffect(() => {
-    const terminalLines = [
-      "[*] Initializing cyberdeck...",
-      "[✓] Loading shaders...",
-      "[*] Hacking mainframe...",
-      "[!WARN] Firewall detected",
-      "[✓] Proxy connected",
-      "[*] Downloading 3D assets...",
-      "[✓] Portfolio ready",
-    ];
-    let index = 0;
-    const interval = setInterval(() => {
-      if (index < terminalLines.length) setLogs(prev => [...prev, terminalLines[index++]]);
-      else clearInterval(interval);
-    }, 400);
-    return () => clearInterval(interval);
-  }, []);
+ 
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -83,14 +67,7 @@ const Hero = () => {
         </h1>
       </div>
 
-      {/* TERMINAL LOGS */}
-      <div className="absolute bottom-4 left-0 w-[35%] z-10 flex flex-col gap-1">
-        {logs.map((line, i) => (
-          <p key={i} className="text-[#ff0033] font-mono text-xs sm:text-sm leading-snug" style={{ textShadow: "0 0 2px #ff0033, 0 0 5px #8b0000" }}>
-            <GlitchText>{line}</GlitchText>
-          </p>
-        ))}
-      </div>
+      
 
       {/* USER PFP PANEL */}
       <div className="pfp-panel absolute md:translate-x-[10%] md:translate-y-[40%]">
