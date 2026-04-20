@@ -9,10 +9,14 @@ const UserTerminal = ({ onClose }) => {
   const [binaryActive, setBinaryActive] = useState(false);
   const [showBinaryWindow, setShowBinaryWindow] = useState(false);
 
-  // 🔥 bridge for boot-triggered chaos
   useEffect(() => {
     window.__triggerBinaryChaos = () => {
       setBinaryActive(true);
+
+      // 💀 AFTER OVERLAY MOMENT → spawn window
+      setTimeout(() => {
+        setShowBinaryWindow(true);
+      }, 1500); // ⬅️ match your overlay feel
     };
 
     window.__openBinaryWindow = () => {
@@ -35,10 +39,10 @@ const UserTerminal = ({ onClose }) => {
         <TerminalLogs onClose={onClose} />
       )}
 
-      {/* 🌊 BACKGROUND BINARY RAIN */}
+      {/* 🌊 BINARY RAIN (UNCHANGED — YOU LIKE TIMING) */}
       {binaryActive && <BinaryOverlay />}
 
-      {/* 🪟 POPUP BINARY WINDOW */}
+      {/* 🪟 WINDOW APPEARS AFTER OVERLAY RUNS */}
       {showBinaryWindow && (
         <BinaryWindow onClose={() => setShowBinaryWindow(false)} />
       )}
