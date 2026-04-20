@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useEffect, useRef } from "react";
 import { useTerminal } from "./useTerminal";
 import GlitchText from "../../atoms/GlitchText";
 import HelpWindow from "./HelpWindow";
@@ -6,9 +6,7 @@ import HelpWindow from "./HelpWindow";
 const TerminalLogs = ({ onSend }) => {
   const { output, input, setInput, handleKeyDown } = useTerminal();
 
-  const [open, setOpen] = useState(false);
-  const [showHelpWindow, setShowHelpWindow] = useState(false);
-  const [ready, setReady] = useState(false);
+  const [showHelpWindow, setShowHelpWindow] = React.useState(false);
 
   const bottomRef = useRef(null);
 
@@ -22,11 +20,6 @@ const TerminalLogs = ({ onSend }) => {
     "trace",
   ];
 
-  // simulate boot delay
-  useEffect(() => {
-    setTimeout(() => setReady(true), 1500);
-  }, []);
-
   // auto scroll
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -37,31 +30,14 @@ const TerminalLogs = ({ onSend }) => {
     handleKeyDown(e);
 
     if (e.key === "Enter" && input.trim() !== "") {
-      if (onSend) {
-        onSend(input); // 🔥 send to Cable (parent system)
-      }
-
+      if (onSend) onSend(input);
       setInput("");
     }
   };
 
-  // CLOSED STATE
-  if (!open) {
-    return (
-      <button
-        onClick={() => setOpen(true)}
-        className="fixed bottom-4 left-4 z-50 text-[#ff0033] border border-[#ff0033] px-3 py-1 text-xs font-mono
-        animate-pulse shadow-[0_0_10px_#ff0033] hover:shadow-[0_0_20px_#ff0033]"
-      >
-        {ready ? "OPEN TERMINAL" : "INITIALIZING..."}
-      </button>
-    );
-  }
-
-  // OPEN TERMINAL
   return (
     <>
-      <div className="fixed bottom-4 left-4 z-50 bg-black/80 border border-[#ff0033] p-3 font-mono text-xs sm:text-sm w-[90%] sm:w-[500px] shadow-[0_0_20px_#ff0033] rounded-lg animate-[fadeIn_0.3s_ease]">
+      <div className="bg-black/80 border border-[#ff0033] p-3 font-mono text-xs sm:text-sm w-[100%] shadow-[0_0_20px_#ff0033] rounded-lg animate-[fadeIn_0.3s_ease]">
 
         {/* HEADER */}
         <div className="flex justify-between text-[#ff0033] mb-2">
@@ -74,8 +50,6 @@ const TerminalLogs = ({ onSend }) => {
             >
               ?
             </button>
-
-            <button onClick={() => setOpen(false)}>✕</button>
           </div>
         </div>
 
@@ -116,10 +90,9 @@ const TerminalLogs = ({ onSend }) => {
             autoFocus
           />
         </div>
-
       </div>
 
-      {/* HELP */}
+      {/* HELP WINDOW */}
       <HelpWindow
         show={showHelpWindow}
         onClose={() => setShowHelpWindow(false)}

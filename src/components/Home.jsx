@@ -16,7 +16,6 @@ import Footer from "./layouts/Footer";
 import UserTerminal from "./network/terminal/UserTerminal";
 import SoposTerm from "./network/SoposTerm";
 
-import { createConnection } from "./network/Connection";
 
 let hasLoadedOnce = false;
 
@@ -24,17 +23,7 @@ export default function Home() {
   const [showIntro, setShowIntro] = useState(!hasLoadedOnce);
 
   const [userLogs, setUserLogs] = useState([]);
-  const [sopoLogs, setSopoLogs] = useState([]);
 
-  // ✅ FIX: MISSING STATE (THIS WAS BREAKING EVERYTHING)
-  const [isConnected, setIsConnected] = useState(false);
-
-  const connection = createConnection({
-    setUserLogs,
-    setSopoLogs,
-    isConnected,
-    setIsConnected,
-  });
 
   const handleFinish = () => {
     hasLoadedOnce = true;
@@ -50,11 +39,7 @@ export default function Home() {
 
           <Navbar />
 
-          {/* USER TERMINAL */}
-          <UserTerminal onSend={connection.execute} />
-
-          {/* SOPO TERMINAL */}
-          <SoposTerm logs={sopoLogs} />
+  
 
           {/* PAGE CONTENT */}
           <Hero />
