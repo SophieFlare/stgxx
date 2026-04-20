@@ -1,4 +1,3 @@
-
 import React, { useEffect, useState } from "react";
 
 const generateBinary = () =>
@@ -6,7 +5,6 @@ const generateBinary = () =>
     Math.random() > 0.5 ? "1" : "0"
   ).join("");
 
-// 🪟 single mini window component
 const MiniWindow = ({ size, position, color }) => {
   const [lines, setLines] = useState([]);
 
@@ -24,12 +22,16 @@ const MiniWindow = ({ size, position, color }) => {
 
   return (
     <div
-      className="absolute border overflow-hidden font-mono"
+      className="absolute border font-mono"
       style={{
         width: size.width,
         height: size.height,
         top: position.top,
         left: position.left,
+
+        // 🔥 FIX: true positioning (centered instead of top-left anchored)
+        transform: "translate(-50%, -50%)",
+
         borderColor: color,
         backgroundColor: "rgba(0,0,0,0.9)",
         boxShadow: `0 0 20px ${color}`,
@@ -37,10 +39,10 @@ const MiniWindow = ({ size, position, color }) => {
     >
       {/* header */}
       <div
-        className="flex justify-between px-2 py-1 text-[10px] border-b"
+        className="px-2 py-1 text-[10px] border-b"
         style={{ borderColor: color, color }}
       >
-        <span>STREAM.exe</span>
+        STREAM.exe
       </div>
 
       {/* binary content */}
@@ -55,33 +57,21 @@ const MiniWindow = ({ size, position, color }) => {
   );
 };
 
-const BinaryWindow = ({ onClose }) => {
+const BinaryStreams = () => {
   return (
-    <div className="fixed inset-0 z-50 bg-black overflow-hidden">
+    // 🔥 FIX: proper positioning layer
+    <div className="absolute inset-0">
 
-      {/* TOP BAR (main container) */}
-      <div className="flex justify-between items-center px-4 py-2 border-b border-red-600 text-red-400 font-mono text-xs">
-        <span>SYSTEM_INFECTION.exe</span>
-
-        <button
-          onClick={onClose}
-          className="border border-red-600 px-2 hover:bg-red-600 hover:text-black"
-        >
-          x
-        </button>
-      </div>
-
-      {/* 🌊 MULTI MINI WINDOWS */}
       <MiniWindow
         size={{ width: "180px", height: "140px" }}
-        position={{ top: "20%", left: "10%" }}
+        position={{ top: "30%", left: "18%" }}
         color="#ff0033"
       />
 
       <MiniWindow
         size={{ width: "220px", height: "160px" }}
-        position={{ top: "30%", left: "55%" }}
-        color="#ffffff"
+        position={{ top: "60%", left: "91%" }}
+        color="red"
       />
 
       <MiniWindow
@@ -94,4 +84,4 @@ const BinaryWindow = ({ onClose }) => {
   );
 };
 
-export default BinaryWindow;
+export default BinaryStreams;
