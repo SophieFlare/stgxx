@@ -11,7 +11,7 @@ const LoadingPage = ({ onFinish }) => {
   const [showButton, setShowButton] = useState(false);
   const [started, setStarted] = useState(false);
 
-  const fullText = "HELLO WORLD";
+  const fullText = "HELLO_WORLD";
   const paragraphText = "Welcome to my 3D PORTFOLIO";
 
   const titleRef = useRef(null);

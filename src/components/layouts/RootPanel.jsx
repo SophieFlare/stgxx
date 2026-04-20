@@ -34,7 +34,7 @@ const RootPanel = () => {
 
       {userOpen && (
         <div className="fixed bottom-20 left-4 z-50 w-[320px]">
-          <UserTerminal />
+   <UserTerminal onClose={() => setUserOpen(false)} />
         </div>
 
         

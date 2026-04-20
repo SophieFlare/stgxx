@@ -3,11 +3,9 @@ import { useTerminal } from "./useTerminal";
 import GlitchText from "../../atoms/GlitchText";
 import HelpWindow from "./HelpWindow";
 
-const TerminalLogs = ({ onSend }) => {
+const TerminalLogs = ({ onClose }) => {
   const { output, input, setInput, handleKeyDown } = useTerminal();
-
   const [showHelpWindow, setShowHelpWindow] = React.useState(false);
-
   const bottomRef = useRef(null);
 
   const suggestions = [
@@ -18,45 +16,51 @@ const TerminalLogs = ({ onSend }) => {
     "whoami",
     "ipconfig",
     "trace",
+    "connecttosopo",
   ];
 
-  // auto scroll
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [output]);
 
-  // ENTER HANDLER
   const handleKey = (e) => {
-    handleKeyDown(e);
-
-    if (e.key === "Enter" && input.trim() !== "") {
-      if (onSend) onSend(input);
-      setInput("");
+    if (e.key === "Enter") {
+      if (!input.trim()) return;
+      handleKeyDown(e);
     }
   };
 
   return (
     <>
-      <div className="bg-black/80 border border-[#ff0033] p-3 font-mono text-xs sm:text-sm w-[100%] shadow-[0_0_20px_#ff0033] rounded-lg animate-[fadeIn_0.3s_ease]">
+      <div className="w-full max-w-6xl mx-auto bg-black/90 border border-red-600 shadow-[0_0_35px_#ff0033] font-mono text-sm flex flex-col overflow-hidden">
+        
+        {/* TOP BAR */}
+        <div className="flex items-center justify-between px-4 py-2 border-b border-red-700 bg-black/60">
+          <span className="text-red-500 tracking-widest text-xs">
+            USER_TERMINAL.exe
+          </span>
 
-        {/* HEADER */}
-        <div className="flex justify-between text-[#ff0033] mb-2">
-          <span>USER_TERMINAL.exe</span>
-
-          <div className="flex gap-2">
+          <div className="flex items-center gap-2">
             <button
               onClick={() => setShowHelpWindow(true)}
-              className="border border-[#ff0033] px-2 text-xs"
+              className="text-red-400 border border-red-600 px-2 py-0.5 text-xs hover:bg-red-600 hover:text-black transition"
             >
               ?
+            </button>
+
+            <button
+              onClick={onClose} // ✅ controlled by parent
+              className="text-red-400 border border-red-600 px-2 py-0.5 text-xs hover:bg-red-600 hover:text-black transition"
+            >
+              x
             </button>
           </div>
         </div>
 
         {/* OUTPUT */}
-        <div className="h-40 overflow-y-auto text-[#ff0033]">
+        <div className="h-[480px] overflow-y-auto px-5 py-3 text-red-400 space-y-1 bg-black/80 text-[11px] leading-[1.2]">
           {output.map((line, i) => (
-            <p key={i}>
+            <p key={i} className="leading-tight">
               <GlitchText>{line}</GlitchText>
             </p>
           ))}
@@ -65,12 +69,15 @@ const TerminalLogs = ({ onSend }) => {
 
         {/* SUGGESTIONS */}
         {input && (
-          <div className="text-xs text-gray-400 mb-1">
+          <div className="px-4 py-1 text-xs text-gray-500 border-t border-red-900 bg-black/70">
             {suggestions
               .filter((cmd) => cmd.startsWith(input.toLowerCase()))
-              .slice(0, 4)
+              .slice(0, 5)
               .map((cmd, i) => (
-                <span key={i} className="mr-2 text-red-400">
+                <span
+                  key={i}
+                  className="mr-3 text-red-400 cursor-pointer hover:text-red-200"
+                >
                   {cmd}
                 </span>
               ))}
@@ -78,11 +85,11 @@ const TerminalLogs = ({ onSend }) => {
         )}
 
         {/* INPUT */}
-        <div className="flex items-center mt-2">
-          <span className="text-[#ff0033]">$</span>
+        <div className="flex items-center px-5 py-2 border-t border-red-700 bg-black/90 text-[11px]">
+          <span className="text-red-500 mr-2">$</span>
 
           <input
-            className="bg-transparent outline-none text-[#ff0033] w-full ml-2"
+            className="bg-transparent outline-none text-red-400 w-full"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKey}
@@ -92,7 +99,6 @@ const TerminalLogs = ({ onSend }) => {
         </div>
       </div>
 
-      {/* HELP WINDOW */}
       <HelpWindow
         show={showHelpWindow}
         onClose={() => setShowHelpWindow(false)}

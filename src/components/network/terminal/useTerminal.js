@@ -1,10 +1,11 @@
 import { useState } from "react";
 import { commands } from "./commands";
+import { emit } from "./eventBus";
 
 export const useTerminal = () => {
   const [output, setOutput] = useState([
     "Network Terminal v3.0",
-    "Type 'help' for commands"
+    "Type 'help' for commands",
   ]);
 
   const [input, setInput] = useState("");
@@ -19,13 +20,31 @@ export const useTerminal = () => {
       return;
     }
 
-    // 🛰 TRACE COMMAND (dynamic)
+    // 🔗 CONNECT TO SOPO (MUST BE HERE TOP LEVEL)
+    if (base === "connecttosopo") {
+      setOutput((prev) => [
+        ...prev,
+        "> connecttosopo",
+        "Initializing connection...",
+        "Routing through network...",
+        "Signal sent to SOPO terminal.",
+      ]);
+
+      emit("CONNECT_SOPO", {
+        from: "user-terminal",
+        time: Date.now(),
+      });
+
+      return;
+    }
+
+    // 🛰 TRACE COMMAND
     if (base === "trace") {
       if (!arg) {
         setOutput((prev) => [
           ...prev,
           "> trace",
-          "ERROR: missing IP address"
+          "ERROR: missing IP address",
         ]);
         return;
       }
@@ -37,25 +56,25 @@ export const useTerminal = () => {
         "3  ISP NODE     12ms",
         "4  CORE ROUTER  18ms",
         `5  ${arg}  23ms`,
-        "Trace complete."
+        "Trace complete.",
       ];
 
       setOutput((prev) => [...prev, `> trace ${arg}`, ...fakeTrace]);
       return;
     }
 
-    // normal commands
+    // 📦 NORMAL COMMANDS
     if (commands[base]) {
       setOutput((prev) => [
         ...prev,
         `> ${cmd}`,
-        ...commands[base]()
+        ...commands[base](),
       ]);
     } else {
       setOutput((prev) => [
         ...prev,
         `> ${cmd}`,
-        "ERROR: command not found"
+        "ERROR: command not found",
       ]);
     }
   };
@@ -76,6 +95,6 @@ export const useTerminal = () => {
     output,
     input,
     setInput,
-    handleKeyDown
+    handleKeyDown,
   };
 };
