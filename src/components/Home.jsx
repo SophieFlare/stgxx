@@ -13,23 +13,28 @@ import Skills from "./Skills";
 import Carousel from "./Carousel";
 import Footer from "./layouts/Footer";
 
-import Terminal from "./layouts/terminal/Terminal";
-import SoposTerm from "./server/SoposTerm";
+import UserTerminal from "./network/terminal/UserTerminal";
+import SoposTerm from "./network/SoposTerm";
 
-import { createRouter } from "./network/router";
-import { createPacket } from "./network/client";
+import { createConnection } from "./network/Connection";
 
 let hasLoadedOnce = false;
 
 export default function Home() {
   const [showIntro, setShowIntro] = useState(!hasLoadedOnce);
 
-  // ✅ logs state MUST be inside component
   const [userLogs, setUserLogs] = useState([]);
   const [sopoLogs, setSopoLogs] = useState([]);
 
-  // ✅ router MUST be inside component
-  const router = createRouter({ setUserLogs, setSopoLogs });
+  // ✅ FIX: MISSING STATE (THIS WAS BREAKING EVERYTHING)
+  const [isConnected, setIsConnected] = useState(false);
+
+  const connection = createConnection({
+    setUserLogs,
+    setSopoLogs,
+    isConnected,
+    setIsConnected,
+  });
 
   const handleFinish = () => {
     hasLoadedOnce = true;
@@ -46,20 +51,12 @@ export default function Home() {
           <Navbar />
 
           {/* USER TERMINAL */}
-          <Terminal
-            logs={userLogs}
-            onSend={(input) => {
-              const packet = createPacket(input);
-
-              setUserLogs((prev) => [...prev, `$ ${input}`]);
-
-              router.routePacket(packet);
-            }}
-          />
+          <UserTerminal onSend={connection.execute} />
 
           {/* SOPO TERMINAL */}
           <SoposTerm logs={sopoLogs} />
 
+          {/* PAGE CONTENT */}
           <Hero />
           <About />
           <Journey />

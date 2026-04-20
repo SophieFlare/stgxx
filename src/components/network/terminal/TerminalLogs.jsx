@@ -2,11 +2,9 @@ import React, { useState, useEffect, useRef } from "react";
 import { useTerminal } from "./useTerminal";
 import GlitchText from "../../atoms/GlitchText";
 import HelpWindow from "./HelpWindow";
-import { useSocket } from "../../server/useSocket";
 
-const TerminalLogs = () => {
+const TerminalLogs = ({ onSend }) => {
   const { output, input, setInput, handleKeyDown } = useTerminal();
-  const { sendMessage } = useSocket(); // ✅ SOCKET HERE
 
   const [open, setOpen] = useState(false);
   const [showHelpWindow, setShowHelpWindow] = useState(false);
@@ -34,16 +32,20 @@ const TerminalLogs = () => {
     bottomRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [output]);
 
-  // ENTER HANDLER (THIS IS THE FIX 🔥)
+  // ENTER HANDLER
   const handleKey = (e) => {
     handleKeyDown(e);
 
     if (e.key === "Enter" && input.trim() !== "") {
-      sendMessage(input); // send to server
+      if (onSend) {
+        onSend(input); // 🔥 send to Cable (parent system)
+      }
+
+      setInput("");
     }
   };
 
-  // ================= CLOSED STATE =================
+  // CLOSED STATE
   if (!open) {
     return (
       <button
@@ -56,7 +58,7 @@ const TerminalLogs = () => {
     );
   }
 
-  // ================= OPEN TERMINAL =================
+  // OPEN TERMINAL
   return (
     <>
       <div className="fixed bottom-4 left-4 z-50 bg-black/80 border border-[#ff0033] p-3 font-mono text-xs sm:text-sm w-[90%] sm:w-[500px] shadow-[0_0_20px_#ff0033] rounded-lg animate-[fadeIn_0.3s_ease]">
