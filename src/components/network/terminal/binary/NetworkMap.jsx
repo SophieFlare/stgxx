@@ -1,5 +1,9 @@
 import React, { useEffect, useState } from "react";
 import NetworkHUD from "./NetworkHUD";
+
+import { FaServer, FaWifi, FaNetworkWired } from "react-icons/fa";
+import { MdLan } from "react-icons/md";
+
 const nodes = [
   { id: "CORE", type: "core", x: 50, y: 15 },
 
@@ -18,22 +22,26 @@ const nodes = [
 const connections = [
   ["CORE", "ROUTER-1"],
   ["CORE", "ROUTER-2"],
-
   ["ROUTER-1", "LAN-A"],
   ["ROUTER-1", "LAN-B"],
-
   ["ROUTER-2", "LAN-C"],
   ["ROUTER-2", "LAN-D"],
-
   ["LAN-A", "WIFI-1"],
   ["LAN-D", "WIFI-2"],
 ];
+
+// ✅ CORRECT WAY: store COMPONENTS, not JSX
+const iconMap = {
+  core: FaServer,
+  router: FaNetworkWired,
+  lan: MdLan,
+  wifi: FaWifi,
+};
 
 const NetworkMap = () => {
   const [activeNode, setActiveNode] = useState(null);
   const [packets, setPackets] = useState([]);
 
-  // 🔥 random node activity
   useEffect(() => {
     const interval = setInterval(() => {
       const rand = nodes[Math.floor(Math.random() * nodes.length)];
@@ -43,7 +51,6 @@ const NetworkMap = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // ⚡ packet simulation (TCP / UDP)
   useEffect(() => {
     const interval = setInterval(() => {
       const [from, to] =
@@ -52,7 +59,7 @@ const NetworkMap = () => {
       setPackets((prev) => [
         ...prev,
         {
-          id: Date.now(),
+          id: Date.now() + Math.random(),
           from,
           to,
           type: Math.random() > 0.5 ? "TCP" : "UDP",
@@ -64,12 +71,11 @@ const NetworkMap = () => {
     return () => clearInterval(interval);
   }, []);
 
-  // 🚀 animate packets
   useEffect(() => {
     const interval = setInterval(() => {
       setPackets((prev) =>
         prev
-          .map((p) => ({ ...p, progress: p.progress + 0.05 }))
+          .map((p) => ({ ...p, progress: p.progress + 0.04 }))
           .filter((p) => p.progress < 1)
       );
     }, 50);
@@ -80,9 +86,12 @@ const NetworkMap = () => {
   const getNode = (id) => nodes.find((n) => n.id === id);
 
   return (
-    <div className="absolute inset-0 pointer-events-none font-mono">
+    <div className="fixed inset-0 font-mono  overflow-hidden">
 
-      {/* 🌐 CONNECTION LINES */}
+      {/* background grid */}
+      <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ff000055_1px,transparent_1px)] [background-size:20px_20px]" />
+
+      {/* CONNECTIONS */}
       <svg className="w-full h-full absolute">
         {connections.map(([a, b], i) => {
           const n1 = getNode(a);
@@ -95,12 +104,15 @@ const NetworkMap = () => {
               y1={`${n1.y}%`}
               x2={`${n2.x}%`}
               y2={`${n2.y}%`}
-              stroke="rgba(255,0,0,0.2)"
+              stroke="rgba(255,0,0,0.6)"
+              strokeWidth="3"
+              strokeLinecap="round"
+              filter="drop-shadow(0 0 5px red)"
             />
           );
         })}
 
-        {/* ⚡ PACKETS */}
+        {/* PACKETS */}
         {packets.map((p) => {
           const n1 = getNode(p.from);
           const n2 = getNode(p.to);
@@ -113,40 +125,51 @@ const NetworkMap = () => {
               key={p.id}
               cx={`${x}%`}
               cy={`${y}%`}
-              r="2"
+              r="3"
               fill={p.type === "TCP" ? "#00ffcc" : "#ff0033"}
             />
           );
         })}
       </svg>
 
-      {/* 🧠 NODES */}
+      {/* NODES */}
       {nodes.map((node) => {
-        let label = node.id;
-
-        if (node.type === "router") label = "🔀 " + label;
-        if (node.type === "wifi") label = "📡 " + label;
-        if (node.type === "lan") label = "🖧 " + label;
+        const Icon = iconMap[node.type];
 
         return (
           <div
             key={node.id}
-            className={`
-              absolute text-[10px]
-              ${activeNode === node.id ? "text-red-300 scale-110" : "text-red-700"}
-            `}
+            className="absolute flex items-center justify-center"
             style={{
               top: `${node.y}%`,
               left: `${node.x}%`,
               transform: "translate(-50%, -50%)",
             }}
           >
-            ● {label}
+            <div
+              className={`
+                w-16 h-16 rounded-full
+                bg-black border border-red-600
+                flex flex-col items-center justify-center
+                text-red-500
+                shadow-[0_0_10px_rgba(255,0,0,0.6)]
+                transition-all duration-150
+                ${activeNode === node.id ? "scale-110 border-red-300 text-red-300 shadow-[0_0_18px_red]" : ""}
+              `}
+            >
+              <Icon size={18} />
+              <span className="text-[8px] mt-[2px] text-center">
+                {node.id}
+              </span>
+            </div>
           </div>
         );
       })}
-<div><NetworkHUD/></div>
 
+      {/* HUD overlay */}
+      <div className="absolute inset-0 pointer-events-none">
+        <NetworkHUD />
+      </div>
     </div>
   );
 };

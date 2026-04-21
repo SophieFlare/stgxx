@@ -8,8 +8,8 @@ const SSHBtn = ({ onOpen, locked = false }) => {
         onClick={onOpen}
         disabled={locked}
         className={`
-          px-12 py-4
-          border
+        px-10 py-4
+          border border-red-500
           tracking-widest
           transition-all duration-300
 

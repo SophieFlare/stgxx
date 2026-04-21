@@ -2,46 +2,38 @@ import React from "react";
 
 const TerminalBG = () => {
   return (
-    <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+    <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none bg-black">
 
-      {/* BASE */}
-      <div className="absolute inset-0 bg-black" />
-
-      {/* RADIAL RED GLOW */}
+      {/* RED GRID / CUBE SCANLINES */}
       <div
         className="absolute inset-0 opacity-20"
         style={{
-          background:
-            "radial-gradient(circle at 50% 50%, rgba(255,0,0,0.12), transparent 70%)",
+          backgroundImage: `
+            linear-gradient(rgba(255,0,0,0.25) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,0,0,0.25) 1px, transparent 1px)
+          `,
+          backgroundSize: "40px 40px",
         }}
       />
 
-      {/* SCANLINES */}
+      {/* EXTRA HORIZONTAL SCANLINES (movement feel) */}
       <div
-        className="absolute inset-0 opacity-[0.07]"
+        className="absolute inset-0 opacity-10"
         style={{
-          background:
-            "repeating-linear-gradient(to bottom, rgba(255,0,0,0.2) 0px, rgba(255,0,0,0.2) 1px, transparent 2px, transparent 4px)",
+          backgroundImage:
+            "repeating-linear-gradient(to bottom, rgba(255,0,0,0.25) 0px, rgba(255,0,0,0.25) 1px, transparent 3px, transparent 6px)",
+          animation: "scanMove 6s linear infinite",
         }}
       />
 
-      {/* SLOW MOVING LIGHT SWEEP */}
-      <div
-        className="absolute inset-0 opacity-10 animate-[pulse_6s_ease-in-out_infinite]"
-        style={{
-          background:
-            "linear-gradient(120deg, transparent, rgba(255,0,0,0.25), transparent)",
-        }}
-      />
+      {/* KEYFRAMES */}
+      <style>{`
+        @keyframes scanMove {
+          0% { transform: translateY(0px); }
+          100% { transform: translateY(40px); }
+        }
+      `}</style>
 
-      {/* VIGNETTE (edges darker = more cinematic) */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(circle, transparent 60%, rgba(0,0,0,0.9))",
-        }}
-      />
     </div>
   );
 };

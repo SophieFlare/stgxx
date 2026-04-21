@@ -18,6 +18,16 @@ const SSHOverlay = ({ open, onClose, onSuccess }) => {
   const fakeIP = () =>
     `${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}`;
 
+  const handlePaste = async () => {
+    try {
+      const text = await navigator.clipboard.readText();
+      setInput(text);
+      pushLog("Clipboard injected ✔");
+    } catch {
+      pushLog("Clipboard access denied ❌");
+    }
+  };
+
   const handleConnect = () => {
     if (loading) return;
 
@@ -52,11 +62,11 @@ const SSHOverlay = ({ open, onClose, onSuccess }) => {
             setStatus("CONNECTION ESTABLISHED ✔");
 
             setTimeout(() => {
-              onSuccess?.();   // 🔓 unlock NetCat
-              onClose();       // close overlay
+              onSuccess?.();
+              onClose();
             }, 1200);
 
-          }, 1000);
+          }, 900);
         }, 900);
       }, 800);
     }, 600);
@@ -68,34 +78,23 @@ const SSHOverlay = ({ open, onClose, onSuccess }) => {
       {/* HEADER */}
       <div className="flex justify-between px-4 py-2 border-b border-red-600">
         <span className="tracking-widest">SSH_PROTOCOL_INTERFACE.exe</span>
-        <button
-          onClick={onClose}
-          className="text-red-500 hover:text-red-300"
-        >
+        <button onClick={onClose} className="text-red-500 hover:text-red-300">
           ✕
         </button>
       </div>
 
-      {/* CONNECTION LINE */}
-      <svg className="absolute inset-0 w-full h-full pointer-events-none">
-        <line
-          x1="20%"
-          y1="50%"
-          x2="80%"
-          y2="50%"
-          stroke="red"
-          strokeWidth="2"
-          strokeDasharray="8 6"
-          className="animate-pulse"
-        />
-      </svg>
+      {/* 🔥 ENERGY LINK LINE */}
+      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+        <div className="w-[60%] h-[2px] bg-red-600 opacity-40 animate-pulse blur-sm" />
+      </div>
 
       {/* MAIN */}
       <div className="h-full flex items-center justify-between px-16">
 
-        {/* LEFT NODE */}
+        {/* 💻 LEFT NODE */}
         <div className="flex flex-col items-center gap-3">
-          <div className="w-24 h-24 border border-red-500 flex items-center justify-center text-3xl animate-pulse">
+          <div className="w-28 h-28 rounded-md border border-red-500 flex items-center justify-center text-3xl
+            shadow-[0_0_25px_rgba(255,0,0,0.6)] animate-pulse">
             💻
           </div>
           <div className="text-xs opacity-60">LOCAL NODE</div>
@@ -108,13 +107,9 @@ const SSHOverlay = ({ open, onClose, onSuccess }) => {
             {connected ? "SECURE LINK ACTIVE" : "ENCRYPTED CHANNEL LOCKED"}
           </div>
 
-          <div
-            className={`text-4xl transition-all ${
-              connected
-                ? "text-green-400 scale-125"
-                : "text-red-500 animate-pulse"
-            }`}
-          >
+          <div className={`text-4xl transition-all ${
+            connected ? "text-green-400 scale-125" : "text-red-500 animate-pulse"
+          }`}>
             {connected ? "UNLOCKED" : "LOCKED"}
           </div>
 
@@ -124,43 +119,44 @@ const SSHOverlay = ({ open, onClose, onSuccess }) => {
             onChange={(e) => setInput(e.target.value)}
             disabled={loading || connected}
             placeholder="paste ssh command..."
-            className="bg-black border border-red-500 px-4 py-2 w-full text-center focus:outline-none focus:shadow-[0_0_15px_rgba(255,0,0,0.7)] disabled:opacity-40"
+            className="bg-black border border-red-500 px-4 py-2 w-full text-center"
           />
 
-          {/* BUTTON */}
-          <button
-            onClick={handleConnect}
-            disabled={loading || connected}
-            className="px-8 py-2 border border-red-500 hover:bg-red-500 hover:text-black transition disabled:opacity-40"
-          >
-            {loading ? "CONNECTING..." : "INITIATE LINK"}
-          </button>
+          {/* ACTION BUTTONS */}
+          <div className="flex gap-2 w-full">
 
-          {/* STATUS */}
-          <div className="text-xs mt-2 tracking-wide animate-pulse">
-            {status}
+            <button
+              onClick={handleConnect}
+              disabled={loading || connected}
+              className="flex-1 px-4 py-2 border border-red-500 hover:bg-red-500 hover:text-black"
+            >
+              {loading ? "CONNECTING..." : "INITIATE LINK"}
+            </button>
+
+            <button
+              onClick={handlePaste}
+              className="px-4 py-2 border border-red-700 hover:bg-red-700 hover:text-black"
+            >
+              PASTE
+            </button>
+
           </div>
 
-          {/* PROGRESS BAR */}
-          {loading && !connected && (
-            <div className="w-full h-[4px] bg-red-900 overflow-hidden">
-              <div className="h-full bg-red-500 animate-[pulse_1s_infinite] w-full"></div>
-            </div>
-          )}
+          {/* STATUS */}
+          <div className="text-xs animate-pulse">{status}</div>
 
           {/* LOGS */}
           <div className="w-full text-[10px] bg-black border border-red-900 p-2 h-[120px] overflow-hidden opacity-80">
             {logs.map((l, i) => (
-              <div key={i} className="animate-pulse">
-                &gt; {l}
-              </div>
+              <div key={i}>&gt; {l}</div>
             ))}
           </div>
         </div>
 
-        {/* RIGHT NODE */}
+        {/* 🖧 RIGHT NODE */}
         <div className="flex flex-col items-center gap-3">
-          <div className="w-24 h-24 border border-red-500 flex items-center justify-center text-3xl animate-pulse">
+          <div className="w-28 h-28 rounded-md border border-red-500 flex items-center justify-center text-3xl
+            shadow-[0_0_25px_rgba(255,0,0,0.6)] animate-pulse">
             🖧
           </div>
           <div className="text-xs opacity-60">REMOTE SERVER</div>

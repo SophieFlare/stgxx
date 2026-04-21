@@ -1,12 +1,17 @@
-import React, {useState} from "react";
+import React, { useState } from "react";
 import SopoMsgBox from "./SopoMsgBox";
 import BtnCC from "./BtnCC";
 import NetCatTerminal from "./NetCatTerminal";
+
 const NetCat = () => {
   const [netcatOpen, setNetcatOpen] = useState(false);
+  const [ncUnlocked, setNcUnlocked] = useState(false);
+  const [sshUnlocked, setSshUnlocked] = useState(false);
+  const [sshOpen, setSshOpen] = useState(false);
+  const [decryptOpen, setDecryptOpen] = useState(false);
+
   return (
     <div className="absolute inset-0 font-mono">
-
 
       {/* 🐱 CAT */}
       <div className="absolute inset-0 flex items-center justify-center">
@@ -18,9 +23,25 @@ const NetCat = () => {
       {/* 💬 MESSAGE BOX */}
       <SopoMsgBox />
 
-      {/* 🎮 ALL BUTTON LOGIC HERE */}
-      <BtnCC />
-<NetCatTerminal open={netcatOpen} onClose={() => setNetcatOpen(false)} />
+      {/* 🎮 BUTTON CONTROL CENTER */}
+      <BtnCC
+        ncUnlocked={ncUnlocked}
+        setNcUnlocked={setNcUnlocked}
+        setNetcatOpen={setNetcatOpen}
+        sshUnlocked={sshUnlocked}
+        setSshUnlocked={setSshUnlocked}
+        sshOpen={sshOpen}
+        setSshOpen={setSshOpen}
+        decryptOpen={decryptOpen}
+        setDecryptOpen={setDecryptOpen}
+      />
+
+      {/* 🧠 FINAL TERMINAL */}
+      <NetCatTerminal
+        open={netcatOpen}
+        onClose={() => setNetcatOpen(false)}
+      />
+
     </div>
   );
 };
