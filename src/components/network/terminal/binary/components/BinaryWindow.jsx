@@ -1,9 +1,9 @@
 import React from "react";
 import BinaryStreams from "./BinaryStreams";
 import NetworkMap from "./NetworkMap";
-import NetCat from "./NetCat";
-import TerminalBG from "./TerminalBG";
-import Header from "./Header";
+import NetCat from "../NetCat";
+import TerminalBG from "../ui/TerminalBG";
+import Header from "../ui/Header";
 
 const BinaryWindow = ({ onClose }) => {
   return (

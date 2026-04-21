@@ -1,9 +1,8 @@
 import React, { useState } from "react";
-import SopoMsgBox from "./SopoMsgBox";
-import BtnCC from "./BtnCC";
-import NetCatTerminal from "./NetCatTerminal";
+import SopoMsgBox from "./ui/SopoMsgBox";
 
-import Algorithm  from "./Algorithm";
+
+import Nmap  from "./algorithm/Nmap";
 const NetCat = () => {
   const [netcatOpen, setNetcatOpen] = useState(false);
   const [ncUnlocked, setNcUnlocked] = useState(false);
@@ -24,25 +23,9 @@ const NetCat = () => {
       {/* 💬 MESSAGE BOX */}
       <SopoMsgBox />
 
-      {/* 🎮 BUTTON CONTROL CENTER */}
-      <BtnCC
-        ncUnlocked={ncUnlocked}
-        setNcUnlocked={setNcUnlocked}
-        setNetcatOpen={setNetcatOpen}
-        sshUnlocked={sshUnlocked}
-        setSshUnlocked={setSshUnlocked}
-        sshOpen={sshOpen}
-        setSshOpen={setSshOpen}
-        decryptOpen={decryptOpen}
-        setDecryptOpen={setDecryptOpen}
-      />
 
-      {/* 🧠 FINAL TERMINAL */}
-      <NetCatTerminal
-        open={netcatOpen}
-        onClose={() => setNetcatOpen(false)}
-      />
-<Algorithm />
+    
+<Nmap />
     </div>
   );
 };

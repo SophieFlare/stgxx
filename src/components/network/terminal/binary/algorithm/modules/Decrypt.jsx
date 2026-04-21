@@ -12,13 +12,13 @@ const decode = (h) =>
 
 const HASHED = hash(COMMAND);
 
-/* ---------------- CHAOS CHARSET ---------------- */
+/* ---------------- CHAOS ---------------- */
 
 const CHAOS = "!@#$%^&*()_+=-<>?/[]{}|~░▒▓█0123456789abcdefghijklmnopqrstuvwxyz";
 
-/* ---------------- DEVICE ---------------- */
+/* ---------------- COMPONENT ---------------- */
 
-const DecryptSystem = ({ open, onClose, onUnlock }) => {
+const Decrypt = ({ open, onClose, onUnlock }) => {
   const [progress, setProgress] = useState(0);
   const [output, setOutput] = useState("");
   const [unlocked, setUnlocked] = useState(false);
@@ -30,37 +30,37 @@ const DecryptSystem = ({ open, onClose, onUnlock }) => {
     setOutput("");
     setUnlocked(false);
 
+    const real = decode(HASHED);
+
+    let p = 0;
+
     const interval = setInterval(() => {
-      setProgress((p) => {
-        const next = p + 2.5;
+      p += 2.5;
 
-        const real = decode(HASHED);
-        const revealCount = Math.floor((next / 100) * real.length);
+      const revealCount = Math.floor((p / 100) * real.length);
 
-        const mixed =
-          real
-            .slice(0, revealCount)
-            .split("")
-            .map((ch) =>
-              Math.random() > 0.6
-                ? CHAOS[Math.floor(Math.random() * CHAOS.length)]
-                : ch
-            )
-            .join("") +
-          CHAOS[Math.floor(Math.random() * CHAOS.length)].repeat(
-            real.length - revealCount
-          );
+      const mixed =
+        real
+          .slice(0, revealCount)
+          .split("")
+          .map((ch) =>
+            Math.random() > 0.6
+              ? CHAOS[Math.floor(Math.random() * CHAOS.length)]
+              : ch
+          )
+          .join("") +
+        CHAOS[Math.floor(Math.random() * CHAOS.length)].repeat(
+          real.length - revealCount
+        );
 
-        setOutput(mixed);
+      setOutput(mixed);
+      setProgress(p);
 
-        if (next >= 100) {
-          clearInterval(interval);
-          setOutput(real);
-          return 100;
-        }
-
-        return next;
-      });
+      if (p >= 100) {
+        clearInterval(interval);
+        setOutput(real);
+        setProgress(100);
+      }
     }, 50);
 
     return () => clearInterval(interval);
@@ -86,7 +86,7 @@ const DecryptSystem = ({ open, onClose, onUnlock }) => {
           />
         </div>
 
-        {/* LIVE OUTPUT */}
+        {/* OUTPUT */}
         <div className="text-red-300 text-sm min-h-[80px] leading-relaxed tracking-wider">
           {output}
           <span className="animate-pulse">▍</span>
@@ -101,31 +101,25 @@ const DecryptSystem = ({ open, onClose, onUnlock }) => {
         {progress === 100 && (
           <div className="flex gap-3 mt-4">
 
-            {/* COPY */}
             <button
               onClick={() => {
-                navigator.clipboard.writeText("ssh sopo@terminal");
+                navigator.clipboard.writeText(COMMAND);
                 setUnlocked(true);
                 onUnlock?.();
-                alert("SUCCESS: COMMAND COPIED");
               }}
               className="border border-red-500 px-3 py-1 text-red-400 hover:bg-red-500 hover:text-black transition"
             >
               COPY COMMAND
             </button>
 
-            {/* EXIT */}
             <button
               onClick={() => {
-                if (!unlocked) {
-                  alert("COPY COMMAND FIRST");
-                  return;
-                }
-                onClose();
+                if (!unlocked) return;
+                onClose?.();
               }}
               className="border border-red-800 px-3 py-1 text-red-500 hover:bg-red-900 hover:text-white transition"
             >
-              EXIT SESSION
+              EXIT
             </button>
 
           </div>
@@ -136,4 +130,4 @@ const DecryptSystem = ({ open, onClose, onUnlock }) => {
   );
 };
 
-export default DecryptSystem;
+export default Decrypt;

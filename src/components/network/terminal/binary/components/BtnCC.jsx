@@ -1,9 +1,9 @@
 import React from "react";
-import NCBtn from "./NCBtn";
-import DecryptBtn from "./DecryptBtn";
-import SSHBtn from "./SSHBtn";
-import DecryptSystem from "./DecryptSystem";
-import SSHOverlay from "./SSHOverlay";
+import NCBtn from "./algorithm/modules/btns/NCBtn";
+import DecryptBtn from "./algorithm/modules/btns/DecryptBtn";
+import SSHBtn from "./algorithm/modules/btns/SSHBtn";
+import DecryptSystem from "./algorithm/modules/DecryptSystem";
+import SSHOverlay from "./algorithm/modules/SSHOverlay";
 
 const BtnCC = ({
   ncUnlocked,

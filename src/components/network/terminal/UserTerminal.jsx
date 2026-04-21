@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
 import TerminalLogs from "./TerminalLogs";
 import TerminalBoot from "./TerminalBoot";
-import BinaryOverlay from "./binary/BinaryOverlay";
-import BinaryWindow from "./binary/BinaryWindow";
+import BinaryOverlay from "./binary/components/BinaryOverlay";
+import BinaryWindow from "./binary/components/BinaryWindow";
 
 const UserTerminal = ({ onClose }) => {
   const [booting, setBooting] = useState(true);

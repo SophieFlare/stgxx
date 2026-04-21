@@ -129,7 +129,7 @@ const LoadingPage = ({ onFinish }) => {
                      shadow-[0_0_10px_#ff0b34,0_0_25px_#ff0b34]"
         >
           <span className="animate-pulse">
-            {started ? "LOADING..." : "START"}
+            {started ? "LOADING..." : "START:80"}
           </span>
         </button>
       )}
