@@ -16,7 +16,7 @@ const TerminalLogs = ({ onClose }) => {
     "whoami",
     "ipconfig",
     "trace",
-    "connecttosopo",
+    "ssh sopo@terminal",
   ];
 
   useEffect(() => {

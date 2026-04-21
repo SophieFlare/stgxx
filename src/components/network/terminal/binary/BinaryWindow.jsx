@@ -1,7 +1,7 @@
 import React from "react";
 import BinaryStreams from "./BinaryStreams";
 import NetworkMap from "./NetworkMap";
-import SopoMsg from "./SoposMsg";
+import NetCat from "./NetCat";
 import TerminalBG from "./TerminalBG";
 import Header from "./Header";
 
@@ -20,7 +20,7 @@ const BinaryWindow = ({ onClose }) => {
 
         <NetworkMap />
         <BinaryStreams />
-        <SopoMsg />
+        <NetCat />
 
       </div>
 

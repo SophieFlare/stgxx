@@ -64,21 +64,17 @@ const BinaryStreams = () => {
 
       <MiniWindow
         size={{ width: "180px", height: "140px" }}
-        position={{ top: "30%", left: "18%" }}
+        position={{ top: "75%", left: "10%" }}
         color="#ff0033"
       />
 
       <MiniWindow
         size={{ width: "220px", height: "160px" }}
-        position={{ top: "60%", left: "91%" }}
+        position={{ top: "87%", left: "9%" }}
         color="red"
       />
 
-      <MiniWindow
-        size={{ width: "260px", height: "180px" }}
-        position={{ top: "65%", left: "20%" }}
-        color="#ff0033"
-      />
+ 
 
     </div>
   );

@@ -21,22 +21,23 @@ export const useTerminal = () => {
     }
 
     // 🔗 CONNECT TO SOPO (MUST BE HERE TOP LEVEL)
-    if (base === "connecttosopo") {
-      setOutput((prev) => [
-        ...prev,
-        "> connecttosopo",
-        "Initializing connection...",
-        "Routing through network...",
-        "Signal sent to SOPO terminal.",
-      ]);
+// 🔗 CONNECT TO SOPO (FIXED)
+if (base === "ssh" && arg === "sopo@terminal") {
+  setOutput((prev) => [
+    ...prev,
+    "> ssh sopo@terminal",
+    "Initializing connection...",
+    "Routing through network...",
+    "Signal sent to SOPO terminal.",
+  ]);
 
-      emit("CONNECT_SOPO", {
-        from: "user-terminal",
-        time: Date.now(),
-      });
+  emit("CONNECT_SOPO", {
+    from: "user-terminal",
+    time: Date.now(),
+  });
 
-      return;
-    }
+  return;
+}
 
     // 🛰 TRACE COMMAND
     if (base === "trace") {
