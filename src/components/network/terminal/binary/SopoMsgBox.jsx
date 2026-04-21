@@ -1,10 +1,11 @@
 import React, { useEffect, useState, useRef } from "react";
 
 const MESSAGES = [
-  "Hi?",
-  "Are you there?",
-  "I can see the system...",
-  "Something is wrong here..."
+  "Hi! Welcome to Sopo’s 3D Portfolio.",
+  "This project demonstrates network systems & interactive UI logic.",
+  "Access to the inner system is restricted.",
+  "Connect to the SOPOS terminal using command + password.",
+  "Start with the Algorithm Map."
 ];
 
 const SPEED = 55;

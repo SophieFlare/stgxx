@@ -12,7 +12,7 @@ const LoadingPage = ({ onFinish }) => {
   const [started, setStarted] = useState(false);
 
   const fullText = "HELLO_WORLD";
-  const paragraphText = "Welcome to my 3D PORTFOLIO";
+  const paragraphText = "NETWORKING / PROGRAMMING";
 
   const titleRef = useRef(null);
   const paragraphRef = useRef(null);

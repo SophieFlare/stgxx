@@ -3,13 +3,14 @@ import SopoMsgBox from "./SopoMsgBox";
 import BtnCC from "./BtnCC";
 import NetCatTerminal from "./NetCatTerminal";
 
+import Algorithm  from "./Algorithm";
 const NetCat = () => {
   const [netcatOpen, setNetcatOpen] = useState(false);
   const [ncUnlocked, setNcUnlocked] = useState(false);
   const [sshUnlocked, setSshUnlocked] = useState(false);
   const [sshOpen, setSshOpen] = useState(false);
   const [decryptOpen, setDecryptOpen] = useState(false);
-
+  const [algoOpen, setAlgoOpen] = useState(false);
   return (
     <div className="absolute inset-0 font-mono">
 
@@ -41,7 +42,7 @@ const NetCat = () => {
         open={netcatOpen}
         onClose={() => setNetcatOpen(false)}
       />
-
+<Algorithm />
     </div>
   );
 };

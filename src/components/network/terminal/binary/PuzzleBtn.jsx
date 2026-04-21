@@ -1,30 +1,32 @@
 import React from "react";
+import { BsController } from "react-icons/bs";
 
 const PuzzleBtn = ({ onOpen, locked = true }) => {
   return (
-    <div className="absolute bottom-40 right-[2%] font-mono z-20">
+    <div className="fixed bottom-10 left-1/2 -translate-x-[160px] z-50 font-mono">
 
       <button
-        onClick={onOpen}
+        onClick={() => !locked && onOpen?.()}
         disabled={locked}
         className={`
-          px-10 py-4
-          border border-red-500
-          tracking-widest
+          flex items-center gap-2
+          px-4 py-2
+          tracking-widest text-xs
           transition-all duration-300
 
           ${
             locked
-              ? "text-red-900 border-red-900 opacity-50 cursor-not-allowed blur-[0.5px]"
-              : "text-red-400 border-red-500 hover:scale-105 hover:shadow-[0_0_25px_rgba(255,0,0,0.8)] animate-pulse"
+              ? "text-red-900 opacity-40 cursor-not-allowed"
+              : "text-red-400 hover:text-red-200 hover:scale-105"
           }
         `}
       >
+        <BsController size={18} className={locked ? "" : "animate-pulse"} />
         PUZZLE NODE
       </button>
 
-      <div className="text-center text-[10px] text-red-500 mt-2 opacity-60">
-        ENCRYPTION GATE / LOCKED
+      <div className="text-center text-[10px] text-red-500 mt-1 opacity-60">
+        ENCRYPTION GATE
       </div>
 
     </div>

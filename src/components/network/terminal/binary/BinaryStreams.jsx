@@ -61,7 +61,7 @@ const BinaryStreams = () => {
   return (
     // 🔥 FIX: proper positioning layer
     <div className="absolute inset-0">
-
+{/**
       <MiniWindow
         size={{ width: "180px", height: "140px" }}
         position={{ top: "75%", left: "10%" }}
@@ -73,7 +73,7 @@ const BinaryStreams = () => {
         position={{ top: "87%", left: "9%" }}
         color="red"
       />
-
+ */}
  
 
     </div>
