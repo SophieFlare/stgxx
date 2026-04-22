@@ -10,34 +10,60 @@ export const useTerminal = () => {
 
   const [input, setInput] = useState("");
 
+  // 🔐 NEW: password mode
+  const [awaitingPassword, setAwaitingPassword] = useState(false);
+
   const runCommand = (cmd) => {
     const parts = cmd.trim().toLowerCase().split(" ");
     const base = parts[0];
     const arg = parts[1];
+
+    // 🔐 HANDLE PASSWORD FIRST (highest priority)
+    if (awaitingPassword) {
+      setOutput((prev) => [...prev, "> ********"]);
+
+      if (cmd === "python80") {
+        setOutput((prev) => [
+          ...prev,
+          "AUTH SUCCESS",
+          "Establishing secure channel...",
+          "Access granted.",
+        ]);
+
+        emit("CONNECT_SOPO", {
+          from: "user-terminal",
+          time: Date.now(),
+        });
+      } else {
+        setOutput((prev) => [
+          ...prev,
+          "AUTH FAILED",
+          "Connection terminated.",
+        ]);
+      }
+
+      setAwaitingPassword(false);
+      return;
+    }
 
     if (base === "clear") {
       setOutput([]);
       return;
     }
 
-    // 🔗 CONNECT TO SOPO (MUST BE HERE TOP LEVEL)
-// 🔗 CONNECT TO SOPO (FIXED)
-if (base === "ssh" && arg === "sopo@terminal") {
-  setOutput((prev) => [
-    ...prev,
-    "> ssh sopo@terminal",
-    "Initializing connection...",
-    "Routing through network...",
-    "Signal sent to SOPO terminal.",
-  ]);
+    // 🔗 SSH WITH PASSWORD FLOW (MODIFIED)
+    if (base === "ssh" && arg === "sopo@terminal") {
+      setOutput((prev) => [
+        ...prev,
+        "> ssh sopo@terminal",
+        "Initializing connection...",
+        "Routing through network...",
+        "password:",
+      ]);
 
-  emit("CONNECT_SOPO", {
-    from: "user-terminal",
-    time: Date.now(),
-  });
-
-  return;
-}
+      setAwaitingPassword(true); // 👈 WAIT FOR PASSWORD
+      return;
+    }
 
     // 🛰 TRACE COMMAND
     if (base === "trace") {
@@ -64,7 +90,7 @@ if (base === "ssh" && arg === "sopo@terminal") {
       return;
     }
 
-    // 📦 NORMAL COMMANDS
+    // 📦 NORMAL COMMANDS (UNCHANGED)
     if (commands[base]) {
       setOutput((prev) => [
         ...prev,
@@ -97,5 +123,6 @@ if (base === "ssh" && arg === "sopo@terminal") {
     input,
     setInput,
     handleKeyDown,
+    awaitingPassword, // 👈 expose for UI (optional)
   };
 };

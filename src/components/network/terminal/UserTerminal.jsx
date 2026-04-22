@@ -4,8 +4,10 @@ import TerminalBoot from "./TerminalBoot";
 import BinaryOverlay from "./binary/components/BinaryOverlay";
 import BinaryWindow from "./binary/components/BinaryWindow";
 
-const UserTerminal = ({ onClose }) => {
-  const [booting, setBooting] = useState(true);
+const UserTerminal = ({ onClose, booted, setBooted }) => {
+  // ✅ controlled by parent
+  const [booting, setBooting] = useState(!booted);
+
   const [binaryActive, setBinaryActive] = useState(false);
   const [showBinaryWindow, setShowBinaryWindow] = useState(false);
 
@@ -13,44 +15,46 @@ const UserTerminal = ({ onClose }) => {
     window.__triggerBinaryChaos = () => {
       setBinaryActive(true);
 
-      // 💀 AFTER OVERLAY MOMENT → spawn window
       setTimeout(() => {
         setShowBinaryWindow(true);
-      }, 1500); // ⬅️ match your overlay feel
+      }, 1500);
     };
 
     window.__openBinaryWindow = () => {
       setShowBinaryWindow(true);
+    };
+
+    return () => {
+      delete window.__triggerBinaryChaos;
+      delete window.__openBinaryWindow;
     };
   }, []);
 
   return (
     <div className="relative">
 
-      {/* BOOT OR TERMINAL */}
       {booting ? (
         <TerminalBoot
           onFinish={() => {
             setBooting(false);
             setBinaryActive(false);
+            setBooted(true); // ✅ persist in RootPanel
           }}
         />
       ) : (
         <TerminalLogs onClose={onClose} />
       )}
 
-      {/* 🌊 BINARY RAIN (UNCHANGED — YOU LIKE TIMING) */}
       {binaryActive && <BinaryOverlay />}
 
-{showBinaryWindow && (
-  <BinaryWindow
-    onClose={() => {
-      setShowBinaryWindow(false);
-      onClose?.();
-    }}
-  />
-)}
-
+      {showBinaryWindow && (
+        <BinaryWindow
+          onClose={() => {
+            setShowBinaryWindow(false);
+            onClose?.();
+          }}
+        />
+      )}
     </div>
   );
 };

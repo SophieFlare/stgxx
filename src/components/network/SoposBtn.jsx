@@ -1,6 +1,6 @@
 import React from "react";
 
-const SoposButton = ({ setOpen }) => {
+const SoposBtn = ({ setOpen }) => {
   return (
     <button
       onClick={() => setOpen(true)}
@@ -23,4 +23,4 @@ const SoposButton = ({ setOpen }) => {
   );
 };
 
-export default SoposButton;
+export default SoposBtn;
