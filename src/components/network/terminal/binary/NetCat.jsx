@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import SopoMsgBox from "./ui/SopoMsgBox";
-
+import NCBtn from "./NCBtn";
 
 import Nmap  from "./algorithm/Nmap";
 const NetCat = () => {
@@ -25,7 +25,15 @@ const NetCat = () => {
 
 
     
-<Nmap />
+<div className="">
+  <Nmap />
+</div>
+<div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-50">
+  <NCBtn
+    unlocked={ncUnlocked}
+    onOpen={() => console.log("open")}
+  />
+</div>
     </div>
   );
 };

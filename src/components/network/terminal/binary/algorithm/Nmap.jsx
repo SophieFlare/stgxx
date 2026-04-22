@@ -1,16 +1,16 @@
 import React, { useState } from "react";
-import AlgorithmBtn from "./AlgorithmBtn";
-import AlgorithmRm from "./AlgorithmRm";
+import NmapBtn from "./NmapBtn";
+import NmapRm from "./NmapRm";
 
 const Nmap = () => {
   const [open, setOpen] = useState(false);
 
   return (
     <>
-      <AlgorithmBtn onOpen={() => setOpen(true)} />
+      <NmapBtn onOpen={() => setOpen(true)} />
 
       {open && (
-        <AlgorithmRm onClose={() => setOpen(false)} />
+        <NmapRm onClose={() => setOpen(false)} />
       )}
     </>
   );
