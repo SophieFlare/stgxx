@@ -1,12 +1,27 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import SopoMsgBox from "./ui/SopoMsgBox";
 import Nmap from "./algorithm/Nmap";
-import NC from "./algorithm/modules/NC";
-import NCBtn from "./NCBtn";
+import LockedBtn from "./LockedBtn";
 
 const NetCat = () => {
-  const [netcatOpen, setNetcatOpen] = useState(false);
+  const [lockedBtnUnlocked, setLockedBtnUnlocked] = useState(false);
 
+  useEffect(() => {
+    const unlock = () => {
+      setLockedBtnUnlocked(true);
+    };
+
+    // 🔥 LISTEN for NC terminate
+    window.addEventListener("nc:terminated", unlock);
+
+    return () => {
+      window.removeEventListener("nc:terminated", unlock);
+    };
+  }, []);
+
+  const handleClick = () => {
+    console.log("Unlocked button clicked");
+  };
 
   return (
     <div className="absolute inset-0 font-mono">
@@ -21,12 +36,11 @@ const NetCat = () => {
       <SopoMsgBox />
       <Nmap />
 
-     
-
-      {/* BUTTON */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-50">
-        <NCBtn
-          
+      {/* LOCKED BUTTON */}
+      <div className="absolute left-48 bottom-40">
+        <LockedBtn
+          unlocked={lockedBtnUnlocked}
+          onClick={handleClick}
         />
       </div>
 

@@ -13,9 +13,8 @@ const FINAL = {
   password: "python80"
 };
 
-const NC = ({ onClose, onComplete }) => {
+const NC = ({ onClose }) => {
   const [index, setIndex] = useState(0);
-
   const isLast = index === MESSAGES.length - 1;
 
   const next = () => {
@@ -29,13 +28,14 @@ const NC = ({ onClose, onComplete }) => {
   const handleTerminate = () => {
     if (!isLast) return;
 
-    onComplete?.();   // 🔥 single clean signal
-    onClose?.();      // close terminal
+    // 🔥 GLOBAL EVENT (this is the key)
+    window.dispatchEvent(new Event("nc:terminated"));
+
+    onClose?.();
   };
 
   return (
     <div className="fixed inset-0 z-[9999] bg-black flex items-center justify-center font-mono text-red-500">
-
       <div className="w-[560px] border border-red-700 bg-black p-6">
 
         {/* HEADER */}
@@ -52,11 +52,9 @@ const NC = ({ onClose, onComplete }) => {
         {/* NAV */}
         <div className="flex justify-between mt-6 border-t border-red-900 pt-3 text-sm">
           <button onClick={prev}>◀ PREV</button>
-
           <span className="opacity-60">
             {index + 1} / {MESSAGES.length}
           </span>
-
           <button onClick={next}>NEXT ▶</button>
         </div>
 
@@ -72,11 +70,11 @@ const NC = ({ onClose, onComplete }) => {
         <button
           onClick={handleTerminate}
           disabled={!isLast}
-          className={`mt-5 w-full py-2 border transition tracking-widest
-            ${isLast
+          className={`mt-5 w-full py-2 border transition tracking-widest ${
+            isLast
               ? "border-red-500 hover:bg-red-600 hover:text-black"
-              : "border-red-900 opacity-40 cursor-not-allowed"}
-          `}
+              : "border-red-900 opacity-40 cursor-not-allowed"
+          }`}
         >
           TERMINATE SESSION
         </button>
