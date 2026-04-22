@@ -78,7 +78,10 @@ const AlgorithmRm = ({ onClose }) => {
 
       </div>
 
-
+<LvlCenter
+  activeNode={activeNode}
+  setActiveNode={setActiveNode}
+/>
     </div>
   );
 };

@@ -10,64 +10,34 @@ import Boot from "../modules/Boot";
 const LvlCenter = ({ activeNode, setActiveNode }) => {
   const close = () => setActiveNode(null);
 
-  // 🧠 local game memory (OK here)
-  const [gameData, setGameData] = useState({
-    command: "",
-    password: "",
-  });
-
-  // 🔥 progression handler
-  const handleSolved = (nextNode, data) => {
-    if (data) {
-      setGameData((prev) => ({ ...prev, ...data }));
-    }
-
-    setActiveNode(nextNode || null);
+  const handleNext = (next) => {
+    setActiveNode(next || null);
   };
 
   return (
     <>
       {activeNode === "boot" && (
-        <Boot
-          onClose={close}
-          onSolved={() => handleSolved("decrypt")}
-        />
+        <Boot onClose={close} onSolved={() => handleNext("decrypt")} />
       )}
 
       {activeNode === "decrypt" && (
-        <Decrypt
-          onClose={close}
-          onUnlock={(data) => handleSolved("ssh", data)}
-        />
+        <Decrypt onClose={close} onUnlock={() => handleNext("ssh")} />
       )}
 
       {activeNode === "ssh" && (
-        <SSH
-          onClose={close}
-          onUnlock={(data) => handleSolved("puzzle", data)}
-        />
+        <SSH onClose={close} onUnlock={() => handleNext("puzzle")} />
       )}
 
       {activeNode === "puzzle" && (
-        <Puzzle
-          onClose={close}
-          onSolved={() => handleSolved("mail")}
-        />
+        <Puzzle onClose={close} onSolved={() => handleNext("mail")} />
       )}
 
- <Mail
-  onClose={close}
-  onSolved={(data) => {
-    setMailBox((prev) => [...prev, data]);
-    handleSolved("netcat");
-  }}
-/>
+      {activeNode === "mail" && (
+        <Mail onClose={close} onSolved={() => handleNext("netcat")} />
+      )}
 
       {activeNode === "netcat" && (
-        <NetCat
-          onClose={close}
-          onSolved={() => handleSolved(null)}
-        />
+        <NetCat onClose={close} onSolved={() => handleNext(null)} />
       )}
     </>
   );

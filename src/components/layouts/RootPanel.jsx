@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 import SoposBtn from "../network/SoposBtn";
 import SoposTerm from "../network/SoposTerm";
@@ -9,21 +9,31 @@ import UserTerminal from "../network/terminal/UserTerminal";
 import SystemMonitorTab from "../network/SystemMonitorTab";
 import SystemMonitor from "../network/SystemMonitor";
 
+import MqttInbox from "../network/terminal/binary/MqttInbox";
+
+import LvlCenter from "../network/terminal/binary/algorithm/core/LvlCenter";
 
 const RootPanel = () => {
   const [monitorOpen, setMonitorOpen] = useState(false);
   const [sopoOpen, setSopoOpen] = useState(false);
   const [userOpen, setUserOpen] = useState(false);
-  const [puzzleOpen, setPuzzleOpen] = useState(false);
-const [puzzlePassword, setPuzzlePassword] = useState("");  const [mailBox, setMailBox] = useState([]);
+
+  // 📬 MQTT SYSTEM
+  const [mailBox, setMailBox] = useState([]);
+  const [mailAlert, setMailAlert] = useState(false);
+  const [inboxOpen, setInboxOpen] = useState(false);
+
+  useEffect(() => {
+    if (mailBox.length > 0) {
+      setMailAlert(true);
+    }
+  }, [mailBox]);
+
   return (
     <div>
 
       <SystemMonitorTab onOpen={() => setMonitorOpen(true)} />
-
-      {monitorOpen && (
-        <SystemMonitor onClose={() => setMonitorOpen(false)} />
-      )}
+      {monitorOpen && <SystemMonitor onClose={() => setMonitorOpen(false)} />}
 
       <SoposBtn setOpen={setSopoOpen} />
       <SoposTerm open={sopoOpen} setOpen={setSopoOpen} logs={[]} />
@@ -35,31 +45,39 @@ const [puzzlePassword, setPuzzlePassword] = useState("");  const [mailBox, setMa
           <UserTerminal onClose={() => setUserOpen(false)} />
         </div>
       )}
-  {/* 📬 MQTT BUTTON (MAIL VIEWER) */}
-      <button
-        onClick={() => setMailBox((m) => [...m])}
-        className="fixed top-4 right-4 z-[9999] text-red-400 border border-red-500 px-3 py-1"
-      >
-        MQTT INBOX ({mailBox.length})
-      </button>
 
-      {/* 📡 MAIL FEED */}
-      <div className="fixed bottom-4 right-4 w-[320px] bg-black border border-red-600 p-3 text-xs">
-        <div className="text-red-400 mb-2">SYSTEM MAILBOX</div>
+      {/* 📡 MQTT INBOX */}
+      <MqttInbox
+        mailBox={mailBox}
+        alert={mailAlert}
+        onOpen={() => setInboxOpen(true)}
+        onClearAlert={() => setMailAlert(false)}
+      />
 
-        {mailBox.length === 0 ? (
-          <div className="opacity-50">NO TRANSMISSIONS</div>
-        ) : (
-          mailBox.map((mail, i) => (
-            <div key={i} className="border-b border-red-900 py-1">
-              <div>FROM: {mail.from}</div>
-              <div>CMD: {mail.command}</div>
-              <div>PASS: {mail.password}</div>
-            </div>
-          ))
-        )}
-      </div>
-  
+      {/* 📬 INBOX MODAL */}
+      {inboxOpen && (
+        <div className="fixed inset-0 bg-black/90 z-[10000] flex items-center justify-center text-red-400 font-mono">
+          <div className="border border-red-600 p-4 w-[400px]">
+            <div className="mb-2">MQTT FULL INBOX</div>
+
+            {mailBox.map((m, i) => (
+              <div key={i} className="border-b border-red-800 py-2">
+                <div>FROM: {m.from}</div>
+                <div>COMMAND: {m.command}</div>
+                <div>PASSWORD: {m.password}</div>
+              </div>
+            ))}
+
+            <button
+              onClick={() => setInboxOpen(false)}
+              className="mt-3 border border-red-500 px-3 py-1"
+            >
+              CLOSE
+            </button>
+          </div>
+        </div>
+      )}
+
     </div>
   );
 };
