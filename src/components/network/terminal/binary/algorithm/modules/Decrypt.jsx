@@ -18,7 +18,7 @@ const CHAOS = "!@#$%^&*()_+=-<>?/[]{}|~░▒▓█0123456789abcdefghijklmnopqrs
 
 /* ---------------- COMPONENT ---------------- */
 
-const Decrypt = ({ open, onClose, onUnlock }) => {
+const Decrypt = ({ onClose, onUnlock }) => {
   const [progress, setProgress] = useState(0);
   const [output, setOutput] = useState("");
   const [unlocked, setUnlocked] = useState(false);

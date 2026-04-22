@@ -29,15 +29,15 @@ const LvlCenter = ({ activeNode, setActiveNode }) => {
       )}
 
       {activeNode === "puzzle" && (
-        <Puzzle onClose={close} onSolved={() => handleNext("mail")} />
+        <Puzzle onClose={close} onUnlock={() => handleNext("mail")} />
       )}
 
       {activeNode === "mail" && (
-        <Mail onClose={close} onSolved={() => handleNext("netcat")} />
+        <Mail onClose={close} onUnlock={() => handleNext("netcat")} />
       )}
 
       {activeNode === "netcat" && (
-        <NetCat onClose={close} onSolved={() => handleNext(null)} />
+        <NetCat onClose={close} onUnlock={() => handleNext(null)} />
       )}
     </>
   );

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 
 const COMMAND = "ssh sopo@terminal";
 
-const SSHOverlay = ({ open, onClose, onSuccess }) => {
+const SSHOverlay = ({ onClose, onSuccess }) => {
   const [input, setInput] = useState("");
   const [status, setStatus] = useState("AWAITING CONNECTION...");
   const [logs, setLogs] = useState([]);
