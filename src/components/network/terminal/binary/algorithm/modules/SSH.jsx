@@ -2,29 +2,27 @@ import React, { useState } from "react";
 
 const COMMAND = "ssh sopo@terminal";
 
-const SSHOverlay = ({ onClose, onSuccess }) => {
+const SSHOverlay = ({ onClose, onNext }) => {
   const [input, setInput] = useState("");
   const [status, setStatus] = useState("AWAITING CONNECTION...");
   const [logs, setLogs] = useState([]);
   const [connected, setConnected] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  if (!open) return null;
-
   const pushLog = (text) => {
-    setLogs((prev) => [...prev.slice(-8), text]);
+    setLogs((prev) => [...prev.slice(-10), text]);
   };
 
   const fakeIP = () =>
-    `${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}.${Math.floor(Math.random()*255)}`;
+    `${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}`;
 
   const handlePaste = async () => {
     try {
       const text = await navigator.clipboard.readText();
       setInput(text);
-      pushLog("Clipboard injected ✔");
+      pushLog("clipboard injected ✔");
     } catch {
-      pushLog("Clipboard access denied ❌");
+      pushLog("clipboard access denied ❌");
     }
   };
 
@@ -32,40 +30,35 @@ const SSHOverlay = ({ onClose, onSuccess }) => {
     if (loading) return;
 
     setLoading(true);
-    setStatus("INITIALIZING...");
-    pushLog("Injecting command packet...");
+    setStatus("INITIALIZING SECURE CHANNEL...");
+    pushLog("packet injection started...");
 
     setTimeout(() => {
       if (input.trim() !== COMMAND) {
-        pushLog("Handshake rejected");
+        pushLog("handshake rejected");
         setStatus("ACCESS DENIED ❌");
         setLoading(false);
         return;
       }
 
-      pushLog("Key accepted");
+      pushLog("key validated ✔");
       setStatus("AUTHENTICATING...");
 
       setTimeout(() => {
-        pushLog(`Routing via node ${fakeIP()}`);
-        pushLog(`Routing via node ${fakeIP()}`);
+        pushLog(`routing node ${fakeIP()}`);
+        pushLog(`routing node ${fakeIP()}`);
         setStatus("BYPASSING FIREWALL...");
 
         setTimeout(() => {
-          pushLog("Firewall bypassed");
-          pushLog("Establishing encrypted tunnel...");
-          setStatus("ESTABLISHING LINK...");
+          pushLog("firewall bypass complete");
+          pushLog("establishing encrypted tunnel...");
+          setStatus("ESTABLISHING SECURE LINK...");
 
           setTimeout(() => {
             setConnected(true);
-            pushLog("Secure tunnel established ✔");
-            setStatus("CONNECTION ESTABLISHED ✔");
-
-            setTimeout(() => {
-              onSuccess?.();
-              onClose();
-            }, 1200);
-
+            pushLog("secure channel established ✔");
+            setStatus("CONNECTION ACTIVE ✔");
+            setLoading(false);
           }, 900);
         }, 900);
       }, 800);
@@ -73,93 +66,109 @@ const SSHOverlay = ({ onClose, onSuccess }) => {
   };
 
   return (
-    <div className="fixed inset-0 z-[9999] bg-black font-mono text-red-400 overflow-hidden">
+    <div className="fixed inset-0 z-[9999] bg-black text-red-400 font-mono flex items-center justify-center overflow-hidden">
 
-      {/* HEADER */}
-      <div className="flex justify-between px-4 py-2 border-b border-red-600">
-        <span className="tracking-widest">SSH_PROTOCOL_INTERFACE.exe</span>
-        <button onClick={onClose} className="text-red-500 hover:text-red-300">
-          ✕
-        </button>
+      {/* BACKGROUND GLOW LINES */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute w-[1px] h-full left-1/2 bg-red-600 opacity-20 animate-pulse" />
+        <div className="absolute w-full h-[1px] top-1/2 bg-red-600 opacity-10 animate-pulse" />
       </div>
 
-      {/* 🔥 ENERGY LINK LINE */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        <div className="w-[60%] h-[2px] bg-red-600 opacity-40 animate-pulse blur-sm" />
-      </div>
+      {/* MAIN WINDOW */}
+      <div className="w-[900px] h-[520px] border border-red-700 bg-black/80 backdrop-blur-xl shadow-[0_0_80px_rgba(255,0,0,0.25)] flex flex-col">
 
-      {/* MAIN */}
-      <div className="h-full flex items-center justify-between px-16">
-
-        {/* 💻 LEFT NODE */}
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-28 h-28 rounded-md border border-red-500 flex items-center justify-center text-3xl
-            shadow-[0_0_25px_rgba(255,0,0,0.6)] animate-pulse">
-            💻
-          </div>
-          <div className="text-xs opacity-60">LOCAL NODE</div>
+        {/* HEADER */}
+        <div className="flex justify-between px-4 py-2 border-b border-red-800 text-xs tracking-widest">
+          <span>SSH://SECURE_TUNNEL_INTERFACE</span>
+          <button onClick={onClose} className="hover:text-red-200">
+            ✕
+          </button>
         </div>
 
-        {/* CENTER */}
-        <div className="flex flex-col items-center gap-4 w-[420px]">
+        {/* BODY */}
+        <div className="flex flex-1">
 
-          <div className="text-xs opacity-60 tracking-widest">
-            {connected ? "SECURE LINK ACTIVE" : "ENCRYPTED CHANNEL LOCKED"}
+          {/* LEFT NODE */}
+          <div className="w-1/4 flex flex-col items-center justify-center gap-3 border-r border-red-900">
+            <div className="w-24 h-24 rounded-full border border-red-500 flex items-center justify-center text-3xl shadow-[0_0_30px_rgba(255,0,0,0.5)] animate-pulse">
+              💻
+            </div>
+            <div className="text-xs opacity-60">LOCAL NODE</div>
           </div>
 
-          <div className={`text-4xl transition-all ${
-            connected ? "text-green-400 scale-125" : "text-red-500 animate-pulse"
-          }`}>
-            {connected ? "UNLOCKED" : "LOCKED"}
-          </div>
+          {/* CENTER TERMINAL */}
+          <div className="flex-1 p-4 flex flex-col gap-3">
 
-          {/* INPUT */}
-          <input
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            disabled={loading || connected}
-            placeholder="paste ssh command..."
-            className="bg-black border border-red-500 px-4 py-2 w-full text-center"
-          />
+            {/* STATUS */}
+            <div className="text-sm">
+              <span className={connected ? "text-green-400" : "text-red-400"}>
+                {status}
+              </span>
+            </div>
 
-          {/* ACTION BUTTONS */}
-          <div className="flex gap-2 w-full">
+            {/* CONNECTION STATE */}
+            <div className={`text-3xl transition-all ${
+              connected ? "text-green-400" : "text-red-500 animate-pulse"
+            }`}>
+              {connected ? "LINK ESTABLISHED" : "LOCKED"}
+            </div>
 
-            <button
-              onClick={handleConnect}
+            {/* INPUT */}
+            <input
+              value={input}
+              onChange={(e) => setInput(e.target.value)}
               disabled={loading || connected}
-              className="flex-1 px-4 py-2 border border-red-500 hover:bg-red-500 hover:text-black"
-            >
-              {loading ? "CONNECTING..." : "INITIATE LINK"}
-            </button>
+              placeholder="enter secure command..."
+              className="bg-black border border-red-700 px-3 py-2 w-full text-center"
+            />
 
-            <button
-              onClick={handlePaste}
-              className="px-4 py-2 border border-red-700 hover:bg-red-700 hover:text-black"
-            >
-              PASTE
-            </button>
+            {/* ACTIONS */}
+            <div className="flex gap-2">
+
+              <button
+                onClick={handleConnect}
+                disabled={loading || connected}
+                className="flex-1 border border-red-500 py-2 hover:bg-red-500 hover:text-black transition"
+              >
+                {loading ? "CONNECTING..." : "INITIATE LINK"}
+              </button>
+
+              <button
+                onClick={handlePaste}
+                className="border border-red-700 px-4 hover:bg-red-700 hover:text-black transition"
+              >
+                PASTE
+              </button>
+
+            </div>
+
+            {/* LOGS */}
+            <div className="flex-1 border border-red-900 p-2 text-[10px] overflow-hidden opacity-80 bg-black/40">
+              {logs.map((l, i) => (
+                <div key={i}>&gt; {l}</div>
+              ))}
+            </div>
+
+            {/* NEXT LVL (ONLY WHEN CONNECTED) */}
+            {connected && (
+              <button
+                onClick={onNext}
+                className="border border-green-500 text-green-400 py-2 hover:bg-green-500 hover:text-black transition"
+              >
+                DNS:53 >>
+              </button>
+            )}
 
           </div>
 
-          {/* STATUS */}
-          <div className="text-xs animate-pulse">{status}</div>
-
-          {/* LOGS */}
-          <div className="w-full text-[10px] bg-black border border-red-900 p-2 h-[120px] overflow-hidden opacity-80">
-            {logs.map((l, i) => (
-              <div key={i}>&gt; {l}</div>
-            ))}
+          {/* RIGHT NODE */}
+          <div className="w-1/4 flex flex-col items-center justify-center gap-3 border-l border-red-900">
+            <div className="w-24 h-24 rounded-full border border-red-500 flex items-center justify-center text-3xl shadow-[0_0_30px_rgba(255,0,0,0.5)] animate-pulse">
+              🖧
+            </div>
+            <div className="text-xs opacity-60">REMOTE SERVER</div>
           </div>
-        </div>
 
-        {/* 🖧 RIGHT NODE */}
-        <div className="flex flex-col items-center gap-3">
-          <div className="w-28 h-28 rounded-md border border-red-500 flex items-center justify-center text-3xl
-            shadow-[0_0_25px_rgba(255,0,0,0.6)] animate-pulse">
-            🖧
-          </div>
-          <div className="text-xs opacity-60">REMOTE SERVER</div>
         </div>
 
       </div>

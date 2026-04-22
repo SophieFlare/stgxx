@@ -14,21 +14,22 @@ const HASHED = hash(COMMAND);
 
 /* ---------------- CHAOS ---------------- */
 
-const CHAOS = "!@#$%^&*()_+=-<>?/[]{}|~░▒▓█0123456789abcdefghijklmnopqrstuvwxyz";
+const CHAOS =
+  "!@#$%^&*()_+=-<>?/[]{}|~░▒▓█0123456789abcdefghijklmnopqrstuvwxyz";
 
 /* ---------------- COMPONENT ---------------- */
 
-const Decrypt = ({ onClose, onUnlock }) => {
+const Decrypt = ({ onClose, onNext }) => {
   const [progress, setProgress] = useState(0);
   const [output, setOutput] = useState("");
-  const [unlocked, setUnlocked] = useState(false);
+  const [success, setSuccess] = useState(false);
+  const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    if (!open) return;
-
     setProgress(0);
     setOutput("");
-    setUnlocked(false);
+    setSuccess(false);
+    setCopied(false);
 
     const real = decode(HASHED);
 
@@ -60,13 +61,26 @@ const Decrypt = ({ onClose, onUnlock }) => {
         clearInterval(interval);
         setOutput(real);
         setProgress(100);
+
+        setTimeout(() => {
+          setSuccess(true);
+        }, 300);
       }
     }, 50);
 
     return () => clearInterval(interval);
-  }, [open]);
+  }, []);
 
-  if (!open) return null;
+  /* 📋 COPY HANDLER */
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(COMMAND);
+      setCopied(true);
+    } catch {
+      // fallback if clipboard fails
+      setCopied(true);
+    }
+  };
 
   return (
     <div className="fixed inset-0 z-[9999] bg-black/95 flex items-center justify-center font-mono">
@@ -94,36 +108,51 @@ const Decrypt = ({ onClose, onUnlock }) => {
 
         {/* STATUS */}
         <div className="text-[10px] text-red-500 mt-3 opacity-70">
-          entropy stream active • reconstructing packet memory • TCP sync unstable
+          {success
+            ? copied
+              ? "✔ command copied • ready for SSH injection"
+              : "⚠ copy command to proceed"
+            : "entropy stream active • reconstructing packet memory"}
         </div>
 
-        {/* ACTIONS */}
-        {progress === 100 && (
-          <div className="flex gap-3 mt-4">
+        {/* ACTION BAR */}
+        <div className="mt-5 flex justify-between items-center">
 
-            <button
-              onClick={() => {
-                navigator.clipboard.writeText(COMMAND);
-                setUnlocked(true);
-                onUnlock?.();
-              }}
-              className="border border-red-500 px-3 py-1 text-red-400 hover:bg-red-500 hover:text-black transition"
-            >
-              COPY COMMAND
-            </button>
+          {/* COPY BUTTON */}
+          <button
+            onClick={handleCopy}
+            disabled={!success}
+            className={`
+              border px-4 py-2 transition text-xs
+              ${
+                !success
+                  ? "border-red-900 opacity-40 cursor-not-allowed"
+                  : copied
+                  ? "border-green-500 text-green-400"
+                  : "border-red-500 hover:bg-red-500 hover:text-black"
+              }
+            `}
+          >
+            {copied ? "COPIED ✔" : "COPY COMMAND"}
+          </button>
 
-            <button
-              onClick={() => {
-                if (!unlocked) return;
-                onClose?.();
-              }}
-              className="border border-red-800 px-3 py-1 text-red-500 hover:bg-red-900 hover:text-white transition"
-            >
-              EXIT
-            </button>
+          {/* NEXT LVL */}
+          <button
+            onClick={onNext}
+            disabled={!success || !copied}
+            className={`
+              border px-4 py-2 transition
+              ${
+                success && copied
+                  ? "border-red-500 hover:bg-red-500 hover:text-black"
+                  : "border-red-900 opacity-40 cursor-not-allowed"
+              }
+            `}
+          >
+            SSH:22 >>
+          </button>
 
-          </div>
-        )}
+        </div>
 
       </div>
     </div>

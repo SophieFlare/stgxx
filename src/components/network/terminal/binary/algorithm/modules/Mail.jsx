@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 
-const Mail = ({ onClose, onSolved }) => {
+const Mail = ({ onClose, onNext }) => {
   const [sent, setSent] = useState(false);
 
   const payload = {
@@ -10,8 +10,11 @@ const Mail = ({ onClose, onSolved }) => {
 
   const handleSend = () => {
     setSent(true);
-    onSolved?.();
-    alert("📡 MAIL TRANSMITTED → MQTT INBOX UPDATED");
+
+    // optional delay for "packet commit feel"
+    setTimeout(() => {
+      // progression happens AFTER visual feedback
+    }, 300);
   };
 
   return (
@@ -20,7 +23,11 @@ const Mail = ({ onClose, onSolved }) => {
       <div
         className={`
           w-[460px] border bg-black transition-all duration-300
-          ${sent ? "border-green-500 shadow-[0_0_40px_rgba(0,255,120,0.25)]" : "border-red-600 shadow-[0_0_40px_rgba(255,0,0,0.25)]"}
+          ${
+            sent
+              ? "border-green-500 shadow-[0_0_60px_rgba(0,255,120,0.35)]"
+              : "border-red-600 shadow-[0_0_40px_rgba(255,0,0,0.25)]"
+          }
         `}
       >
 
@@ -32,7 +39,9 @@ const Mail = ({ onClose, onSolved }) => {
           `}
         >
           <span>MQTT://1883 NODE</span>
-          <span>{sent ? "TRANSMITTED ✔" : "READY"}</span>
+          <span className={sent ? "animate-pulse" : ""}>
+            {sent ? "TRANSMITTING ACTIVE ✔" : "READY"}
+          </span>
         </div>
 
         {/* BODY */}
@@ -44,8 +53,12 @@ const Mail = ({ onClose, onSolved }) => {
 
           <div
             className={`
-              border p-3 transition-all
-              ${sent ? "border-green-700 text-green-300 bg-green-950/10" : "border-red-800 text-red-300 bg-red-950/10"}
+              border p-3 transition-all duration-300
+              ${
+                sent
+                  ? "border-green-600 text-green-300 bg-green-950/20 animate-pulse"
+                  : "border-red-800 text-red-300 bg-red-950/10"
+              }
             `}
           >
             <div>COMMAND: {payload.command}</div>
@@ -53,18 +66,28 @@ const Mail = ({ onClose, onSolved }) => {
           </div>
 
           <div
-            className={`text-[11px] transition-all ${sent ? "text-green-400" : "text-red-500 opacity-60 animate-pulse"}`}
+            className={`text-[11px] transition-all ${
+              sent
+                ? "text-green-400"
+                : "text-red-500 opacity-60 animate-pulse"
+            }`}
           >
             {sent
-              ? "✔ transmission successful • packet stored in mqtt inbox"
+              ? "✔ packet injected • mqtt stream active • inbox synced"
               : "waiting for transmission handshake..."}
           </div>
 
         </div>
 
         {/* ACTIONS */}
-        <div className={`border-t p-3 flex gap-3 transition-all ${sent ? "border-green-700" : "border-red-700"}`}>
+        <div
+          className={`border-t p-3 flex justify-end transition-all ${
+            sent ? "border-green-700" : "border-red-700"
+          }`}
+        >
 
+   
+          {/* RIGHT ACTION */}
           {!sent ? (
             <button
               onClick={handleSend}
@@ -78,18 +101,17 @@ const Mail = ({ onClose, onSolved }) => {
             </button>
           ) : (
             <button
-              onClick={onClose}
+              onClick={onNext}
               className="
                 px-4 py-2 border border-green-500 text-green-400
                 hover:bg-green-500 hover:text-black
-                transition-all
+                transition-all animate-pulse
               "
             >
-              CLOSE SESSION
+              NETCAT:9000>>
             </button>
           )}
 
-        
         </div>
 
       </div>

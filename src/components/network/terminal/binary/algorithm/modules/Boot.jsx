@@ -15,15 +15,13 @@ const stages = [
   "SYSTEM ONLINE"
 ];
 
-const Boot = ({ onClose, onSolved }) => {
+const Boot = ({ onClose, onNext }) => {
   const [logs, setLogs] = useState([]);
   const [stage, setStage] = useState(0);
   const [progress, setProgress] = useState(0);
-  const [ready, setReady] = useState(false);
   const [success, setSuccess] = useState(false);
 
   useEffect(() => {
-    // binary stream
     const binInterval = setInterval(() => {
       setLogs((prev) => [
         ...prev.slice(-12),
@@ -31,7 +29,6 @@ const Boot = ({ onClose, onSolved }) => {
       ]);
     }, 80);
 
-    // stage progression
     const stageInterval = setInterval(() => {
       setStage((s) => {
         if (s < stages.length - 1) return s + 1;
@@ -40,17 +37,14 @@ const Boot = ({ onClose, onSolved }) => {
       });
     }, 900);
 
-    // progress bar
     const progressInterval = setInterval(() => {
       setProgress((p) => {
         if (p >= 100) {
           clearInterval(progressInterval);
 
-          // 🔥 trigger SUCCESS after full boot
           setTimeout(() => {
             setSuccess(true);
-            setReady(true);
-          }, 400);
+          }, 300);
 
           return 100;
         }
@@ -95,40 +89,38 @@ const Boot = ({ onClose, onSolved }) => {
           ))}
         </div>
 
-        {/* STATUS */}
+        {/* STATUS (VISUAL ONLY) */}
         <div className="text-xs mb-3">
-          {success ? (
-            <span className="text-green-400 animate-pulse">
-              ✔ SYSTEM READY — ACCESS GRANTED
-            </span>
-          ) : (
-            <span className="opacity-60">
-              INITIALIZING CORE MODULES...
-            </span>
-          )}
+          <span
+            className={`transition-all ${
+              success
+                ? "text-green-400 animate-pulse"
+                : "opacity-60"
+            }`}
+          >
+            {success
+              ? "✔ SYSTEM READY — ACCESS GRANTED"
+              : "INITIALIZING CORE MODULES..."}
+          </span>
         </div>
 
-        {/* ACTIONS */}
-        {success && (
-          <div className="flex gap-3">
-            <button
-              onClick={() => {
-                onSolved?.();
-              }}
-              className="border border-green-500 px-4 py-2 hover:bg-green-500 hover:text-black transition"
-            >
-              ENTER SYSTEM
-            </button>
+    {/* ACTION BAR */}
+<div className="flex justify-end">
 
-            <button
-              onClick={onClose}
-              className="border border-green-800 px-4 py-2 hover:bg-green-900 hover:text-white"
-            >
-              CLOSE
-            </button>
-          </div>
-        )}
+  <button
+    onClick={onNext}
+    disabled={!success}
+    className={`
+      border px-4 py-2 transition
+      ${success
+        ? "border-green-500 hover:bg-green-500 hover:text-black"
+        : "border-green-900 opacity-40 cursor-not-allowed"}
+    `}
+  >
+    TLS:443 >>
+  </button>
 
+</div>
       </div>
     </div>
   );
