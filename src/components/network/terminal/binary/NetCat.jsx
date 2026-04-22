@@ -3,7 +3,7 @@ import SopoMsgBox from "./ui/SopoMsgBox";
 import Nmap from "./algorithm/Nmap";
 import LockedBtn from "./LockedBtn";
 
-const NetCat = () => {
+const NetCat = ({ onClose }) => {
   const [lockedBtnUnlocked, setLockedBtnUnlocked] = useState(false);
 
   useEffect(() => {
@@ -37,12 +37,12 @@ const NetCat = () => {
       <Nmap />
 
       {/* LOCKED BUTTON */}
-      <div className="absolute left-48 bottom-40">
-        <LockedBtn
-          unlocked={lockedBtnUnlocked}
-          onClick={handleClick}
-        />
-      </div>
+<div className="absolute left-1/2 bottom-5 -translate-x-1/2">
+<LockedBtn
+  unlocked={lockedBtnUnlocked}
+  onExit={onClose}
+/>
+</div>
 
     </div>
   );

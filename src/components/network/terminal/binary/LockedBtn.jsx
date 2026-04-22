@@ -1,17 +1,33 @@
 import React from "react";
 
-const LockedBtn = ({ unlocked = false, onClick }) => {
+const LockedBtn = ({ unlocked = false, onExit }) => {
   return (
-    <button
-      onClick={() => unlocked && onClick?.()}
-      className={`px-16 py-12 text-sm font-mono tracking-widest border transition ${
-        unlocked
-          ? "text-blue-300 border-blue-500 hover:bg-blue-500 hover:text-black cursor-pointer"
-          : "text-blue-900 border-blue-900 cursor-not-allowed"
-      }`}
-    >
-      {unlocked ? "UNLOCKED" : "LOCKED"}
-    </button>
+    <div className="font-mono flex flex-col items-center">
+
+      {/* BUTTON */}
+      <button
+        onClick={() => unlocked && onExit?.()}
+        className={`
+          px-16 py-7
+          text-lg tracking-[0.5em] uppercase font-bold
+          border-2 transition-all duration-300
+
+          ${
+            unlocked
+              ? "text-red-300 border-red-500 bg-black/60 cursor-pointer hover:scale-105 hover:shadow-[0_0_60px_rgba(255,0,0,0.9)]"
+              : "text-red-900 border-red-900 opacity-40 cursor-not-allowed"
+          }
+        `}
+      >
+        NETCAT
+      </button>
+
+      {/* STATUS */}
+      <div className="text-center text-[10px] text-red-400 mt-3 tracking-[0.3em] opacity-80">
+        {unlocked ? "⚡ CORE NODE ONLINE" : "NODE LOCKED / NO SIGNAL"}
+      </div>
+
+    </div>
   );
 };
 

@@ -42,10 +42,14 @@ const UserTerminal = ({ onClose }) => {
       {/* 🌊 BINARY RAIN (UNCHANGED — YOU LIKE TIMING) */}
       {binaryActive && <BinaryOverlay />}
 
-      {/* 🪟 WINDOW APPEARS AFTER OVERLAY RUNS */}
-      {showBinaryWindow && (
-        <BinaryWindow onClose={() => setShowBinaryWindow(false)} />
-      )}
+{showBinaryWindow && (
+  <BinaryWindow
+    onClose={() => {
+      setShowBinaryWindow(false);
+      onClose?.();
+    }}
+  />
+)}
 
     </div>
   );
