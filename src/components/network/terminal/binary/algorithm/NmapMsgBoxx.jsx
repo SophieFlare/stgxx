@@ -1,11 +1,11 @@
 import React, { useEffect, useState, useRef } from "react";
 
 const MESSAGES = [
-  "Hi! Welcome to Sopo’s 3D Portfolio.",
-  "This project demonstrates network systems & interactive UI logic.",
-  "Access to the inner system is restricted.",
-  "Connect to the SOPOS terminal using command + password.",
-  "Start with the Algorithm Map."
+  "Inside SOPOS network.",
+  "Unlock nodes.",
+  "Find command + password.",
+  "Access terminal.",
+  "Enter the core."
 ];
 
 const SPEED = 55;
@@ -53,7 +53,7 @@ const NmapMsgBoxx = () => {
 
 
       {/* 💬 MESSAGE BOX */}
-      <div className="absolute top-16 right-6 w-[320px] h-[200px] bg-black/90 border border-red-500 shadow-[0_0_30px_rgba(255,0,0,0.6)] rounded-md p-4 flex flex-col justify-between">
+      <div className="absolute bottom-16 right-6 w-[320px] h-[200px] bg-black/90 border border-red-500 shadow-[0_0_30px_rgba(255,0,0,0.6)] rounded-md p-4 flex flex-col justify-between">
 
         {/* header */}
         <div className="text-[10px] text-red-400 border-b border-red-900 pb-1 flex justify-between">
