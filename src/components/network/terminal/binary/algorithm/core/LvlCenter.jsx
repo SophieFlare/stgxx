@@ -2,7 +2,7 @@ import React from "react";
 
 import Decrypt from "../modules/Decrypt";
 import SSH from "../modules/SSH";
-import NetCat from "../modules/NetCat";
+import NC from "../modules/NC";
 import Puzzle from "../modules/Puzzle";
 import Mail from "../modules/Mail";
 import Boot from "../modules/Boot";
@@ -48,7 +48,7 @@ const handleNext = () => {
       )}
 
       {activeNode === "netcat" && (
-        <NetCat onClose={close} onNext={handleNext} />
+        <NC onClose={close} onNext={handleNext} />
       )}
     </>
   );

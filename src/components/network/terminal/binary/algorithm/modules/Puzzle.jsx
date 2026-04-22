@@ -185,7 +185,7 @@ const Puzzle = ({ onSolved, onNext }) => {
               onClick={onNext}
               className="w-full border border-green-500 py-2 text-green-400 hover:bg-green-500 hover:text-black transition"
             >
-              MQTT:1883 >>
+              MQTT:1883 ▶
             </button>
 
           </div>

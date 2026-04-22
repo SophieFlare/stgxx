@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import NmapCore from "./NmapCore";
 import LvlCenter from "./core/LvlCenter";
-import NmapMsgBoxx from "./NmapMsgBoxx";
+import NC from "./modules/NC";
 
 const NmapRm = ({ onClose }) => {
   const [hoverMsg, setHoverMsg] = useState("");
@@ -9,6 +9,16 @@ const NmapRm = ({ onClose }) => {
 
   const [unlocked, setUnlocked] = useState(["boot"]);
   const [allUnlocked, setAllUnlocked] = useState(false);
+
+  // ✅ FIX: missing state (THIS WAS THE BUG)
+  const [netcatOpen, setNetcatOpen] = useState(false);
+  const [ncUnlocked, setNcUnlocked] = useState(false);
+
+  // NC complete handler
+  const handleNcComplete = () => {
+    setNcUnlocked(true);
+    setNetcatOpen(false);
+  };
 
   const handleUnlock = (next) => {
     if (!next) return;
@@ -19,6 +29,7 @@ const NmapRm = ({ onClose }) => {
 
     if (next === "netcat") {
       setAllUnlocked(true);
+      setNetcatOpen(true); // optional: auto open NC when unlocked
     }
 
     setActiveNode(null);
@@ -26,8 +37,6 @@ const NmapRm = ({ onClose }) => {
 
   return (
     <div className="fixed inset-0 bg-black z-[9999] font-mono text-red-500 overflow-hidden">
-
- 
 
       {/* CORE SYSTEM */}
       <NmapCore
@@ -38,6 +47,7 @@ const NmapRm = ({ onClose }) => {
         setHoverMsg={setHoverMsg}
       />
 
+    
       {/* EXIT */}
       <div className="absolute bottom-[26%] left-[1%] z-50">
         <button
@@ -46,7 +56,7 @@ const NmapRm = ({ onClose }) => {
         >
           EXIT
         </button>
-      </div>/.
+      </div>
 
       {/* STATUS */}
       {allUnlocked && (
@@ -55,15 +65,21 @@ const NmapRm = ({ onClose }) => {
         </div>
       )}
 
-      {/* MESSAGE */}
-      <NmapMsgBoxx message={hoverMsg} />
-
-      {/* CONTROLLER */}
+      {/* LEVEL CONTROLLER */}
       <LvlCenter
         activeNode={activeNode}
         setActiveNode={setActiveNode}
         onUnlock={handleUnlock}
       />
+
+      {/* NC TERMINAL (FIXED) */}
+      {netcatOpen && (
+        <NC
+          onClose={() => setNetcatOpen(false)}
+          onComplete={handleNcComplete}
+        />
+      )}
+
     </div>
   );
 };

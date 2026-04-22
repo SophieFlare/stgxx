@@ -10,7 +10,7 @@ const NmapCore = ({
 }) => {
   const [scanLine, setScanLine] = useState(0);
   const [ports, setPorts] = useState([]);
-
+const DEV_MODE = true; // change to false later
   /* ---------------- SCANNER ---------------- */
   useEffect(() => {
     const interval = setInterval(() => {
@@ -123,9 +123,8 @@ const NmapCore = ({
                 <div className="absolute top-1/2 left-0 right-0 h-[2px] bg-red-700 opacity-30" />
 
                 {level.nodes.map((node, idx) => {
-                  const isUnlocked =
-                    allUnlocked || unlocked.includes(node.id);
-
+       const isUnlocked =
+  DEV_MODE || allUnlocked || unlocked.includes(node.id);
                   const isActive = activeNode === node.id;
 
                   return (

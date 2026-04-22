@@ -149,7 +149,7 @@ const Decrypt = ({ onClose, onNext }) => {
               }
             `}
           >
-            SSH:22 >>
+            SSH:22 ▶
           </button>
 
         </div>

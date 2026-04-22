@@ -155,7 +155,7 @@ const SSHOverlay = ({ onClose, onNext }) => {
                 onClick={onNext}
                 className="border border-green-500 text-green-400 py-2 hover:bg-green-500 hover:text-black transition"
               >
-                DNS:53 >>
+                DNS:53 ▶
               </button>
             )}
 

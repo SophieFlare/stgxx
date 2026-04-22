@@ -117,7 +117,7 @@ const Boot = ({ onClose, onNext }) => {
         : "border-green-900 opacity-40 cursor-not-allowed"}
     `}
   >
-    TLS:443 >>
+    TLS:443 ▶
   </button>
 
 </div>
