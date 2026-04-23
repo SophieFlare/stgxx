@@ -46,7 +46,7 @@ const TerminalLogs = ({ onClose }) => {
         
         {/* TOP BAR */}
         <div className="flex items-center justify-between px-4 py-2 border-b border-red-700 bg-black/60">
-          <span className="text-red-500 tracking-widest text-xs">
+          <span className="text-[#ff0033] tracking-widest text-xs">
             USER_TERMINAL.exe
           </span>
 

@@ -11,7 +11,7 @@ export const commands = {
     "route       - show routing table",
   ],
 
-  whoami: () => ["guest@portfolio-terminal"],
+  whoami: () => ["user@terminal"],
 
   ping: () => [
     "PING 8.8.8.8",

@@ -90,22 +90,26 @@ export default function SystemMonitor() {
   }, [scannerOpen]);
 
   return (
-    <>
-      {/* FLOATING SYSTEM BUTTON */}
-      {!monitorOpen && (
-        <div
-          onClick={openMonitor}
-          className="fixed top-1/2 right-0 z-50 flex flex-col items-center
-          bg-[#ff003322] hover:bg-[#ff003355]
-          text-[#ff0033] font-bold px-2 py-4 rounded-l-xl border border-[#ff0033]
-          shadow-[0_0_15px_#ff0033] backdrop-blur-sm cursor-pointer"
-        >
-          <span className="rotate-90 text-[0.7rem] tracking-widest mb-3">
-            SYSTEM
-          </span>
-          <span className="rotate-90 text-[0.7rem] tracking-widest">
-            MONITOR
-          </span>
+  <>
+  {/* FLOATING SYSTEM BUTTON */}
+  {!monitorOpen && (
+    <div
+      onClick={openMonitor}
+      className="fixed top-[37%] right-0 z-50 flex flex-col items-center
+      bg-[#ff003322] hover:bg-[#ff003355]
+      text-[#ff0033] font-bold
+      w-10 py-12   /* 👈 tall + thin */
+      rounded-l-xl border border-[#ff0033]
+      shadow-[0_0_15px_#ff0033]
+      backdrop-blur-sm cursor-pointer"
+    >
+        <div className="text-center mb-2">
+
+
+  <p className="text-[#ff0033] font-mono text-sm mt-1 animate-pulse">
+    ★
+  </p>
+</div>
         </div>
       )}
 
@@ -122,7 +126,7 @@ export default function SystemMonitor() {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-[#000000] w-full max-w-md p-4 rounded-xl border border-[#ff0033]
+              className="bg-[#0a0010] w-full max-w-md p-4 rounded-xl border border-[#ff0033]
               shadow-[0_0_20px_#ff0033] relative text-[#ff0033] font-mono"
             >
               {/* Close */}

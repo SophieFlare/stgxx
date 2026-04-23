@@ -77,7 +77,7 @@ const Hero = () => {
           className="rounded-full w-full h-auto aspect-square border-2 border-[#ff0033] shadow-glow object-cover"
         />
         <p className="text-[#ff0033] font-mono text-center text-[10px] sm:text-xs mt-1">
-          USER: SOPO
+          USER: SØPØ
         </p>
         <p className="text-[#ff0033] font-mono text-center text-[9px] sm:text-[10px] opacity-70 flex items-center justify-center gap-1">
           <i className="fa-solid fa-earth-africa text-white text-[10px] sm:text-[12px]"></i>

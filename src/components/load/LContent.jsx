@@ -73,9 +73,16 @@ useEffect(() => {
 
   return (
     <>
-      <h1 ref={titleRef} className="text-8xl text-[#ff0033]  font-mono">
-        {typedText}
-      </h1>
+  <h1
+  ref={titleRef}
+  className="text-8xl font-mono font-bold text-[#ff0033]
+  drop-shadow-[0_0_50px_#ff0033]
+  drop-shadow-[0_0_25px_#ff0033]
+  drop-shadow-[0_0_50px_#ff0033]
+  animate-pulse tracking-widest"
+>
+  {typedText}
+</h1>
 
       <p ref={paragraphRef} className="text-white mt-4">
         {typedParagraph}

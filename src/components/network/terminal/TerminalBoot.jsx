@@ -35,23 +35,51 @@ const TerminalBoot = ({ onFinish }) => {
 
     let i = 0;
 
-    const typeLine = (text, speed, callback) => {
-      let index = 0;
+const typeLine = (text, speed, callback) => {
+  let index = 0;
 
-      const interval = setInterval(() => {
-        if (locked) return;
+  const interval = setInterval(() => {
+    if (locked) return;
 
-        setCurrentLine(text.slice(0, index));
-        index++;
+    // base visible text
+    let base = text.slice(0, index);
 
-        if (index > text.length) {
-          clearInterval(interval);
-          setLines((prev) => [...prev, text]);
-          setCurrentLine("");
-          callback();
-        }
-      }, speed);
-    };
+    // 🔥 CHAOS LAYER (binary + glitch injection)
+    const chaosChance = Math.random();
+
+    if (chaosChance > 0.6) {
+      const chaos =
+        Math.random() > 0.5
+          ? " 01010101 ".repeat(Math.floor(Math.random() * 2 + 1))
+          : " █▓▒░ ".repeat(Math.floor(Math.random() * 2 + 1));
+
+      base = base + chaos;
+    }
+
+    if (chaosChance > 0.85) {
+      base =
+        base +
+        " " +
+        Math.random().toString(2).slice(2, 10) +
+        Math.random().toString(2).slice(2, 6);
+    }
+
+    setCurrentLine(base);
+
+    index++;
+
+    if (index > text.length) {
+      clearInterval(interval);
+
+      // final clean commit (removes chaos)
+      setCurrentLine(text);
+
+      setLines((prev) => [...prev, text]);
+      setCurrentLine("");
+      callback();
+    }
+  }, speed);
+};
 
     const run = () => {
       if (i < bootSequence.length) {
@@ -107,19 +135,18 @@ useEffect(() => {
         />
       </div>
 
-      {/* FINAL LOCK SCREEN (UNCHANGED STYLE) */}
       {flash && (
-        <div className="absolute inset-0 flex flex-col items-center justify-center bg-black text-red-600 text-lg z-50 animate-pulse">
-          <div className="text-xl">⚠ SYSTEM COMPROMISED ⚠</div>
-          <div className="text-sm mt-2">INPUT DEVICE LOCKED</div>
-          <div className="text-xs mt-2 opacity-70">
-            connection maintained by external entity
-          </div>
-        </div>
-      )}
+  <div className="absolute inset-0 flex flex-col items-center justify-center bg-black text-[#ff0033] text-lg z-50">
+    <div className="text-xl">⚠ SYSTEM COMPROMISED ⚠</div>
+    <div className="text-sm mt-2">INPUT DEVICE LOCKED</div>
+    <div className="text-xs mt-2 opacity-70">
+      connection maintained by external entity
+    </div>
+  </div>
+)}
 
       {/* LOGS */}
-      <div className="text-red-500 space-y-1">
+      <div className="text-[#ff0033] space-y-1">
         {lines.map((line, i) => (
           <p key={i}>{line}</p>
         ))}

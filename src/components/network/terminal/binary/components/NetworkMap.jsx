@@ -30,7 +30,6 @@ const connections = [
   ["LAN-D", "WIFI-2"],
 ];
 
-// ✅ CORRECT WAY: store COMPONENTS, not JSX
 const iconMap = {
   core: FaServer,
   router: FaNetworkWired,
@@ -86,10 +85,10 @@ const NetworkMap = () => {
   const getNode = (id) => nodes.find((n) => n.id === id);
 
   return (
-    <div className="fixed inset-0 font-mono  overflow-hidden">
+    <div className="fixed inset-0 font-mono overflow-hidden">
 
       {/* background grid */}
-      <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ff000055_1px,transparent_1px)] [background-size:20px_20px]" />
+      <div className="absolute inset-0 opacity-10 bg-[radial-gradient(#ff003355_1px,transparent_1px)] [background-size:20px_20px]" />
 
       {/* CONNECTIONS */}
       <svg className="w-full h-full absolute">
@@ -104,10 +103,10 @@ const NetworkMap = () => {
               y1={`${n1.y}%`}
               x2={`${n2.x}%`}
               y2={`${n2.y}%`}
-              stroke="rgba(255,0,0,0.6)"
-              strokeWidth="3"
+              stroke="#ff0033"
+              strokeWidth="2.5"
               strokeLinecap="round"
-              filter="drop-shadow(0 0 5px red)"
+              filter="drop-shadow(0 0 6px #ff0033)"
             />
           );
         })}
@@ -149,12 +148,16 @@ const NetworkMap = () => {
             <div
               className={`
                 w-16 h-16 rounded-full
-                bg-black border border-red-600
+                bg-black border border-[#ff0033]
                 flex flex-col items-center justify-center
-                text-red-500
-                shadow-[0_0_10px_rgba(255,0,0,0.6)]
+                text-[#ff0033]
+                shadow-[0_0_10px_rgba(255,0,51,0.6)]
                 transition-all duration-150
-                ${activeNode === node.id ? "scale-110 border-red-300 text-red-300 shadow-[0_0_18px_red]" : ""}
+                ${
+                  activeNode === node.id
+                    ? "scale-110 border-red-200 text-red-200 shadow-[0_0_18px_#ff0033]"
+                    : ""
+                }
               `}
             >
               <Icon size={18} />

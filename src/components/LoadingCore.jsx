@@ -27,7 +27,7 @@ const LoadingCore = ({ onFinish }) => {
   useEffect(() => {
     const t = setTimeout(() => {
       setShowButton(true);
-    }, 3000);
+    }, 2000);
 
     return () => clearTimeout(t);
   }, []);
@@ -56,7 +56,7 @@ const LoadingCore = ({ onFinish }) => {
   };
 
   return (
-    <div className="bg-black min-h-screen flex flex-col justify-center items-center overflow-hidden">
+    <div className="bg-black min-h-screen flex flex-col justify-center items-center ">
 
       {/* TEXT MODULE */}
       <LContent />
