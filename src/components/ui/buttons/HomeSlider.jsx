@@ -2,6 +2,7 @@ import React, { useState } from "react";
 
 export const HomeSlider = ({ lenis }) => {
   const [activeNode, setActiveNode] = useState(0);
+  const [hovered, setHovered] = useState(null);
 
   const sections = [
     "home",
@@ -17,6 +18,7 @@ export const HomeSlider = ({ lenis }) => {
 
   const handleClick = (index) => {
     setActiveNode(index);
+
     const section = document.getElementById(sections[index]);
     if (!section) return;
 
@@ -29,9 +31,15 @@ export const HomeSlider = ({ lenis }) => {
 
   return (
     <div className="flex items-center ml-4">
+
       {sections.map((section, index) => (
-        <div key={index} className="flex items-center relative group">
-          
+        <div
+          key={index}
+          className="flex items-center relative"
+          onMouseEnter={() => setHovered(index)}
+          onMouseLeave={() => setHovered(null)}
+        >
+
           {/* DOT */}
           <div
             onClick={() => handleClick(index)}
@@ -40,10 +48,12 @@ export const HomeSlider = ({ lenis }) => {
             }`}
           />
 
-          {/* TOOLTIP */}
-          <span className="home-tooltip">
-            {section.toUpperCase()}
-          </span>
+          {/* TOOLTIP (ONLY THIS NODE) */}
+          {hovered === index && (
+            <span className="home-tooltip">
+              {section.toUpperCase()}
+            </span>
+          )}
 
           {/* LINE */}
           {index !== sections.length - 1 && <div className="home-line" />}
@@ -52,7 +62,6 @@ export const HomeSlider = ({ lenis }) => {
 
       {/* STYLES */}
       <style>{`
-        /* DOT */
         .home-dot {
           width: 14px;
           height: 14px;
@@ -65,17 +74,14 @@ export const HomeSlider = ({ lenis }) => {
 
         .home-dot:hover {
           transform: scale(1.4);
-          animation: chaosGlow 0.18s infinite alternate;
         }
 
-        /* ACTIVE DOT */
         .active-dot {
           background: #ff0033;
           box-shadow: 0 0 14px #ff0033, 0 0 30px #8b0000;
           transform: scale(1.5);
         }
 
-        /* LINE */
         .home-line {
           width: 20px;
           height: 2px;
@@ -86,10 +92,9 @@ export const HomeSlider = ({ lenis }) => {
           animation: pulseLine 1.4s infinite ease-in-out;
         }
 
-        /* TOOLTIP */
         .home-tooltip {
           position: absolute;
-          top: -24px;
+          top: -26px;
           left: 50%;
           transform: translateX(-50%);
           padding: 2px 6px;
@@ -101,29 +106,20 @@ export const HomeSlider = ({ lenis }) => {
           text-transform: uppercase;
           white-space: nowrap;
           border-radius: 4px;
-          opacity: 0;
-          pointer-events: none;
-          transition: opacity 0.2s ease, transform 0.2s ease;
-          text-align: center;
           border: 1px solid #8b0000;
+          pointer-events: none;
+          animation: fadeIn 0.15s ease-out;
         }
 
-        .group:hover .home-tooltip {
-          opacity: 1;
-          transform: translateX(-50%) translateY(-4px);
+        @keyframes fadeIn {
+          from { opacity: 0; transform: translateX(-50%) translateY(4px); }
+          to   { opacity: 1; transform: translateX(-50%) translateY(0); }
         }
 
-        /* ANIMATIONS */
         @keyframes pulseLine {
           0% { opacity: 0.4; }
           50% { opacity: 0.9; }
           100% { opacity: 0.4; }
-        }
-
-        @keyframes chaosGlow {
-          0%   { box-shadow: 0 0 12px #8b0000; }
-          50%  { box-shadow: 0 0 20px #ff0033; }
-          100% { box-shadow: 0 0 26px #5a0000; }
         }
 
         @keyframes basePulse {

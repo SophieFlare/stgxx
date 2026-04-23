@@ -16,7 +16,7 @@ const Navbar = () => {
   const [showHomeSlider, setShowHomeSlider] = useState(false);
   const [terminalOpen, setTerminalOpen] = useState(false);
   const [showMPT, setShowMPT] = useState(false);
-
+const [hoveredSection, setHoveredSection] = useState(null);
   const navigate = useNavigate();
   const lenisRef = useRef(null);
 
