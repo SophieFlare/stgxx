@@ -215,4 +215,31 @@ img {
 
 .chaos-hover:hover {
   animation: chaosShake 0.15s infinite;
+}.glow-red {
+  color: #ff0033;
+  animation: glowPulse 1.8s ease-in-out infinite;
+}
+
+@keyframes glowPulse {
+  0% {
+    text-shadow:
+      0 0 2px rgba(255, 0, 51, 0.3),
+      0 0 6px rgba(255, 0, 51, 0.4);
+    opacity: 0.7;
+  }
+
+  50% {
+    text-shadow:
+      0 0 8px #ff0033,
+      0 0 18px #ff0033,
+      0 0 32px rgba(255, 0, 51, 0.8);
+    opacity: 1;
+  }
+
+  100% {
+    text-shadow:
+      0 0 2px rgba(255, 0, 51, 0.3),
+      0 0 6px rgba(255, 0, 51, 0.4);
+    opacity: 0.7;
+  }
 }

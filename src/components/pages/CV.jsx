@@ -167,7 +167,7 @@ const CV = ({ setMpt }) => {
             </button>
 
             <img
-              src="/assets/certificate.png"
+              src="/assets/fcc_certificate.jpg"
               alt="certificate"
               className="max-w-[600px] max-h-[80vh] object-contain"
             />

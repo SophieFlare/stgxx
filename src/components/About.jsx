@@ -4,6 +4,7 @@ import { initAllGlitch, update } from "../utils/helloWorld";
 import akamePfp from "../assets/scarlet.jpg";
 import GlitchText from "./atoms/GlitchText";
 import Scanner from "./ui/device/Scanner";
+
 const About = () => {
   const [logs, setLogs] = useState([]);
   const [terminalOpen, setTerminalOpen] = useState(false);
@@ -14,6 +15,9 @@ const About = () => {
   const [flash, setFlash] = useState(false);
   const [warningFlash, setWarningFlash] = useState(false);
   const [panelActivated, setPanelActivated] = useState(true);
+
+  // ✅ NEW VIRUS POPUPS
+  const [virusPopups, setVirusPopups] = useState([]);
 
   const terminalRef = useRef(null);
 
@@ -50,7 +54,7 @@ const About = () => {
     return () => clearInterval(interval);
   }, []);
 
-  /* ---------------- VIRUS CHAOTIC SCRIPT ---------------- */
+  /* ---------------- VIRUS CHAOS ---------------- */
   useEffect(() => {
     if (!virusTriggered) return;
 
@@ -91,25 +95,36 @@ const About = () => {
     return () => clearInterval(interval);
   }, [virusTriggered, username]);
 
-  /* ---------------- AUTH TRIGGER ---------------- */
+  /* ---------------- AUTH ---------------- */
   const handleAuthentication = () => {
     if (!username) return;
 
-    // smoother multi-phase flash
+    // 🔴 SINGLE FLASH ONLY
     setFlash(true);
     setWarningFlash(true);
 
-    setTimeout(() => setFlash(false), 120);
-    setTimeout(() => setFlash(true), 240);
-    setTimeout(() => setFlash(false), 360);
+    setTimeout(() => setFlash(false), 200);
+    setTimeout(() => setWarningFlash(false), 800);
 
-    // warning disappears
-    setTimeout(() => setWarningFlash(false), 900);
-
-    // open terminal + start virus
     setTimeout(() => {
       setTerminalOpen(true);
       setVirusTriggered(true);
+
+      // 🔴 VIRUS POPUPS (2 RANDOM WINDOWS)
+   setVirusPopups([
+  {
+    id: 1,
+    text: "WARNING: UNKNOWN PROCESS DETECTED",
+    x: Math.random() * 70 + "%",
+    y: 30 + Math.random() * 50 + "%", // 👈 starts BELOW 30%
+  },
+  {
+    id: 2,
+    text: "MALWARE SIGNATURE FOUND IN MEMORY",
+    x: Math.random() * 70 + "%",
+    y: 30 + Math.random() * 50 + "%", // 👈 same rule
+  },
+]);
     }, 1000);
   };
 
@@ -122,8 +137,10 @@ const About = () => {
   }));
 
   return (
-    <section id="about" className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
-
+    <section
+      id="about"
+      className="relative w-full min-h-screen flex items-center justify-center overflow-hidden"
+    >
       {/* FLOATING RED NODES */}
       {nodes.map((n) => (
         <div
@@ -138,12 +155,12 @@ const About = () => {
         />
       ))}
 
-      {/* ⚠ FLASH LAYER */}
+      {/* FLASH */}
       {flash && (
-        <div className="fixed inset-0 bg-[#ff0033] opacity-60 pointer-events-none z-[9998] animate-pulse" />
+        <div className="fixed inset-0 bg-[#ff0033] opacity-60 pointer-events-none z-[9998]" />
       )}
 
-      {/* ⚠ WARNING SYMBOL */}
+      {/* WARNING */}
       {warningFlash && (
         <div className="fixed inset-0 flex items-center justify-center z-[9999] pointer-events-none">
           <div className="text-[#ff0033] text-7xl font-mono animate-pulse">
@@ -154,39 +171,35 @@ const About = () => {
 
       <div className="container mx-auto px-6 flex flex-col md:flex-row items-start gap-12 relative z-10">
 
-        {/* LEFT PROFILE */}
+        {/* LEFT */}
         <div className="flex flex-col items-center md:items-start gap-5 md:w-1/3">
-
           <img
             src={akamePfp}
             className="rounded-full w-52 h-52 border-4 border-[#ff0033] shadow-[0_0_20px_#ff0033]"
-            alt="pfp"
           />
 
-          <h1 className="text-5xl font-bold text-[#ff0033]">
-            <GlitchText>HELLO_WORLD.exe</GlitchText>
-          </h1>
+       <h1 className="text-5xl font-bold text-[#ff0033] whitespace-nowrap">
+  <GlitchText>HELLO_WORLD.exe</GlitchText>
+</h1>
+<div className="glow-red flex flex-col space-y-3">
+  <p className="font-mono text-[#ff0033]/80">
+    → Networking Systems Initialized
+  </p>
 
-<p className="font-mono text-[#ff0033]/80">
-  → Networking Systems Initialized
-</p>
+  <p className="font-mono text-[#ff0033]/80">
+    → Programming Modules Active
+  </p>
 
-<p className="font-mono text-[#ff0033]/80">
-  → Programming Modules Active
-</p>
-
-<p className="font-mono text-[#ff0033]/80">
-  → Secure Channel Established
-</p>
-       
+  <p className="font-mono text-[#ff0033]/80">
+    → Secure Channel Established
+  </p>
+</div>
         </div>
 
         {/* RIGHT PANEL */}
         <div className="absolute right-10 top-20 flex flex-col items-center gap-6 w-[420px]">
-
           {panelActivated && (
             <div className="w-full p-4 bg-[#0c0000]/70 border border-[#ff0033] rounded-md">
-
               <input
                 className="w-full bg-black/40 border border-[#ff0033] text-[#ff0033] px-3 py-2 font-mono"
                 placeholder="username..."
@@ -202,19 +215,20 @@ const About = () => {
               </button>
             </div>
           )}
-
         </div>
 
         {/* TERMINAL */}
         {terminalOpen && (
           <div className="fixed bottom-10 left-1/2 -translate-x-1/2 w-[600px] bg-black border border-[#ff0033] shadow-[0_0_20px_#ff0033] font-mono text-[#ff0033] p-4 z-[10000]">
-
-            <div className="flex justify-between mb-2 text-xs ">
+            <div className="flex justify-between mb-2 text-xs">
               <span>root@system :: VIRUS.EXE</span>
               <button onClick={() => setTerminalOpen(false)}>✕</button>
             </div>
 
-            <div ref={terminalRef} className="h-60 overflow-y-auto text-sm space-y-1">
+            <div
+              ref={terminalRef}
+              className="h-60 overflow-y-auto text-sm space-y-1"
+            >
               {terminalOutput.map((line, i) => (
                 <p key={i} className="animate-pulse">
                   {line}
@@ -223,7 +237,30 @@ const About = () => {
             </div>
           </div>
         )}
-<Scanner />
+
+        <Scanner />
+
+        {/* 🔴 VIRUS POPUPS */}
+        {virusPopups.map((p) => (
+          <div
+            key={p.id}
+            className="fixed w-[260px] bg-black border border-[#ff0033] text-[#ff0033] font-mono p-3 shadow-[0_0_20px_#ff0033] z-[99999]"
+            style={{ top: p.y, left: p.x }}
+          >
+            <div className="flex justify-between text-xs mb-2">
+              <span>VIRUS_ALERT.exe</span>
+              <button
+                onClick={() =>
+                  setVirusPopups((prev) => prev.filter((x) => x.id !== p.id))
+                }
+              >
+                ✕
+              </button>
+            </div>
+
+            <p className="text-sm animate-pulse">{p.text}</p>
+          </div>
+        ))}
       </div>
     </section>
   );
