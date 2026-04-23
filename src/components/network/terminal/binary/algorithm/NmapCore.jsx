@@ -10,8 +10,7 @@ const NmapCore = ({
 }) => {
   const [scanLine, setScanLine] = useState(0);
   const [ports, setPorts] = useState([]);
-const DEV_MODE = true; // change to false later
-  /* ---------------- SCANNER ---------------- */
+
   useEffect(() => {
     const interval = setInterval(() => {
       setScanLine((p) => (p > 100 ? 0 : p + 2));
@@ -42,72 +41,60 @@ const DEV_MODE = true; // change to false later
       <div className="flex h-full">
 
         {/* LEFT PANEL */}
-  {/* LEFT PANEL */}
-<div className="w-[220px] h-full border-r border-red-900 pt-12 pb-4 px-3 text-[10px] flex flex-col justify-between">
+        <div className="w-[220px] h-full border-r border-red-900 pt-12 pb-4 px-3 text-[10px] flex flex-col justify-between">
 
-  {/* TOP: SYSTEM INFO */}
-  <div>
-    <div className="text-red-400 mb-3 tracking-widest">
-      // SYSTEM
-    </div>
+          <div>
+            <div className="text-red-400 mb-3 tracking-widest">
+              // SYSTEM
+            </div>
 
-    <div className="space-y-1 opacity-70">
-      <div>HOST: 192.168.0.{Math.floor(Math.random()*255)}</div>
-      <div>MODE: ACTIVE SCAN</div>
-      <div>THREADS: 128</div>
-      <div>LATENCY: {Math.floor(Math.random()*90)}ms</div>
-    </div>
+            <div className="space-y-1 opacity-70">
+              <div>HOST: 192.168.0.{Math.floor(Math.random() * 255)}</div>
+              <div>MODE: ACTIVE SCAN</div>
+              <div>THREADS: 128</div>
+              <div>LATENCY: {Math.floor(Math.random() * 90)}ms</div>
+            </div>
 
-    {/* divider */}
-    <div className="border-t border-red-900 my-3" />
+            <div className="border-t border-red-900 my-3" />
 
-    {/* SCAN STATUS */}
-    <div className="text-red-400 mb-2 tracking-widest">
-      // PORT STREAM
-    </div>
+            <div className="text-red-400 mb-2 tracking-widest">
+              // PORT STREAM
+            </div>
 
-    <div className="space-y-[2px] h-[200px] overflow-hidden">
-      {ports.map((p, i) => (
-        <div
-          key={i}
-          className={`
-            ${p.includes("OPEN") ? "text-red-300" : "opacity-50"}
-          `}
-        >
-          {p}
+            <div className="space-y-[2px] h-[200px] overflow-hidden">
+              {ports.map((p, i) => (
+                <div
+                  key={i}
+                  className={p.includes("OPEN") ? "text-red-300" : "opacity-50"}
+                >
+                  {p}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <div className="mb-3">
+              <div className="text-red-400 mb-1">// SCAN PROGRESS</div>
+              <div className="w-full h-[4px] bg-red-900">
+                <div
+                  className="h-full bg-red-500 animate-pulse"
+                  style={{ width: `${Math.random() * 100}%` }}
+                />
+              </div>
+            </div>
+
+            <div className="relative w-full h-24 border border-red-900 overflow-hidden">
+              <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle,red_1px,transparent_1px)] bg-[size:10px_10px]" />
+
+              <div className="absolute w-full h-[2px] bg-red-500 origin-left animate-[spin_3s_linear_infinite]" />
+
+              <div className="absolute bottom-1 left-1 text-[8px] opacity-50">
+                RADAR ACTIVE
+              </div>
+            </div>
+          </div>
         </div>
-      ))}
-    </div>
-  </div>
-
-  {/* BOTTOM: RADAR + LOAD */}
-  <div>
-
-    {/* fake progress */}
-    <div className="mb-3">
-      <div className="text-red-400 mb-1">// SCAN PROGRESS</div>
-      <div className="w-full h-[4px] bg-red-900">
-        <div
-          className="h-full bg-red-500 animate-pulse"
-          style={{ width: `${Math.random()*100}%` }}
-        />
-      </div>
-    </div>
-
-    {/* tiny radar */}
-    <div className="relative w-full h-24 border border-red-900 overflow-hidden">
-      <div className="absolute inset-0 opacity-20 bg-[radial-gradient(circle,red_1px,transparent_1px)] bg-[size:10px_10px]" />
-
-      {/* sweeping line */}
-      <div className="absolute w-full h-[2px] bg-red-500 origin-left animate-[spin_3s_linear_infinite]" />
-
-      <div className="absolute bottom-1 left-1 text-[8px] opacity-50">
-        RADAR ACTIVE
-      </div>
-    </div>
-
-  </div>
-</div>
 
         {/* CENTER */}
         <div className="flex-1 flex flex-col items-center justify-center gap-12">
@@ -123,8 +110,11 @@ const DEV_MODE = true; // change to false later
                 <div className="absolute top-1/2 left-0 right-0 h-[2px] bg-red-700 opacity-30" />
 
                 {level.nodes.map((node, idx) => {
-       const isUnlocked =
-  DEV_MODE || allUnlocked || unlocked.includes(node.id);
+
+                  // 🔒 FINAL LOCK LOGIC (BOOT ONLY UNLOCKED BY DEFAULT)
+                  const isUnlocked =
+                    node.id === "boot" || allUnlocked || unlocked.includes(node.id);
+
                   const isActive = activeNode === node.id;
 
                   return (
@@ -132,9 +122,7 @@ const DEV_MODE = true; // change to false later
                       key={idx}
                       onMouseEnter={() => setHoverMsg(node.msg)}
                       onMouseLeave={() => setHoverMsg("")}
-                      onClick={() =>
-                        isUnlocked && setActiveNode(node.id)
-                      }
+                      onClick={() => isUnlocked && setActiveNode(node.id)}
                       className={`
                         relative z-10 w-32 h-32 flex items-center justify-center
                         text-[11px] tracking-widest text-center
@@ -143,7 +131,7 @@ const DEV_MODE = true; // change to false later
                         ${
                           isUnlocked
                             ? "border border-red-500 text-red-400 cursor-pointer hover:scale-110"
-                            : "border border-red-900 opacity-30 text-red-900"
+                            : "border border-red-900 opacity-20 text-red-900 cursor-not-allowed"
                         }
 
                         ${

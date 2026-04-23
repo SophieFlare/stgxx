@@ -13,7 +13,7 @@ const FINAL = {
   password: "python80"
 };
 
-const NC = ({ onClose }) => {
+const NC = ({ onClose, onComplete  }) => {
   const [index, setIndex] = useState(0);
   const isLast = index === MESSAGES.length - 1;
 
@@ -30,6 +30,7 @@ const NC = ({ onClose }) => {
 
     // GLOBAL EVENT
     window.dispatchEvent(new Event("nc:terminated"));
+    onComplete?.();
     onClose?.();
   };
 

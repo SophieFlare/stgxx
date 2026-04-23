@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import NmapCore from "./NmapCore";
 import LvlCenter from "./core/LvlCenter";
 import NC from "./modules/NC";
@@ -7,17 +7,27 @@ const NmapRm = ({ onClose }) => {
   const [hoverMsg, setHoverMsg] = useState("");
   const [activeNode, setActiveNode] = useState(null);
 
-  const [unlocked, setUnlocked] = useState(["boot"]);
-  const [allUnlocked, setAllUnlocked] = useState(false);
+  const [unlocked, setUnlocked] = useState(() => {
+    const saved = sessionStorage.getItem("nmap_unlocked");
+    return saved ? JSON.parse(saved) : ["boot"];
+  });
 
-  // ✅ FIX: missing state (THIS WAS THE BUG)
+  const [allUnlocked, setAllUnlocked] = useState(() => {
+    return sessionStorage.getItem("nmap_all") === "true";
+  });
+
   const [netcatOpen, setNetcatOpen] = useState(false);
-  const [ncUnlocked, setNcUnlocked] = useState(false);
 
-  // NC complete handler
+  // 💀 FIXED: NC completion now unlocks EVERYTHING
   const handleNcComplete = () => {
-    setNcUnlocked(true);
+    const fullUnlock = ["boot", "level1", "level2", "level3", "netcat"];
+
+    setUnlocked(fullUnlock);
+    setAllUnlocked(true);
     setNetcatOpen(false);
+
+    sessionStorage.setItem("nmap_unlocked", JSON.stringify(fullUnlock));
+    sessionStorage.setItem("nmap_all", "true");
   };
 
   const handleUnlock = (next) => {
@@ -28,12 +38,14 @@ const NmapRm = ({ onClose }) => {
     );
 
     if (next === "netcat") {
-      setAllUnlocked(true);
-      setNetcatOpen(true); // optional: auto open NC when unlocked
+      setNetcatOpen(true);
     }
-
-    setActiveNode(null);
   };
+
+  // persist unlock changes
+  useEffect(() => {
+    sessionStorage.setItem("nmap_unlocked", JSON.stringify(unlocked));
+  }, [unlocked]);
 
   return (
     <div className="fixed inset-0 bg-black z-[9999] font-mono text-red-500 overflow-hidden">
@@ -47,7 +59,6 @@ const NmapRm = ({ onClose }) => {
         setHoverMsg={setHoverMsg}
       />
 
-    
       {/* EXIT */}
       <div className="absolute bottom-[26%] left-[1%] z-50">
         <button
@@ -72,7 +83,7 @@ const NmapRm = ({ onClose }) => {
         onUnlock={handleUnlock}
       />
 
-      {/* NC TERMINAL (FIXED) */}
+      {/* NC TERMINAL */}
       {netcatOpen && (
         <NC
           onClose={() => setNetcatOpen(false)}

@@ -88,9 +88,9 @@ const Hero = () => {
       </div>
 
       {/* SCROLL INDICATOR */}
-      <div className="absolute bottom-16 sm:bottom-10 w-full flex justify-center items-center z-20">
+      <div className="absolute bottom-5 sm:bottom-5 w-full flex justify-center items-center z-20">
         <a href="#about" className="relative">
-          <div className="w-8 h-8 sm:w-10 sm:h-10 rotate-45 border-4 border-[#ff0033] flex justify-center items-center">
+          <div className="w-14 h-14 sm:w-12 sm:h-12 sm:h-10 rotate-45 border-4 border-[#ff0033] flex justify-center items-center">
             <div className="rotate-[-45deg] flex justify-center items-start">
               <motion.div
                 animate={{ y: [0, 12, 0] }}
