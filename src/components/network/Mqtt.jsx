@@ -1,38 +1,50 @@
 import React, { useState } from "react";
 
-const Mqtt = () => {
+const Mqtt = ({ locked = true }) => {
   const [open, setOpen] = useState(false);
+  const [hovered, setHovered] = useState(false);
 
   return (
     <div className="fixed bottom-4 right-16 z-[9999] font-mono">
-
-      {/* WRAPPER (important) */}
       <div className="relative flex flex-col items-end">
 
-        {/* PANEL (now floats ABOVE) */}
-        {open && (
-          <div className="absolute bottom-full mb-2 w-[260px] border border-red-600 bg-black/70 p-3 text-xs text-red-300 shadow-[0_0_20px_rgba(255,0,0,0.3)]">
-
-            {/* HEADER */}
-            <div className="flex justify-between text-[10px] text-red-500 mb-2">
+        {/* PANEL */}
+        {open && !locked && (
+          <div className="absolute bottom-full mb-2 w-[260px] border border-[#ff0033] bg-black/70 p-3 text-xs text-[#ff0033]/80 shadow-[0_0_20px_#ff0033]">
+            
+            <div className="flex justify-between text-[10px] mb-2">
               <span>MQTT://STREAM</span>
               <span className="animate-pulse">● LIVE</span>
             </div>
 
-            {/* MESSAGE */}
-            <div className="space-y-1 opacity-90">
+            <div className="space-y-1">
               <div>command: ssh sopo@terminal</div>
               <div>password: python80</div>
-         
             </div>
 
           </div>
         )}
 
-        {/* ICON BUTTON */}
+        {/* HOVER INFO WHEN LOCKED */}
+        {locked && hovered && (
+          <div className="absolute bottom-full mb-2 w-[160px] text-center text-[10px] text-[#ff0033]/70 bg-black/80 border border-[#ff0033] p-2">
+            0 notifications
+          </div>
+        )}
+
+        {/* BUTTON */}
         <button
-          onClick={() => setOpen((p) => !p)}
-          className="text-[#ff0033]  text-5xl hover:text-red-300 transition"
+          onClick={() => {
+            if (locked) return;
+            setOpen((p) => !p);
+          }}
+          onMouseEnter={() => setHovered(true)}
+          onMouseLeave={() => setHovered(false)}
+          className={`text-5xl transition ${
+            locked
+              ? "text-[#ff0033]/30 cursor-not-allowed"
+              : "text-[#ff0033] hover:text-red-300"
+          }`}
         >
           ✉
         </button>

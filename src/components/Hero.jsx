@@ -54,9 +54,9 @@ const Hero = () => {
     <section id="home" className="relative w-full h-screen mx-auto overflow-hidden bg-transparent">
 
       {/* TITLE */}
-      <div className="absolute z-10 w-full flex sm:block items-center justify-center text-center h-screen sm:h-auto sm:top-12 sm:left-1/2 sm:-translate-x-1/2 px-4 sm:px-6 md:px-8">
+      <div className="absolute z-10 w-full flex sm:block items-center justify-center text-end h-screen sm:h-auto sm:top-12 sm:left-1/2 sm:-translate-x-1/2 px-4 sm:px-6 md:px-8">
         <h1 className="glitch-title text-[#ff0033] font-mono text-[3.8rem] xs:text-[4.2rem] sm:text-[4.5rem] md:text-[4.5rem] lg:text-[5.5rem] xl:text-[6rem] md:translate-y-[40px]">
-          <GlitchText>SC4RLET04</GlitchText>
+          <GlitchText>SOPO</GlitchText>
           <br className="sm:hidden" />
           <span className="sm:hidden">
             <GlitchText></GlitchText>
@@ -77,7 +77,7 @@ const Hero = () => {
           className="rounded-full w-full h-auto aspect-square border-2 border-[#ff0033] shadow-glow object-cover"
         />
         <p className="text-[#ff0033] font-mono text-center text-[10px] sm:text-xs mt-1">
-          USER: Scarlet
+          USER: SOPO
         </p>
         <p className="text-[#ff0033] font-mono text-center text-[9px] sm:text-[10px] opacity-70 flex items-center justify-center gap-1">
           <i className="fa-solid fa-earth-africa text-white text-[10px] sm:text-[12px]"></i>

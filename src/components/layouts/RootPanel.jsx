@@ -8,6 +8,7 @@ import UserTerminal from "../network/terminal/UserTerminal";
 
 import SystemMonitor from "../network/SystemMonitor";
 import Mqtt from "../network/Mqtt";
+import InboxOv from "../network/InboxOv";
 
 const RootPanel = () => {
   const [monitorOpen, setMonitorOpen] = useState(false);
@@ -15,15 +16,35 @@ const RootPanel = () => {
   const [userOpen, setUserOpen] = useState(false);
   const [userBooted, setUserBooted] = useState(false);
 
-  // ✅ AUTO OPEN ON PAGE LOAD
+  const [inboxOpen, setInboxOpen] = useState(false);
+
+  // 🔒 MQTT LOCK STATE
+  const [mqttUnlocked, setMqttUnlocked] = useState(false);
+
+  // auto open system monitor
   useEffect(() => {
     setMonitorOpen(true);
+  }, []);
+
+  // inbox trigger (global call)
+  useEffect(() => {
+    window.__showInbox = () => {
+      setInboxOpen(true);
+
+      setTimeout(() => {
+        setInboxOpen(false);
+      }, 5000);
+    };
+
+    return () => {
+      delete window.__showInbox;
+    };
   }, []);
 
   return (
     <div>
 
-      {/* SYSTEM MONITOR ALWAYS ACTIVE AFTER LOAD */}
+      {/* SYSTEM MONITOR */}
       {monitorOpen && (
         <SystemMonitor onClose={() => setMonitorOpen(false)} />
       )}
@@ -43,7 +64,19 @@ const RootPanel = () => {
         </div>
       )}
 
-      <Mqtt />
+      {/* INBOX OVERLAY */}
+      <InboxOv
+        open={inboxOpen}
+        onClose={() => setInboxOpen(false)}
+        onOpenMqtt={() => {
+          setInboxOpen(false);
+          setMqttUnlocked(true); // 🔓 unlock mqtt here
+        }}
+      />
+
+      {/* ✅ MQTT ALWAYS VISIBLE */}
+      <Mqtt locked={!mqttUnlocked} />
+
     </div>
   );
 };

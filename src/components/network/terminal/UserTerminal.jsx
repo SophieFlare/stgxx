@@ -52,6 +52,7 @@ const UserTerminal = ({ onClose, booted, setBooted }) => {
           onClose={() => {
             setShowBinaryWindow(false);
             onClose?.();
+            window.__showInbox?.();
           }}
         />
       )}
