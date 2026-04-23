@@ -14,14 +14,19 @@ import Carousel from "./Carousel";
 import Footer from "./layouts/Footer";
 
 export default function Home() {
-const [showIntro, setShowIntro] = useState(() => {
-  return sessionStorage.getItem("loaded") !== "true";
-});
+  const [showIntro, setShowIntro] = useState(() => {
+    const loaded = sessionStorage.getItem("loaded") === "true";
+    const admin = sessionStorage.getItem("admin") === "true";
 
-const handleFinish = () => {
-  sessionStorage.setItem("loaded", "true");
-  setShowIntro(false);
-};
+    // ❗ skip intro if either normal load OR admin bypass exists
+    return !(loaded || admin);
+  });
+
+  const handleFinish = () => {
+    sessionStorage.setItem("loaded", "true");
+    setShowIntro(false);
+  };
+
   return (
     <>
       {showIntro ? (
@@ -29,7 +34,6 @@ const handleFinish = () => {
       ) : (
         <div className="bg-terminal text-white min-h-screen">
           <Navbar />
-
           <Hero />
           <About />
           <Journey />

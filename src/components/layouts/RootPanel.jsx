@@ -10,6 +10,9 @@ import SystemMonitor from "../network/SystemMonitor";
 import Mqtt from "../network/Mqtt";
 import InboxOv from "../network/InboxOv";
 
+import AdminBtn from "./admin/AdminBtn";
+import AdminTerminal from "./admin/AdminTerminal";
+
 const RootPanel = () => {
   const [monitorOpen, setMonitorOpen] = useState(false);
   const [sopoOpen, setSopoOpen] = useState(false);
@@ -20,7 +23,8 @@ const RootPanel = () => {
 
   // 🔒 MQTT LOCK STATE
   const [mqttUnlocked, setMqttUnlocked] = useState(false);
-
+const [adminOpen, setAdminOpen] = useState(false);
+const [adminUnlocked, setAdminUnlocked] = useState(false);
   // auto open system monitor
   useEffect(() => {
     setMonitorOpen(true);
@@ -76,7 +80,19 @@ const RootPanel = () => {
 
       {/* ✅ MQTT ALWAYS VISIBLE */}
       <Mqtt locked={!mqttUnlocked} />
+  {/* ADMIN BUTTON (bottom center) */}
+      <AdminBtn onClick={() => setAdminOpen(true)} />
 
+      {/* ADMIN TERMINAL */}
+      {adminOpen && (
+        <AdminTerminal
+          onClose={() => setAdminOpen(false)}
+          onSuccess={() => {
+            setAdminUnlocked(true);
+            setAdminOpen(false);
+          }}
+        />
+      )}
     </div>
   );
 };
