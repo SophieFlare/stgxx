@@ -6,7 +6,7 @@ const SoposBtn = ({ setOpen }) => {
       onClick={() => setOpen(true)}
       className="
         fixed bottom-4 right-4 z-50
-        text-red-500 text-5xl
+        text-[#ff0033]  text-5xl
         drop-shadow-[0_0_15px_rgba(255,0,0,0.8)]
         hover:drop-shadow-[0_0_30px_rgba(255,0,0,1)]
         hover:scale-110

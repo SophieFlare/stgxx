@@ -32,7 +32,7 @@ const Mqtt = () => {
         {/* ICON BUTTON */}
         <button
           onClick={() => setOpen((p) => !p)}
-          className="text-red-600 text-5xl hover:text-red-300 transition"
+          className="text-[#ff0033]  text-5xl hover:text-red-300 transition"
         >
           ✉
         </button>

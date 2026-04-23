@@ -9,7 +9,7 @@ const StartBtn = ({ unlocked = false, started = false, onClick }) => {
         mt-6 px-5 py-3 border-2 rounded-lg font-mono transition-all
         ${
           unlocked
-            ? "border-[#ff0b34] text-[#ff0b34] bg-[#1a0005] hover:scale-110"
+            ? "border-[#ff0b34] text-[#ff0033]  bg-[#1a0005] hover:scale-110"
             : "border-gray-700 text-gray-600 opacity-50 cursor-not-allowed"
         }
       `}

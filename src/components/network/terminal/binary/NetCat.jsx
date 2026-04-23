@@ -28,7 +28,7 @@ const NetCat = ({ onClose }) => {
 
       {/* BACKGROUND */}
       <div className="absolute inset-0 flex items-center justify-center">
-        <div className="text-red-700 text-[340px] opacity-30 animate-pulse">
+        <div className="text-[#ff0033]  text-[340px] opacity-30 animate-pulse">
           𑄝
         </div>
       </div>
