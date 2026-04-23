@@ -44,6 +44,7 @@ const Tech = () => {
 
   return (
     <section
+    id="tech"
       className="relative w-full h-auto overflow-hidden bg-black px-6 sm:px-16 py-8"
       ref={containerRef}
     >

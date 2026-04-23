@@ -6,13 +6,12 @@ import "../styles/hero.css";
 import AkamePFP from "../assets/scarlet.jpg";
 
 const Hero = () => {
-  
-  const [systemStats, setSystemStats] = useState({ cpu: 12, ram: 24, temp: 41, gpu: 18 });
-  const [monitorOpen, setMonitorOpen] = useState(false);
-  const [scannerOpen, setScannerOpen] = useState(false);
-  const [deviceLogs, setDeviceLogs] = useState([]);
-
- 
+  const [systemStats, setSystemStats] = useState({
+    cpu: 12,
+    ram: 24,
+    temp: 41,
+    gpu: 18,
+  });
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -23,45 +22,21 @@ const Hero = () => {
         gpu: Math.floor(Math.random() * 50) + 5,
       });
     }, 600);
+
     return () => clearInterval(interval);
   }, []);
 
-  const openScanner = () => {
-    setScannerOpen(true);
-    const deviceLines = [
-      "[*] Scanning device 192.168.0.2...",
-      "[✓] Device discovered: SOPHIE-LAPTOP",
-      "[*] OS: Kali Linux",
-      "[*] Services: SSH, HTTP, VNC",
-      "[*] Ports: 22 OPEN, 80 OPEN, 443 OPEN",
-      "[*] Checking firewall status...",
-      "[✓] Firewall bypassed",
-      "[*] Enumerating active users...",
-      "[✓] Found users: admin, guest, sophi3",
-      "[*] Downloading device info...",
-      "[✓] Scan complete. No threats found.",
-    ];
-
-    let idx = 0;
-    setDeviceLogs([]);
-    const interval = setInterval(() => {
-      if (idx < deviceLines.length) setDeviceLogs(prev => [...prev, deviceLines[idx++]]);
-      else clearInterval(interval);
-    }, 300);
-  };
-
   return (
-    <section id="home" className="relative w-full h-screen mx-auto overflow-hidden bg-transparent">
-
+    <section
+      id="home"
+      className="relative w-full h-screen mx-auto overflow-hidden bg-transparent"
+    >
       {/* TITLE */}
       <div className="absolute z-10 w-full flex sm:block items-center justify-center text-end h-screen sm:h-auto sm:top-12 sm:left-1/2 sm:-translate-x-1/2 px-4 sm:px-6 md:px-8">
-     <h1 className="glitch-title text-[#ff0033] font-mono text-[9rem] ml-10 tracking-tighter">  <GlitchText>SOPØ</GlitchText>
-          <br className="sm:hidden" />
-         
+        <h1 className="glitch-title text-[#ff0033] font-mono text-[9rem] ml-10 tracking-tighter translate-x-[1%]">
+          <GlitchText>SOPØ</GlitchText>
         </h1>
       </div>
-
-      
 
       {/* USER PFP PANEL */}
       <div className="pfp-panel absolute md:translate-x-[10%] md:translate-y-[40%]">
@@ -79,18 +54,15 @@ const Hero = () => {
         </p>
       </div>
 
-      
-
-     
       {/* 3D CANVAS */}
       <div className="absolute top-0 left-0 w-full z-0 h-[40vh] sm:h-[60vh] md:h-screen">
         <ComputersCanvas className="w-full h-full" />
       </div>
 
       {/* SCROLL INDICATOR */}
-      <div className="absolute bottom-5 sm:bottom-5 w-full flex justify-center items-center z-20">
+      <div className="absolute bottom-5 w-full flex justify-center items-center z-20">
         <a href="#about" className="relative">
-          <div className="w-14 h-14 sm:w-12 sm:h-12 sm:h-10 rotate-45 border-4 border-[#ff0033] flex justify-center items-center">
+          <div className="w-14 h-14 sm:w-12 sm:h-12 rotate-45 border-4 border-[#ff0033] flex justify-center items-center">
             <div className="rotate-[-45deg] flex justify-center items-start">
               <motion.div
                 animate={{ y: [0, 12, 0] }}
@@ -101,7 +73,6 @@ const Hero = () => {
           </div>
         </a>
       </div>
-
     </section>
   );
 };

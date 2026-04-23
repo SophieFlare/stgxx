@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { useState } from "react";
 import Lenis from "lenis";
-
+import ScrollToTop from "./components/atoms/ScrollToTop";
 import Home from "./components/Home";
 import ITSupport from "./components/it/ITSupport";
 import CV from "./components/pages/CV";
@@ -23,9 +23,9 @@ const App = () => {
   const [showMpt, setMpt] = useState(false);
 
   return (
-    <BrowserRouter>
+    <>      <BrowserRouter>
       <AudioProvider>
-
+ <ScrollToTop /> 
         <Routes>
           <Route path="/" element={<Home setTerminalOpen={setTerminalOpen} setMpt={setMpt} />} />
           <Route path="/it/itSupport" element={<ITSupport setMpt={setMpt} />} />
@@ -48,6 +48,8 @@ const App = () => {
 
       </AudioProvider>
     </BrowserRouter>
+    </>
+
   );
 };
 

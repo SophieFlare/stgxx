@@ -41,7 +41,7 @@ const highlights = [
 
 const Skills = () => {
   return (
-    <section className="relative w-full min-h-screen overflow-hidden py-4 md:py-24 ">
+    <section id="skills" className="relative w-full min-h-screen overflow-hidden py-4 md:py-24 ">
 
       <div className="container text-center mx-auto px-4 sm:px-6 relative z-10">
 

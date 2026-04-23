@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 
-const chars = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz!@#$%^&*()-_=+";
+const chars = "0123456789ABCTVXYZabcdefghi!✦@♥︎✶ㅤ♡#$%^&*()-_=+";
 
 const GlitchText = ({ children, className = "", speed = 100 }) => {
   const ref = useRef(null);

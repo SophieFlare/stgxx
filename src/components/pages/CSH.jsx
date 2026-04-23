@@ -34,7 +34,7 @@ const CSH = () => {
 
       
       {/* 🔴 FLOWING PACKETS */}
-      <div className="absolute top-1/2 left-0 w-full flex items-center justify-between px-20">
+      <div className="absolute top-1/2 left-0 w-full flex items-center justify-between px-36">
         {[...Array(25)].map((_, i) => (
           <motion.div
             key={i}

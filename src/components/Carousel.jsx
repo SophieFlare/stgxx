@@ -39,7 +39,7 @@ const Carousel = () => {
   ];
 
   return (
-    <div className="banner">
+    <div id="gallery" className="banner">
 
       <style>{`
         .banner {

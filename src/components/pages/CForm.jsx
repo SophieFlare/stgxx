@@ -72,30 +72,28 @@ const CForm = () => {
   }, []);
 
   return (
-    <div className="w-full max-w-md mx-auto mt-[-20px] bg-black border border-red-500 rounded-xl shadow-[0_0_15px_#ff0000] p-6 flex flex-col gap-4 font-mono text-red-400 overflow-hidden relative">
+    <div className="w-full max-w-md mx-auto mt-[-20px] bg-black border border-[#ff0033] shadow-[0_0_25px_#ff0033] p-6 flex flex-col gap-4 font-mono text-[#ff0033] overflow-hidden relative">
 
- {flash && (
-  <div className="fixed inset-0 bg-red-500/40 pointer-events-none z-[9999] animate-ping" />
-)}
+      {flash && (
+        <div className="fixed inset-0 bg-[#ff0033]/40 pointer-events-none z-[9999] animate-ping" />
+      )}
+
       {/* HEADER */}
       <div className="flex justify-between items-center mb-2">
         <span className="text-white">CONTACT_TERMINAL.EXE</span>
-        <span className="text-xs text-red-500 opacity-70">ONLINE</span>
+        <span className="text-xs text-[#ff0033] opacity-80">ONLINE</span>
       </div>
 
       {/* MATRIX TOP */}
-      <div className="flex justify-between mb-3 text-xs text-red-500">
+      <div className="flex justify-between mb-3 text-xs text-[#ff0033]">
         {matrixLinesTop.map((line, i) => (
           <p key={i}>{line}</p>
         ))}
       </div>
 
       {/* FORM */}
-      <form
-        ref={formRef}
-        onSubmit={handleSubmit}
-        className="flex flex-col gap-4"
-      >
+      <form ref={formRef} onSubmit={handleSubmit} className="flex flex-col gap-4">
+
         <div className="flex flex-col">
           <label className="text-white text-xs mb-1 tracking-widest">
             USER:
@@ -105,7 +103,7 @@ const CForm = () => {
             name="name"
             value={form.name}
             onChange={handleChange}
-            className="bg-black border border-red-500 rounded-md px-3 py-2 text-red-400"
+            className="bg-black border border-[#ff0033] rounded-md px-3 py-2 text-[#ff0033] shadow-[0_0_10px_#ff0033]/30"
           />
         </div>
 
@@ -118,7 +116,7 @@ const CForm = () => {
             name="email"
             value={form.email}
             onChange={handleChange}
-            className="bg-black border border-red-500 rounded-md px-3 py-2 text-red-400"
+            className="bg-black border border-[#ff0033] rounded-md px-3 py-2 text-[#ff0033] shadow-[0_0_10px_#ff0033]/30"
           />
         </div>
 
@@ -131,12 +129,12 @@ const CForm = () => {
             name="message"
             value={form.message}
             onChange={handleChange}
-            className="bg-black border border-red-500 rounded-md px-3 py-2 text-red-400"
+            className="bg-black border border-[#ff0033] rounded-md px-3 py-2 text-[#ff0033] shadow-[0_0_10px_#ff0033]/30"
           />
         </div>
 
         {/* MATRIX BOTTOM */}
-        <div className="flex justify-between text-xs text-red-500">
+        <div className="flex justify-between text-xs text-[#ff0033]">
           {matrixLinesBottom.map((line, i) => (
             <p key={i}>{line}</p>
           ))}
@@ -145,10 +143,11 @@ const CForm = () => {
         {/* BUTTON */}
         <button
           type="submit"
-          className="w-full bg-black border border-red-500 py-2 rounded-md text-red-400 hover:bg-red-950 transition"
+          className="w-full bg-black border border-[#ff0033] py-2 rounded-md text-[#ff0033] shadow-[0_0_15px_#ff0033] hover:bg-[#1a0000] transition"
         >
           {loading ? "SENDING_PACKET..." : "SEND_PACKET()"}
         </button>
+
       </form>
     </div>
   );

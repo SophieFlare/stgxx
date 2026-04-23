@@ -122,7 +122,7 @@ const About = () => {
   }));
 
   return (
-    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
+    <section id="about" className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
 
       {/* FLOATING RED NODES */}
       {nodes.map((n) => (

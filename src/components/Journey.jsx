@@ -36,7 +36,7 @@ const journeyNodes = [
 
 const Journey = () => {
   return (
-    <section className="relative py-24 text-[#ff0033] overflow-hidden">
+    <section id="journey" className="relative py-24 text-[#ff0033] overflow-hidden">
 
       <h2 className={styles.sectionHeadText}>
         <GlitchText>My_Journey_Map()</GlitchText>

@@ -20,5 +20,5 @@ export {
   CanvasLoader,
   BallCanvas, 
   ComputersCanvas, 
-  StarsCanvas
+  
 };
