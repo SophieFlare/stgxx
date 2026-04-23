@@ -76,24 +76,28 @@ const Navbar = () => {
             </div>
 
             {/* MP3 */}
-            <button
-              onClick={() => {
-                toggleMusic();
-                setShowMPT((prev) => !prev);
-              }}
-              className="w-12 h-12 flex items-center justify-center
-                         bg-[#2a0000] rounded-full
-                         border border-[#ff0033]
-                         shadow-[0_0_10px_#ff0033,0_0_25px_#ff003344]
-                         hover:scale-110 transition-all duration-300"
-            >
-              {isPlaying ? (
-                <rect x="6" y="5" width="4" height="14" fill="#ff0033" />
-              ) : (
-                <path d="M8 5v14l11-7z" fill="#ff0033" />
-              )}
-            </button>
-
+          <button
+  onClick={() => {
+    toggleMusic();
+    setShowMPT((prev) => !prev);
+  }}
+  className="w-12 h-12 flex items-center justify-center
+             bg-[#2a0000] rounded-full
+             border border-[#ff0033]
+             shadow-[0_0_10px_#ff0033,0_0_25px_#ff003344]
+             hover:scale-110 transition-all duration-300"
+>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+    {isPlaying ? (
+      <>
+        <rect x="6" y="5" width="4" height="14" fill="#ff0033" />
+        <rect x="14" y="5" width="4" height="14" fill="#ff0033" />
+      </>
+    ) : (
+      <path d="M8 5v14l11-7z" fill="#ff0033" />
+    )}
+  </svg>
+</button>
             {/* IT */}
             <button
               onClick={() => navigate("/it/itSupport")}

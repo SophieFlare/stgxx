@@ -1,4 +1,4 @@
-import { useState } from "react";
+import React, { useState } from "react";
 import LoadingPage from "./LoadingPage";
 
 import Navbar from "./layouts/Navbar";
@@ -13,35 +13,23 @@ import Skills from "./Skills";
 import Carousel from "./Carousel";
 import Footer from "./layouts/Footer";
 
-import UserTerminal from "./network/terminal/UserTerminal";
-import SoposTerm from "./network/SoposTerm";
-
-
-let hasLoadedOnce = false;
-
 export default function Home() {
-  const [showIntro, setShowIntro] = useState(!hasLoadedOnce);
+const [showIntro, setShowIntro] = useState(() => {
+  return sessionStorage.getItem("loaded") !== "true";
+});
 
-  const [userLogs, setUserLogs] = useState([]);
-
-
-  const handleFinish = () => {
-    hasLoadedOnce = true;
-    setShowIntro(false);
-  };
-
+const handleFinish = () => {
+  sessionStorage.setItem("loaded", "true");
+  setShowIntro(false);
+};
   return (
     <>
       {showIntro ? (
         <LoadingPage onFinish={handleFinish} />
       ) : (
         <div className="bg-terminal text-white min-h-screen">
-
           <Navbar />
 
-  
-
-          {/* PAGE CONTENT */}
           <Hero />
           <About />
           <Journey />
@@ -52,7 +40,6 @@ export default function Home() {
           <Skills />
           <Carousel />
           <Footer />
-
         </div>
       )}
     </>
