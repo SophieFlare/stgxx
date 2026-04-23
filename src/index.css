@@ -192,4 +192,15 @@ img {
     25% 25%,
     39% 10%
   );
+}@keyframes chaosShake {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  20% { transform: translate(-2px, 1px) rotate(-1deg); }
+  40% { transform: translate(2px, -1px) rotate(1deg); }
+  60% { transform: translate(-3px, 2px) rotate(-2deg); }
+  80% { transform: translate(3px, -2px) rotate(2deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+.chaos-hover:hover {
+  animation: chaosShake 0.15s infinite;
 }

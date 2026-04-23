@@ -55,9 +55,7 @@ const Hero = () => {
 
       {/* TITLE */}
       <div className="absolute z-10 w-full flex sm:block items-center justify-center text-end h-screen sm:h-auto sm:top-12 sm:left-1/2 sm:-translate-x-1/2 px-4 sm:px-6 md:px-8">
-       <h1 className="glitch-title text-[#ff0033] font-mono 
-text-[4.5rem] sm:text-[5.5rem] md:text-[6rem] lg:text-[7rem] xl:text-[8rem]
-tracking-tighter translate-x-2 md:translate-y-[10px]">   <GlitchText>SOPØ</GlitchText>
+     <h1 className="glitch-title text-[#ff0033] font-mono text-[9rem] ml-10 tracking-tighter">  <GlitchText>SOPØ</GlitchText>
           <br className="sm:hidden" />
           <span className="sm:hidden">
             <GlitchText></GlitchText>

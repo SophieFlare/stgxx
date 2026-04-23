@@ -4,10 +4,10 @@ const TerminalOverlay = ({ show, onYes, onNo }) => {
   if (!show) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-black flex flex-col items-center justify-center text-[#ff004c] font-mono">
+    <div className="fixed inset-0 z-50 bg-black flex flex-col items-center justify-center text-[#ff0033] font-mono">
 
       {/* TERMINAL BOX */}
-      <div className="border border-[#ff004c] p-10 w-[90%] max-w-4xl text-center shadow-[0_0_30px_#f13a68]">
+      <div className="border border-[#ff0033] p-10 w-[90%] max-w-4xl text-center shadow-[0_0_30px_#ff0033]">
 
         {/* HEADER */}
         <p className="text-3xl tracking-widest mb-6">
@@ -21,9 +21,10 @@ const TerminalOverlay = ({ show, onYes, onNo }) => {
 
         {/* BUTTONS */}
         <div className="flex gap-10 justify-center">
+
           <button
             onClick={onYes}
-            className="text-2xl border border-[#ff004c] px-10 py-3 hover:bg-[#f13a68] hover:text-black transition"
+            className="text-2xl border border-[#ff0033] px-10 py-3 hover:bg-[#ff0033] hover:text-black transition"
           >
             Y
           </button>
@@ -34,6 +35,7 @@ const TerminalOverlay = ({ show, onYes, onNo }) => {
           >
             N
           </button>
+
         </div>
 
       </div>

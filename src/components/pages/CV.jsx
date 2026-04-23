@@ -1,120 +1,180 @@
-import React from "react";
+import React, { useState } from "react";
 import Navbar from "../layouts/Navbar";
 import Ftr from "../layouts/Ftr";
 
 const CV = ({ setMpt }) => {
+  const [openCert, setOpenCert] = useState(false);
+
   return (
     <>
       <Navbar setMpt={setMpt} />
 
-      <div className="pt-24 px-6 flex flex-col xl:flex-row gap-10 items-center xl:items-start">
+      <div className="pt-24 px-6 flex flex-col xl:flex-row gap-12 items-center xl:items-start bg-black text-[#ff0033]">
 
-        {/* LEFT SIDE */}
+        {/* ================= LEFT SIDE ================= */}
         <div className="w-full xl:w-1/2 flex flex-col items-center gap-6">
 
-          {/* PROFILE IMAGE */}
+          {/* PROFILE HERO */}
           <div className="relative">
             <img
               src="/assets/kl.jpg"
               alt="profile"
-              className="w-64 h-64 md:w-80 md:h-80 object-cover rounded-xl border border-red-500 shadow-[0_0_25px_red]"
+              className="w-80 h-80 md:w-96 md:h-96 object-cover rounded-xl border border-[#ff0033] shadow-[0_0_40px_#ff0033]"
             />
-            <div className="absolute inset-0 rounded-xl border border-red-500 animate-pulse opacity-40"></div>
+            <div className="absolute inset-0 rounded-xl border border-[#ff0033] animate-pulse opacity-40" />
+
+            {/* HUD TAG */}
+            <div className="absolute top-2 left-2 text-[10px] font-mono text-[#ff0033]">
+              ID: SOP0.CORE
+            </div>
           </div>
 
-          {/* SYSTEM STATUS */}
-          <div className="w-full max-w-md border border-red-500/40 p-4 rounded-lg text-sm font-mono text-red-400">
-            <p className="text-white mb-2">SYSTEM_STATUS</p>
+          {/* CERT BUTTON */}
+          <button
+            onClick={() => setOpenCert(true)}
+            className="
+              border border-[#ff0033] px-5 py-2 text-sm font-mono tracking-widest
+              hover:bg-[#ff0033] hover:text-black transition
+              shadow-[0_0_20px_#ff0033]
+            "
+          >
+            VIEW CERTIFICATE
+          </button>
 
-            <p>Router: <span className="text-white">ONLINE</span></p>
-            <p>LAN: <span className="text-white">ACTIVE</span></p>
-            <p>WAN: <span className="text-red">CONNECTED</span></p>
-            <p>NAT: <span className="text-white">ENABLED</span></p>
+          {/* SYSTEM STATUS CARD */}
+          <div className="w-full max-w-md border border-[#ff0033]/40 p-5 rounded-lg font-mono bg-black/40 backdrop-blur">
+
+            <p className="text-white mb-3 tracking-widest">SYSTEM_STATUS</p>
+
+            <div className="space-y-1 text-sm">
+              <p className="flex justify-between">
+                <span>Router</span>
+                <span className="text-white">ONLINE</span>
+              </p>
+
+              <p className="flex justify-between">
+                <span>LAN</span>
+                <span className="text-white">ACTIVE</span>
+              </p>
+
+              <p className="flex justify-between">
+                <span>WAN</span>
+                <span className="text-[#ff0033]">CONNECTED</span>
+              </p>
+
+              <p className="flex justify-between">
+                <span>NAT</span>
+                <span className="text-white">ENABLED</span>
+              </p>
+            </div>
           </div>
+
         </div>
 
-        {/* RIGHT SIDE */}
-        <div className="w-full xl:w-1/2 font-mono text-red-400 flex flex-col gap-6">
+        {/* ================= RIGHT SIDE ================= */}
+        <div className="w-full xl:w-1/2 font-mono text-[#ff0033] flex flex-col gap-6">
 
-          <h1 className="text-2xl text-white tracking-widest">
+          {/* TITLE */}
+          <h1 className="text-3xl text-white tracking-widest border-b border-[#ff0033]/30 pb-2">
             SYSTEM_PROFILE.CV
           </h1>
 
-        {/* BASIC INFO */}
-<div className="flex flex-col gap-2 text-sm">
+          {/* INFO GRID */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
 
-  <p>
-    <span className="text-white">FULL_NAME:</span> Sopo Gurgenidze
-  </p>
+            <div className="border border-[#ff0033]/30 p-3">
+              <p className="text-white">FULL_NAME</p>
+              <p>Sopo Gurgenidze</p>
+            </div>
 
-  <p>
-    <span className="text-white">ROLE:</span> IT / Network & Systems Enthusiast
-  </p>
+            <div className="border border-[#ff0033]/30 p-3">
+              <p className="text-white">ROLE</p>
+              <p>IT / Network Systems</p>
+            </div>
 
-  <p>
-    <span className="text-white">LOCATION:</span> Tbilisi, Georgia
-  </p>
+            <div className="border border-[#ff0033]/30 p-3">
+              <p className="text-white">LOCATION</p>
+              <p>Tbilisi, Georgia</p>
+            </div>
 
-  <p>
-    <span className="text-white">BIRTH_YEAR:</span> 200X
-  </p>
+            <div className="border border-[#ff0033]/30 p-3">
+              <p className="text-white">BIRTH_YEAR</p>
+              <p>200X</p>
+            </div>
 
-  <p>
-    <span className="text-white">EDUCATION:</span> Self-taught / Ongoing IT Studies
-  </p>
+            <div className="border border-[#ff0033]/30 p-3 col-span-2">
+              <p className="text-white">EDUCATION</p>
+              <p>Self-taught / Ongoing IT Studies</p>
+            </div>
 
-  <p>
-    <span className="text-white">FOCUS:</span> Networking • Python • System Design
-  </p>
+            <div className="border border-[#ff0033]/30 p-3 col-span-2">
+              <p className="text-white">FOCUS</p>
+              <p>Networking • Python • System Design • React UI Engineering</p>
+            </div>
 
-</div>
-
-          <div className="border-t border-red-500/30"></div>
+          </div>
 
           {/* SKILLS */}
-          <div className="text-sm">
-            <p className="text-white mb-1">SKILLS:</p>
-            <p>• Networking (TCP/IP, DNS, NAT, Routing)</p>
-            <p>• Python (Socket Programming)</p>
-            <p>• React / Frontend Systems</p>
+          <div className="border border-[#ff0033]/30 p-4 text-sm">
+            <p className="text-white mb-2 tracking-widest">SKILLS_MATRIX</p>
+            <p>• TCP/IP Networking & Routing</p>
+            <p>• Python Socket Programming</p>
+            <p>• React / UI Systems</p>
             <p>• Linux / System Administration</p>
           </div>
 
-          <div className="border-t border-red-500/30"></div>
+          {/* PROJECTS */}
+          <div className="border border-[#ff0033]/30 p-4 text-sm">
+            <p className="text-white mb-2 tracking-widest">PROJECTS</p>
 
-          {/* PROJECTS (IMPORTANT) */}
-          <div className="text-sm">
-            <p className="text-white mb-1">PROJECTS:</p>
-
-            <p className="text-red-300">Mini ISP Router Simulator</p>
+            <p className="text-[#ff0033]">Mini ISP Router Simulator</p>
             <p className="text-xs text-gray-400 mb-2">
-              Built TCP server simulating routing table, NAT translation,
-              LAN/WAN separation, and packet handling.
+              TCP routing + NAT + LAN/WAN simulation engine.
             </p>
 
-            <p className="text-red-300">Network Monitoring UI</p>
+            <p className="text-[#ff0033]">Network Monitoring UI</p>
             <p className="text-xs text-gray-400">
-              React-based dashboard visualizing system/network state.
+              React-based system visualization dashboard.
             </p>
           </div>
 
-          <div className="border-t border-red-500/30"></div>
-
-          {/* TERMINAL STYLE BLOCK */}
-          <div className="bg-black border border-red-500/30 p-3 text-xs text-white rounded-md font-mono">
+          {/* TERMINAL */}
+          <div className="bg-black border border-[#ff0033]/30 p-3 text-xs text-white">
             <p>$ whoami</p>
             <p>network_enthusiast</p>
             <p>$ status</p>
             <p>learning... building... evolving...</p>
           </div>
 
-          {/* STATUS */}
           <p className="text-sm">
             <span className="text-white">STATUS:</span> ACTIVE / LEARNING / BUILDING
           </p>
 
         </div>
       </div>
+
+      {/* ================= CERTIFICATE MODAL ================= */}
+      {openCert && (
+        <div className="fixed inset-0 z-[9999] bg-black/90 flex items-center justify-center">
+
+          <div className="relative border border-[#ff0033] shadow-[0_0_40px_#ff0033] p-4 bg-black">
+
+            <button
+              onClick={() => setOpenCert(false)}
+              className="absolute top-2 right-2 text-white hover:text-[#ff0033]"
+            >
+              ✕
+            </button>
+
+            <img
+              src="/assets/certificate.png"
+              alt="certificate"
+              className="max-w-[600px] max-h-[80vh] object-contain"
+            />
+
+          </div>
+        </div>
+      )}
 
       <Ftr />
     </>
