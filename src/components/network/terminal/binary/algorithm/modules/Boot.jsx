@@ -23,10 +23,7 @@ const Boot = ({ onClose, onNext }) => {
 
   useEffect(() => {
     const binInterval = setInterval(() => {
-      setLogs((prev) => [
-        ...prev.slice(-12),
-        generateBinary()
-      ]);
+      setLogs((prev) => [...prev.slice(-12), generateBinary()]);
     }, 80);
 
     const stageInterval = setInterval(() => {
@@ -60,67 +57,77 @@ const Boot = ({ onClose, onNext }) => {
   }, []);
 
   return (
-    <div className="fixed inset-0 z-[9999] bg-black text-green-500 font-mono flex items-center justify-center overflow-hidden">
+    <div className="fixed inset-0 z-[9999] bg-black text-purple-300 font-mono flex items-center justify-center overflow-hidden">
 
-      <div className="w-[520px] border border-green-600 bg-black p-4 shadow-[0_0_40px_rgba(0,255,0,0.25)]">
+      {/* BACKGROUND GLOW */}
+      <div className="absolute inset-0 pointer-events-none opacity-20">
+        <div className="absolute w-[1px] h-full left-1/2 bg-purple-500 animate-pulse" />
+        <div className="absolute w-full h-[1px] top-1/2 bg-purple-500 animate-pulse" />
+      </div>
+
+      {/* WINDOW */}
+      <div className="w-[520px] border border-purple-700 bg-black/90 backdrop-blur-xl p-4 shadow-[0_0_60px_rgba(168,85,247,0.35)]">
 
         {/* HEADER */}
-        <div className="text-xs opacity-60 mb-2 tracking-widest">
-          SYSTEM BOOT SEQUENCE // CORE INITIALIZATION
+        <div className="text-xs opacity-60 mb-2 tracking-widest text-purple-300">
+          SYSTEM BOOT SEQUENCE // QUANTUM CORE INITIALIZATION
         </div>
 
         {/* STAGE */}
-        <div className="text-sm mb-2 text-green-300">
+        <div className="text-sm mb-2 text-purple-200">
           {stages[stage]}
         </div>
 
         {/* PROGRESS */}
-        <div className="w-full h-2 bg-green-950 mb-3 overflow-hidden">
+        <div className="w-full h-2 bg-purple-950 mb-3 overflow-hidden">
           <div
-            className="h-2 bg-green-500 transition-all"
+            className="h-2 bg-purple-500 transition-all shadow-[0_0_10px_rgba(168,85,247,0.8)]"
             style={{ width: `${progress}%` }}
           />
         </div>
 
         {/* BINARY STREAM */}
-        <div className="h-[180px] overflow-hidden text-[10px] leading-3 opacity-80 mb-3">
+        <div className="h-[180px] overflow-hidden text-[10px] leading-3 opacity-80 mb-3 text-purple-200">
           {logs.map((l, i) => (
-            <div key={i}>{l}</div>
+            <div key={i}>&gt; {l}</div>
           ))}
         </div>
 
-        {/* STATUS (VISUAL ONLY) */}
+        {/* STATUS */}
         <div className="text-xs mb-3">
           <span
             className={`transition-all ${
               success
-                ? "text-green-400 animate-pulse"
-                : "opacity-60"
+                ? "text-white animate-pulse"
+                : "text-purple-300 opacity-60"
             }`}
           >
             {success
               ? "✔ SYSTEM READY — ACCESS GRANTED"
-              : "INITIALIZING CORE MODULES..."}
+              : "INITIALIZING QUANTUM MODULES..."}
           </span>
         </div>
 
-    {/* ACTION BAR */}
-<div className="flex justify-end">
+        {/* ACTION BAR */}
+        <div className="flex justify-end">
 
-  <button
-    onClick={onNext}
-    disabled={!success}
-    className={`
-      border px-4 py-2 transition
-      ${success
-        ? "border-green-500 hover:bg-green-500 hover:text-black"
-        : "border-green-900 opacity-40 cursor-not-allowed"}
-    `}
-  >
-    TLS:443 ▶
-  </button>
+          <button
+            onClick={onNext}
+            disabled={!success}
+            className={`
+              border px-4 py-2 transition
+              ${
+                success
+                  ? "border-purple-500 hover:bg-purple-500 hover:text-black"
+                  : "border-purple-900 opacity-40 cursor-not-allowed"
+              }
+            `}
+          >
+            TLS:443 ▶
+          </button>
 
-</div>
+        </div>
+
       </div>
     </div>
   );

@@ -68,10 +68,10 @@ const TerminalLogs = ({ onClose }) => {
         </div>
 
         {/* OUTPUT */}
-        <div className="h-[480px] overflow-y-auto px-5 py-3 text-red-400 space-y-1 bg-black/80 text-[11px] leading-[1.2]">
+        <div className="h-[480px] overflow-y-auto px-5 py-3 text-white space-y-1 bg-black/80 text-[11px] leading-[1.2]">
           {output.map((line, i) => (
             <p key={i}>
-              <GlitchText>{line}</GlitchText>
+             {line}
             </p>
           ))}
           <div ref={bottomRef} />

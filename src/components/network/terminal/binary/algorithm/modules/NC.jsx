@@ -28,41 +28,61 @@ const NC = ({ onClose }) => {
   const handleTerminate = () => {
     if (!isLast) return;
 
-    // 🔥 GLOBAL EVENT (this is the key)
+    // GLOBAL EVENT
     window.dispatchEvent(new Event("nc:terminated"));
-
     onClose?.();
   };
 
   return (
-    <div className="fixed inset-0 z-[9999] bg-black flex items-center justify-center font-mono text-red-500">
-      <div className="w-[560px] border border-red-700 bg-black p-6">
+    <div className="fixed inset-0 z-[9999] bg-black flex items-center justify-center font-mono text-purple-300">
+
+      {/* BACKGROUND GRID */}
+      <div className="absolute inset-0 pointer-events-none opacity-20">
+        <div className="absolute w-[1px] h-full left-1/2 bg-purple-500 animate-pulse" />
+        <div className="absolute w-full h-[1px] top-1/2 bg-purple-500 animate-pulse" />
+      </div>
+
+      {/* WINDOW */}
+      <div className="w-[560px] border border-purple-700 bg-black/90 p-6 shadow-[0_0_70px_rgba(168,85,247,0.3)]">
 
         {/* HEADER */}
-        <div className="text-xs mb-4 flex justify-between text-red-400">
-          <span>NETCAT://CORE ACCESS</span>
-          <span className="animate-pulse">● LIVE</span>
+        <div className="text-xs mb-4 flex justify-between text-purple-300 tracking-widest">
+          <span>NETCAT://QUANTUM CORE ACCESS</span>
+          <span className="animate-pulse text-purple-400">● LIVE</span>
         </div>
 
         {/* MESSAGE */}
-        <div className="text-xl min-h-[120px] text-red-300">
+        <div className="text-xl min-h-[120px] text-purple-200 tracking-wide">
           {MESSAGES[index]}
         </div>
 
         {/* NAV */}
-        <div className="flex justify-between mt-6 border-t border-red-900 pt-3 text-sm">
-          <button onClick={prev}>◀ PREV</button>
+        <div className="flex justify-between mt-6 border-t border-purple-900 pt-3 text-sm text-purple-300">
+          <button onClick={prev} className="hover:text-purple-100">
+            ◀ PREV
+          </button>
+
           <span className="opacity-60">
             {index + 1} / {MESSAGES.length}
           </span>
-          <button onClick={next}>NEXT ▶</button>
+
+          <button onClick={next} className="hover:text-purple-100">
+            NEXT ▶
+          </button>
         </div>
 
-        {/* FINAL INFO */}
+        {/* FINAL PAYLOAD */}
         {isLast && (
-          <div className="mt-6 border border-red-800 p-3 text-sm bg-black/40">
-            <div className="text-green-400">✔ {FINAL.command}</div>
-            <div className="text-green-400">✔ {FINAL.password}</div>
+          <div className="mt-6 border border-purple-700 p-3 text-sm bg-black/40 shadow-[0_0_30px_rgba(168,85,247,0.2)]">
+
+            <div className="text-white">
+              ✔ {FINAL.command}
+            </div>
+
+            <div className="text-white">
+              ✔ {FINAL.password}
+            </div>
+
           </div>
         )}
 
@@ -70,11 +90,14 @@ const NC = ({ onClose }) => {
         <button
           onClick={handleTerminate}
           disabled={!isLast}
-          className={`mt-5 w-full py-2 border transition tracking-widest ${
-            isLast
-              ? "border-red-500 hover:bg-red-600 hover:text-black"
-              : "border-red-900 opacity-40 cursor-not-allowed"
-          }`}
+          className={`
+            mt-5 w-full py-2 border tracking-widest transition
+            ${
+              isLast
+                ? "border-white hover:bg-white hover:text-black"
+                : "border-white opacity-40 cursor-not-allowed"
+            }
+          `}
         >
           TERMINATE SESSION
         </button>

@@ -11,22 +11,28 @@ const Mail = ({ onClose, onNext }) => {
   const handleSend = () => {
     setSent(true);
 
-    // optional delay for "packet commit feel"
     setTimeout(() => {
-      // progression happens AFTER visual feedback
+      // progression hook
     }, 300);
   };
 
   return (
     <div className="fixed inset-0 z-[9999] bg-black flex items-center justify-center font-mono">
 
+      {/* BACKGROUND GRID */}
+      <div className="absolute inset-0 pointer-events-none opacity-20">
+        <div className="absolute w-[1px] h-full left-1/2 bg-purple-500 animate-pulse" />
+        <div className="absolute w-full h-[1px] top-1/2 bg-purple-500 animate-pulse" />
+      </div>
+
+      {/* WINDOW */}
       <div
         className={`
-          w-[460px] border bg-black transition-all duration-300
+          w-[460px] border bg-black/90 backdrop-blur-xl transition-all duration-300
           ${
             sent
-              ? "border-green-500 shadow-[0_0_60px_rgba(0,255,120,0.35)]"
-              : "border-red-600 shadow-[0_0_40px_rgba(255,0,0,0.25)]"
+              ? "border-purple-500 shadow-[0_0_70px_rgba(168,85,247,0.35)]"
+              : "border-purple-700 shadow-[0_0_40px_rgba(168,85,247,0.2)]"
           }
         `}
       >
@@ -35,11 +41,15 @@ const Mail = ({ onClose, onNext }) => {
         <div
           className={`
             px-4 py-2 text-xs flex justify-between tracking-widest border-b
-            ${sent ? "border-green-700 text-green-400" : "border-red-700 text-red-400"}
+            ${
+              sent
+                ? "border-purple-700 text-purple-300"
+                : "border-purple-900 text-purple-400"
+            }
           `}
         >
-          <span>MQTT://1883 NODE</span>
-          <span className={sent ? "animate-pulse" : ""}>
+          <span>MQTT://QUANTUM NODE :1883</span>
+          <span className={sent ? "animate-pulse text-ssh sopo@terminal" : ""}>
             {sent ? "TRANSMITTING ACTIVE ✔" : "READY"}
           </span>
         </div>
@@ -47,7 +57,7 @@ const Mail = ({ onClose, onNext }) => {
         {/* BODY */}
         <div className="p-5 space-y-4 text-sm">
 
-          <div className="text-xs opacity-60 tracking-widest">
+          <div className="text-xs opacity-60 tracking-widest text-purple-300">
             MESSAGE PAYLOAD
           </div>
 
@@ -56,8 +66,8 @@ const Mail = ({ onClose, onNext }) => {
               border p-3 transition-all duration-300
               ${
                 sent
-                  ? "border-green-600 text-green-300 bg-green-950/20 animate-pulse"
-                  : "border-red-800 text-red-300 bg-red-950/10"
+                  ? "border-purple-500 text-purple-200 bg-purple-950/20 shadow-[0_0_20px_rgba(168,85,247,0.25)]"
+                  : "border-purple-800 text-purple-300 bg-black/40"
               }
             `}
           >
@@ -68,8 +78,8 @@ const Mail = ({ onClose, onNext }) => {
           <div
             className={`text-[11px] transition-all ${
               sent
-                ? "text-green-400"
-                : "text-red-500 opacity-60 animate-pulse"
+                ? "text-white"
+                : "text-purple-300 opacity-60 animate-pulse"
             }`}
           >
             {sent
@@ -81,34 +91,33 @@ const Mail = ({ onClose, onNext }) => {
 
         {/* ACTIONS */}
         <div
-          className={`border-t p-3 flex justify-end transition-all ${
-            sent ? "border-green-700" : "border-red-700"
-          }`}
+          className={`
+            border-t p-3 flex justify-end transition-all
+            ${sent ? "border-purple-700" : "border-purple-900"}
+          `}
         >
 
-   
-          {/* RIGHT ACTION */}
           {!sent ? (
-            <button
-              onClick={handleSend}
-              className="
-                px-4 py-2 border border-red-500
-                hover:bg-red-600 hover:text-black
-                transition-all
-              "
-            >
-              TRANSMIT
-            </button>
+           <button
+  onClick={handleSend}
+  className="
+    px-4 py-2 border border-white text-white
+    hover:bg-white hover:text-black
+    transition-all
+  "
+>
+  TRANSMIT
+</button>
           ) : (
             <button
               onClick={onNext}
               className="
-                px-4 py-2 border border-green-500 text-green-400
-                hover:bg-green-500 hover:text-black
+                px-4 py-2 border border-white text-white
+                hover:bg-white hover:text-black
                 transition-all animate-pulse
               "
             >
-              NETCAT:666
+              NETCAT:666 ▶
             </button>
           )}
 

@@ -33,7 +33,7 @@ const RootPanel = () => {
 
       setTimeout(() => {
         setInboxOpen(false);
-      }, 5000);
+      }, 45000);
     };
 
     return () => {

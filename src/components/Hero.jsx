@@ -55,8 +55,9 @@ const Hero = () => {
 
       {/* TITLE */}
       <div className="absolute z-10 w-full flex sm:block items-center justify-center text-end h-screen sm:h-auto sm:top-12 sm:left-1/2 sm:-translate-x-1/2 px-4 sm:px-6 md:px-8">
-        <h1 className="glitch-title text-[#ff0033] font-mono text-[3.8rem] xs:text-[4.2rem] sm:text-[4.5rem] md:text-[4.5rem] lg:text-[5.5rem] xl:text-[6rem] md:translate-y-[40px]">
-          <GlitchText>SOPO</GlitchText>
+       <h1 className="glitch-title text-[#ff0033] font-mono 
+text-[4.5rem] sm:text-[5.5rem] md:text-[6rem] lg:text-[7rem] xl:text-[8rem]
+tracking-tighter translate-x-2 md:translate-y-[10px]">   <GlitchText>SOPØ</GlitchText>
           <br className="sm:hidden" />
           <span className="sm:hidden">
             <GlitchText></GlitchText>
@@ -77,7 +78,7 @@ const Hero = () => {
           className="rounded-full w-full h-auto aspect-square border-2 border-[#ff0033] shadow-glow object-cover"
         />
         <p className="text-[#ff0033] font-mono text-center text-[10px] sm:text-xs mt-1">
-          USER: SØPØ
+          USER: SOPØ
         </p>
         <p className="text-[#ff0033] font-mono text-center text-[9px] sm:text-[10px] opacity-70 flex items-center justify-center gap-1">
           <i className="fa-solid fa-earth-africa text-white text-[10px] sm:text-[12px]"></i>
@@ -85,82 +86,9 @@ const Hero = () => {
         </p>
       </div>
 
-      {/* SYSTEM MONITOR BUTTON */}
-      {!monitorOpen && (
-        <div
-          className="fixed top-1/2 right-0 z-50 flex flex-col items-center justify-center bg-[#2a0000]/40 hover:bg-[#3a0000]/60 
-                     text-[#ff0033] font-bold px-2 py-4 rounded-l-xl border-l border-t border-b border-[#ff0033] 
-                     shadow-[0_0_12px_#ff0033] backdrop-blur-sm cursor-pointer"
-          onClick={() => setMonitorOpen(true)}
-        >
-          <span className="rotate-90 uppercase tracking-wider text-[0.65rem] sm:text-[0.75rem] mb-3">SYSTEM</span>
-          <span className="rotate-90 uppercase tracking-wider text-[0.65rem] sm:text-[0.75rem]">MONITOR</span>
+      
 
-          <motion.div animate={{ y: [0, 6, 0] }} transition={{ duration: 1, repeat: Infinity }}
-            className="mt-2 w-2 h-2 border-t-2 border-r-2 border-[#ff0033] rotate-45"
-          />
-          <motion.div animate={{ y: [0, 6, 0] }} transition={{ duration: 1, repeat: Infinity, delay: 0.2 }}
-            className="mt-1 w-2 h-2 border-t-2 border-r-2 border-[#ff0033] rotate-45"
-          />
-        </div>
-      )}
-
-      {/* SYSTEM MONITOR */}
-      {monitorOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-2">
-          <div className="bg-[#0a0000] w-full sm:w-3/4 md:w-1/2 lg:w-1/3 max-w-xl p-4 rounded-xl border border-[#ff0033] shadow-[0_0_15px_#ff0033] relative">
-
-            <button className="absolute top-2 right-3 text-[#ff0033] font-bold text-lg" onClick={() => setMonitorOpen(false)}>
-              ✕
-            </button>
-
-            <p className="panel-title text-center mb-2 text-[#ff0033]">SYSTEM_MONITOR.exe</p>
-
-            <div className="stat flex justify-between text-[#ff0033]"><span>CPU LOAD</span><span>{systemStats.cpu}%</span></div>
-            <div className="stat flex justify-between text-[#ff0033]"><span>GPU LOAD</span><span>{systemStats.gpu}%</span></div>
-            <div className="stat flex justify-between text-[#ff0033]"><span>RAM USAGE</span><span>{systemStats.ram}%</span></div>
-            <div className="stat flex justify-between text-[#ff0033]"><span>SYSTEM TEMP</span><span>{systemStats.temp}°C</span></div>
-
-            <div className="matrix-box max-h-64 overflow-hidden mt-2">
-              {Array.from({ length: 10 }).map((_, i) => (
-                <p key={i} className="matrix-line text-[#ff0033]">
-                  {Math.random().toString(2).slice(2, 14)}
-                </p>
-              ))}
-            </div>
-
-            <button
-              className="mt-2 w-full text-xs sm:text-sm text-[#ff0033] font-mono border border-[#ff0033] px-2 py-1 rounded hover:bg-[#2a0000]"
-              onClick={openScanner}
-            >
-              Open Device Scanner
-            </button>
-          </div>
-        </div>
-      )}
-
-      {/* DEVICE SCANNER */}
-      {scannerOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-2">
-          <div className="bg-[#0a0000] w-full max-w-md p-4 rounded-xl border border-[#ff0033] shadow-[0_0_15px_#ff0033] relative">
-
-            <button className="absolute top-2 right-3 text-[#ff0033] font-bold text-lg" onClick={() => setScannerOpen(false)}>
-              ✕
-            </button>
-
-            <p className="panel-title text-center mb-2 text-[#ff0033]">DEVICE_SCANNER.exe</p>
-
-            <div className="flex flex-col gap-1 max-h-96 overflow-y-auto">
-              {deviceLogs.map((line, i) => (
-                <p key={i} className="text-[#ff0033] font-mono text-xs leading-snug">
-                  <GlitchText>{line}</GlitchText>
-                </p>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
-
+     
       {/* 3D CANVAS */}
       <div className="absolute top-0 left-0 w-full z-0 h-[40vh] sm:h-[60vh] md:h-screen">
         <ComputersCanvas className="w-full h-full" />

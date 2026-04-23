@@ -9,22 +9,6 @@ const StartBtn = ({ unlocked = false, started = false, onClick }) => {
       onMouseEnter={() => setHover(true)}
       onMouseLeave={() => setHover(false)}
     >
-      {/* TOOLTIP */}
-      {hover && unlocked && !started && (
-        <div
-          className="
-            absolute -top-10 left-1/2 -translate-x-1/2
-            z-[99999]
-            bg-black border border-[#ff0033] text-[#ff0033]
-            text-[10px] font-mono px-2 py-1
-            shadow-[0_0_15px_#ff0033]
-            whitespace-nowrap
-            pointer-events-none
-          "
-        >
-          &gt; OPEN PORT VIA TERMINAL
-        </div>
-      )}
 
       {/* BUTTON */}
       <button
@@ -39,8 +23,32 @@ const StartBtn = ({ unlocked = false, started = false, onClick }) => {
           }
         `}
       >
-        {!unlocked ? "START" : started ? "LOADING..." : "START:443"}
+        {!unlocked ? "START:443" : started ? "LOADING..." : "START:443"}
       </button>
+
+      {/* HOVER MESSAGE (NO TOOLTIP, JUST TEXT) */}
+      {hover && (
+        <div className="mt-2 text-[10px] font-mono text-center">
+          {!unlocked && (
+            <span className="text-gray-500">
+              &gt; PORT LOCKED - ACCESS DENIED
+            </span>
+          )}
+
+          {unlocked && !started && (
+            <span className="text-[#ff0033]">
+              &gt; OPEN PORT VIA TERMINAL
+            </span>
+          )}
+
+          {started && (
+            <span className="text-yellow-400">
+              &gt; CONNECTING...
+            </span>
+          )}
+        </div>
+      )}
+
     </div>
   );
 };

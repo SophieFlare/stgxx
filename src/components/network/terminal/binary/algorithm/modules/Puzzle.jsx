@@ -58,62 +58,63 @@ const Puzzle = ({ onSolved, onNext }) => {
   };
 
   return (
-    <div className="fixed inset-0 bg-black flex items-center justify-center font-mono text-red-500 z-[9999]">
+    <div className="fixed inset-0 bg-black flex items-center justify-center font-mono text-purple-300 z-[9999]">
 
-      <div className="relative border border-red-600 p-6 w-[380px] bg-black shadow-[0_0_40px_rgba(255,0,0,0.2)]">
+      {/* BACKGROUND GRID */}
+      <div className="absolute inset-0 pointer-events-none opacity-20">
+        <div className="absolute w-[1px] h-full left-1/2 bg-purple-500 animate-pulse" />
+        <div className="absolute w-full h-[1px] top-1/2 bg-purple-500 animate-pulse" />
+      </div>
 
-        {/* HELP BUTTON ONLY (NO EXIT 😈) */}
+      <div className="relative border border-purple-700 p-6 w-[380px] bg-black/90 shadow-[0_0_60px_rgba(168,85,247,0.35)]">
+
+        {/* HELP BUTTON */}
         <div className="absolute top-2 right-2">
           <button
             onClick={() => setShowHelp((v) => !v)}
-            className="text-red-500 text-sm hover:text-red-300 font-bold"
+            className="text-purple-300 text-sm hover:text-purple-200 font-bold"
           >
             ?
           </button>
         </div>
 
-        {/* 🔥 ADVANCED HELP OVERLAY */}
+        {/* HELP OVERLAY */}
         {showHelp && (
-          <div className="absolute inset-0 z-50 backdrop-blur-sm bg-black/90 border border-red-700 p-4 text-xs text-red-400 shadow-[0_0_60px_rgba(255,0,0,0.4)] animate-fadeIn">
+          <div className="absolute inset-0 z-50 backdrop-blur-md bg-black/90 border border-purple-700 p-4 text-xs text-purple-300 shadow-[0_0_60px_rgba(168,85,247,0.3)]">
 
-            <div className="mb-3 text-red-300 tracking-widest">
-              // SYSTEM ASSIST
+            <div className="mb-3 text-purple-200 tracking-widest">
+              // QUANTUM ASSIST MODULE
             </div>
 
-            {/* SHORT EXPLANATION */}
             <div className="mb-3 leading-relaxed">
               Fill grid so every row & column contains:
               <br />
-              <span className="text-red-300">1 2 3 4 (no repeats)</span>
+              <span className="text-purple-200">1 2 3 4 (no repeats)</span>
             </div>
 
-            {/* ULTRA SHORT HINT */}
             <div className="mb-3 text-[11px] opacity-80">
-              👉 Look at missing numbers per row.  
-              👉 Locked cells = truth anchors.
+              👉 Use locked nodes as anchors  
+              👉 Solve by elimination logic
             </div>
 
-            {/* REVEAL ANSWER */}
             <button
               onClick={() => setShowAnswer((v) => !v)}
-              className="border border-red-600 px-2 py-1 text-[10px] hover:bg-red-800 transition"
+              className="border border-purple-600 px-2 py-1 text-[10px] hover:bg-purple-700 transition"
             >
-              {showAnswer ? "HIDE SOLUTION" : "FORCE DECRYPT"}
+              {showAnswer ? "HIDE MATRIX" : "FORCE DECRYPT"}
             </button>
 
-            {/* ANSWER DISPLAY */}
             {showAnswer && (
-              <div className="mt-3 text-[11px] leading-relaxed text-red-300">
+              <div className="mt-3 text-[11px] text-purple-200">
                 {solution.map((row, i) => (
                   <div key={i}>{row.join(" ")}</div>
                 ))}
               </div>
             )}
 
-            {/* CLOSE HELP */}
             <button
               onClick={() => setShowHelp(false)}
-              className="absolute bottom-3 right-3 border border-red-500 px-3 py-1 hover:bg-red-500 hover:text-black transition text-[10px]"
+              className="absolute bottom-3 right-3 border border-purple-500 px-3 py-1 hover:bg-purple-500 hover:text-black transition text-[10px]"
             >
               CLOSE
             </button>
@@ -121,11 +122,11 @@ const Puzzle = ({ onSolved, onNext }) => {
         )}
 
         {/* HEADER */}
-        <div className="text-xs opacity-60 mb-3 tracking-widest">
-          // CYBER GRID
+        <div className="text-xs opacity-60 mb-3 tracking-widest text-purple-300">
+          // QUANTUM GRID NODE
         </div>
 
-        <div className="mb-4 text-sm tracking-widest">
+        <div className="mb-4 text-sm tracking-widest text-purple-200">
           DECRYPT SECTORS
         </div>
 
@@ -145,11 +146,11 @@ const Puzzle = ({ onSolved, onNext }) => {
                   readOnly={locked}
                   maxLength={1}
                   className={`
-                    w-12 h-12 text-center border outline-none
+                    w-12 h-12 text-center border outline-none transition
                     ${
                       locked
-                        ? "bg-red-950 text-red-300 border-red-800 cursor-not-allowed"
-                        : "bg-black text-red-400 border-red-600 focus:border-red-300 focus:shadow-[0_0_10px_rgba(255,0,0,0.6)]"
+                        ? "bg-purple-950 text-purple-300 border-purple-800 cursor-not-allowed"
+                        : "bg-black text-purple-300 border-purple-600 focus:border-purple-300 focus:shadow-[0_0_10px_rgba(168,85,247,0.7)]"
                     }
                   `}
                 />
@@ -161,14 +162,14 @@ const Puzzle = ({ onSolved, onNext }) => {
         {/* EXECUTE */}
         <button
           onClick={checkSolution}
-          className="w-full border border-red-500 py-2 hover:bg-red-900 transition"
+          className="w-full border border-purple-500 py-2 hover:bg-purple-700 transition"
         >
           EXECUTE
         </button>
 
         {/* STATUS */}
         {status && (
-          <div className="text-center text-xs mt-3 animate-pulse">
+          <div className="text-center text-xs mt-3 animate-pulse text-purple-300">
             {status}
           </div>
         )}
@@ -177,13 +178,13 @@ const Puzzle = ({ onSolved, onNext }) => {
         {success && (
           <div className="mt-4 space-y-3">
 
-            <div className="text-center text-green-400 text-sm tracking-widest animate-pulse">
+            <div className="text-center text-white text-sm tracking-widest animate-pulse">
               ✔ MATRIX RESOLVED
             </div>
 
             <button
               onClick={onNext}
-              className="w-full border border-green-500 py-2 text-green-400 hover:bg-green-500 hover:text-black transition"
+              className="w-full border border-white py-2 text-white hover:bg-white hover:text-black transition"
             >
               MQTT:1883 ▶
             </button>

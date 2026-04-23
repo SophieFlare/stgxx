@@ -4,8 +4,8 @@ import { emit } from "./eventBus";
 
 export const useTerminal = () => {
   const [output, setOutput] = useState([
-    "Network Terminal v3.0",
-    "Type 'help' for commands",
+    "›Network Terminal v3.0",
+    "›Type 'help' for commands",
   ]);
 
   const [input, setInput] = useState("");
