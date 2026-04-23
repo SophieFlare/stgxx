@@ -22,9 +22,9 @@ const HackerScreen = ({ clickFlash, messages }) => {
 
       {/* SUPPORT LOG SCREEN */}
       {messages.length > 0 && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/95">
+        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black">
 
-          <div className="bg-[#0a0010] border border-[#ff0033] p-8 w-[90%] max-w-3xl font-mono">
+          <div className="bg-[#000000] border border-[#ff0033] p-8 w-[90%] max-w-3xl font-mono">
 
             {/* HEADER */}
             <div className="text-[#ff0033] text-2xl mb-4 tracking-widest">

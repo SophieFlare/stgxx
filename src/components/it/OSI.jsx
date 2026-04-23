@@ -13,7 +13,7 @@ const osiLayers = [
 
 export default function OSI() {
   return (
-    <div className="absolute bottom-10 right-10 w-[420px] z-30 text-red-500 font-mono">
+    <div className="absolute bottom-10 right-1 w-[420px] z-30 text-red-500 font-mono">
 
       {/* container */}
       <div className="relative p-6 bg-black/40 border border-red-500/20 backdrop-blur-md rounded-md shadow-[0_0_40px_rgba(255,0,0,0.18)]">

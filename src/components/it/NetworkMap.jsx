@@ -53,7 +53,7 @@ export default function NetworkMap() {
     <div className="relative w-full h-[300vh] text-red-500 overflow-hidden">
 
       {/* LEFT SYSTEM MAP */}
-      <div className="absolute left-0 top-0 w-[60%] pl-16 relative z-10">
+      <div className="absolute left-0 top-0 w-[60%] pl-16  z-10">
         <div className="flex flex-col gap-24 relative">
           {nodes.map((n, i) => (
             <Node key={i} {...n} />
@@ -62,9 +62,9 @@ export default function NetworkMap() {
       </div>
 
       {/* CENTER SHINING NODE FIELD */}
-      <div className="absolute left-[7%] top-0 h-full w-[120px] pointer-events-none z-0">
+      <div className="absolute left-[6%] top-0 h-full w-[120px] pointer-events-none z-0">
 
-        <div className="absolute left-[58px] top-0 w-[2px] h-full bg-red-500/10" />
+      {/* <div className="absolute left-[58px] top-0 w-[2px] h-full bg-red-500/10" /> */}
 
         {[...Array(90)].map((_, i) => (
           <motion.div
@@ -92,25 +92,35 @@ export default function NetworkMap() {
 
       </div>
 
-   <div className="absolute right-[10%] top-0 h-full flex flex-col justify-between items-center font-mono">
+{/* RIGHT SYSTEM PANEL */}
+<div className="absolute right-[10%] top-0 h-full flex flex-col items-center -ustify-between gap-48 font-mono">
+<div className="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 z-0 pointer-events-none">
+  
+  {/* core line */}
+  <div className="w-[4px] h-full bg-[#ff0033]" />
 
-  <div className="h-1/3 flex items-start justify-center w-full">
-    <div className="w-[300px] flex justify-center">
-     <NetTopology /> 
-    </div>
+  {/* glow layers */}
+  <div className="absolute inset-0 w-[8px] -left-[2px] bg-[#ff0033] blur-md opacity-70" />
+  <div className="absolute inset-0 w-[16px] -left-[6px] bg-[#ff0033] blur-xl opacity-40" />
+
+  {/* ✦ STAR NODE */}
+  <div className="absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-1/2 text-[#ff0033] text-xl drop-shadow-[0_0_10px_#ff0033]">
+    ✦
   </div>
 
-  <div className="h-1/3 flex items-center justify-center w-full">
-    <div className="w-[300px] flex justify-center">
-      <WiFi />
-    </div>
+</div>
+  <div className="w-[300px] flex justify-center">
+    <NetTopology />
   </div>
 
-  <div className="h-1/3 flex items-end justify-center w-full">
-    <div className="w-[300px] flex justify-center">
-      <OSI />
-    </div>
+  <div className="w-[300px] flex justify-center">
+    <WiFi />
   </div>
+
+  <div className="w-[300px] flex justify-center ">
+    <OSI />
+  </div>
+
 
 </div>
       
