@@ -3,7 +3,7 @@ import Folders from "./Folders";
 
 const KaliDesktop = ({ items, onOpen }) => {
   return (
-    <div className="absolute left-10 top-20 w-[300px] h-[400px] z-10">
+    <div className="fixed inset-0 z-10">
 
       {items.map((item, i) => (
         <Folders

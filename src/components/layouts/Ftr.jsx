@@ -47,7 +47,7 @@ export default function Ftr() {
               / IT PANEL
             </Link>
    
-            <Link className="text-[#ff0033] hover:text-white hover:scale-[1.03] transform-gpu transition-transform duration-200" to="/projects">
+            <Link className="text-[#ff0033] hover:text-white hover:scale-[1.03] transform-gpu transition-transform duration-200" to="/pages/projectss">
               / PROJECTS
             </Link>
 

@@ -52,7 +52,7 @@ const projects = [
 export default function Projectss() {
   return (
     <><Navbar/>
-    <div className="w-full min-h-screen bg-black text-red-500 font-mono relative overflow-hidden">
+    <div id="projectss" className="w-full min-h-screen bg-black text-[#ff0033] font-mono relative overflow-hidden">
 
       {/* BACKGROUND GRID */}
       <div className="absolute inset-0 opacity-10 pointer-events-none">

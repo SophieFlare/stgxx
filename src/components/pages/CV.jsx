@@ -2,11 +2,11 @@ import React, { useState } from "react";
 import KaliDesktop from "./cv/KaliDesktop";
 import WindowsBar from "./cv/WindowsBar";
 
-import Sopo from "./cv/folders/Sopo";
+import Sopo from "./cv/folders/Sopo";import Contact from "./cv/folders/Contact";
 import Certificate from "./cv/folders/Certificate";
 import Skills from "./cv/folders/Skills";
 import Experience from "./cv/folders/Experience";
-
+import Network from "./cv/folders/Network";
 const CV = () => {
   const [openFolder, setOpenFolder] = useState(null);
 
@@ -86,15 +86,11 @@ const CV = () => {
       )}
 
       {/* ================= CONTACT ================= */}
-      {openFolder === "contact" && (
-        <Window title="CONTACT" onClose={() => setOpenFolder(null)}>
-          <div className="text-white/70 text-sm space-y-2">
-            <p>Email: sopho@example.com</p>
-            <p>Status: available</p>
-            <p>Node: encrypted channel active</p>
-          </div>
-        </Window>
-      )}
+     {openFolder === "contact" && (
+  <Window title="CONTACT" onClose={() => setOpenFolder(null)}>
+    <Contact />
+  </Window>
+)}
 
       {/* ================= SYSTEM WINDOWS ================= */}
       {openFolder === "trash" && (
@@ -111,7 +107,7 @@ const CV = () => {
 
       {openFolder === "network" && (
         <Window title="Network" onClose={() => setOpenFolder(null)}>
-          <p className="text-white/70">Network status: connected</p>
+        <Network/>
         </Window>
       )}
 
@@ -132,8 +128,7 @@ export default CV;
 const Window = ({ title, onClose, children }) => {
   return (
     <div className="absolute inset-0 flex items-center justify-center z-40">
-      <div className="w-[650px] h-[500px] bg-black border border-[#ff0033] shadow-[0_0_30px_#ff0033]">
-
+   <div className="w-[650px] max-h-[80vh] min-h-[300px] bg-black border border-[#ff0033] shadow-[0_0_30px_#ff0033] flex flex-col">
         {/* TOP BAR */}
         <div className="flex justify-between p-2 border-b border-[#ff0033] text-[#ff0033]">
           <span>{title}</span>
