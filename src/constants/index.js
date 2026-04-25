@@ -37,26 +37,24 @@ export const navLinks = [
   { id: "contact", title: "<CONTACT/>", type: "route", path: "/pages/contact" },
   
 ];
-
 const services = [
   {
-    title: "FullStack Developer",
+    title: "Full-Stack Development",
     icon: web,
   },
   {
-    title: "React/Next.js Developer",
+    title: "Frontend Systems (React / Next.js)",
     icon: mobile,
   },
   {
-    title: "3D / Three.js Developer",
+    title: "Networking & IT Support",
     icon: backend,
   },
   {
-    title: "Graphic Designer",
+    title: "Microsoft 365 Environment & Office Tools",
     icon: creator,
   },
 ];
-
 const technologies = [
   {
     name: "HTML 5",
@@ -113,7 +111,7 @@ const technologies = [
 ];
 const experiences = [
   {
-    title: "Freelance Full-Stack Developer",
+    title: "Full-Stack Developer",
     company_name: "Optimus / MOCVI Café / Table Tennis Brand",
     icon: flLogo,
     iconBg: "#383E56",
@@ -149,13 +147,17 @@ const experiences = [
     ],
   },
   {
-    title: "hotel Administrator",
-    company_name: "Tbilisi Inn/Just Inn/Banovani",
+    title: "Hotel Administrator",
+    company_name: "Tbilisi Inn / Just Inn / Banovani",
     icon: meta,
     iconBg: "#E6DEDD",
-    date: "2021-2023",
+    date: "2021 - 2023",
     points: [
-      ""],
+      "Managed daily hotel operations and guest services.",
+      "Used Excel, Word, Outlook, and Gmail for reporting and communication.",
+      "Handled reservation systems and booking platforms.",
+      "Solved operational issues in a fast-paced environment.",
+    ],
   },
 ];
 const testimonials = [

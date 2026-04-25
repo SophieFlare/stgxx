@@ -126,14 +126,11 @@ const Overview = () => {
                      font-mono mx-auto"
         >
           <GlitchText>
-           I am a self-taught full-stack developer who learned by building, breaking, and solving.
-No shortcuts, no guidance — just systems, problems, and persistence.
+         Self-taught full-stack developer who learned by building, breaking, and solving systems.
 
-I work with JavaScript, Python, SQL, and modern frameworks, and I’m comfortable in terminal-based environments.
-I understand not just code, but how systems function — from computer architecture to networking and the OSI model.
+I work with JavaScript, Python, SQL, and modern frameworks, and I’m comfortable in terminal environments. I focus not just on code, but on how systems work — from architecture to networking.
 
-Right now, I am pushing deeper into networking and infrastructure.
-For me, technology isn’t just work — it’s a system I’m wired to understand. </GlitchText>
+Currently diving deeper into networking and infrastructure. Technology isn’t just work for me — it’s how I think. </GlitchText>
         </motion.p>
 
         {/* SERVICES */}

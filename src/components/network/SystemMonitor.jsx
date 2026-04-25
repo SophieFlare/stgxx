@@ -126,7 +126,7 @@ export default function SystemMonitor() {
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               exit={{ scale: 0.9, opacity: 0 }}
-              className="bg-[#0a0010] w-full max-w-md p-4 rounded-xl border border-[#ff0033]
+              className="bg-[#000000] w-full max-w-md p-4 rounded-xl border border-[#ff0033]
               shadow-[0_0_20px_#ff0033] relative text-[#ff0033] font-mono"
             >
               {/* Close */}

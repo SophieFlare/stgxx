@@ -11,34 +11,32 @@ import {
   tailwind,
   figma,
 } from "../assets";
-
 const highlights = [
   {
-    text: "Expert in building interactive web apps using React and Next.js.",
-    name: "React & Next.js",
-    title: "Frontend Development",
-    avatarImg: reactjs,
-  },
-  {
-    text: "Proficient in Node.js and MongoDB for backend & database management.",
-    name: "Node.js & MongoDB",
-    title: "Backend Development",
+    text: "Analysis, debugging, and structured solution building.",
+    name: "Problem Solving",
+    title: "Core",
     avatarImg: nodejs,
   },
   {
-    text: "Experienced with Three.js for 3D animations and interactive UI.",
-    name: "Three.js",
-    title: "3D & WebGL",
-    avatarImg: threejs,
-  },
-  {
-    text: "Skilled in designing responsive and modern UIs using Tailwind CSS and Figma.",
-    name: "Tailwind & Figma",
-    title: "UI/UX Design",
+    text: "Discipline, structure, stability in development workflow.",
+    name: "Discipline",
+    title: "Workflow",
     avatarImg: tailwind,
   },
+  {
+    text: "Researching and fixing technical/system issues.",
+    name: "Research",
+    title: "Mindset",
+    avatarImg: reactjs,
+  },
+  {
+    text: "Planning, visualization, and algorithm thinking.",
+    name: "System Thinking",
+    title: "Architecture",
+    avatarImg: threejs,
+  },
 ];
-
 const Skills = () => {
   return (
     <section id="skills" className="relative w-full min-h-screen overflow-hidden py-4 md:py-24 ">

@@ -2,50 +2,19 @@ import React, { useState } from "react";
 
 const Experience = () => {
   const [activeFolder, setActiveFolder] = useState(null);
-  const [openFile, setOpenFile] = useState(null);
+  const [error, setError] = useState(null);
 
   const structure = {
-    "Cyber Lab Internship": [
-      {
-        name: "overview.txt",
-        content:
-          "Worked on cyber UI systems, terminal simulations, and frontend hacking dashboards.",
-      },
-      {
-        name: "tasks.log",
-        content:
-          "Built animated terminal UI, OS-style navigation system, and real-time glitch effects.",
-      },
-    ],
+    "Cyber Lab Internship": true,
+    "Frontend Projects": true,
+    "UI Experiments": true,
+    "Freelance Work": true,
+  };
 
-    "Frontend Projects": [
-      {
-        name: "portfolio.md",
-        content:
-          "Developed interactive portfolio with OS-inspired interface and cyber aesthetic design.",
-      },
-      {
-        name: "cv-system.txt",
-        content:
-          "Built full desktop-like CV system with file explorer and window management.",
-      },
-    ],
-
-    "UI Experiments": [
-      {
-        name: "glitch-ui.txt",
-        content:
-          "Experimented with glitch effects, scanlines, and cyberpunk UI transitions.",
-      },
-    ],
-
-    "Freelance Work": [
-      {
-        name: "clients.log",
-        content:
-          "Worked with small startups on landing pages and React-based dashboards.",
-      },
-    ],
+  const handleOpenFolder = (folder) => {
+    // block access
+    setError(`"${folder}" is currently under development...`);
+    setTimeout(() => setError(null), 2500);
   };
 
   return (
@@ -58,11 +27,11 @@ const Experience = () => {
           {Object.keys(structure).map((folder, i) => (
             <div
               key={i}
-              onClick={() => setActiveFolder(folder)}
+              onClick={() => handleOpenFolder(folder)}
               className="flex flex-col items-center cursor-pointer hover:scale-110 transition"
             >
               <div className="text-5xl">📁</div>
-              <div className="text-xs mt-2 text-white/80">
+              <div className="text-xs mt-2 text-white/80 text-center">
                 {folder}
               </div>
             </div>
@@ -71,62 +40,26 @@ const Experience = () => {
         </div>
       )}
 
-      {/* ================= INSIDE FOLDER ================= */}
-      {activeFolder && !openFile && (
-        <div className="p-4">
+      {/* ================= ERROR POPUP ================= */}
+      {error && (
+        <div className="fixed inset-0 flex items-center justify-center z-[9999] bg-black/60">
 
-          {/* BACK BUTTON */}
-          <button
-            onClick={() => setActiveFolder(null)}
-            className="text-[#ff0033] mb-4"
-          >
-            ← BACK
-          </button>
+          <div className="w-[320px] bg-black border border-[#ff0033] shadow-[0_0_25px_#ff0033] p-4 text-center">
 
-          <h2 className="text-white mb-4">{activeFolder}</h2>
+            <div className="text-white text-sm mb-3">
+              ⚠ ACCESS DENIED
+            </div>
 
-          <div className="grid grid-cols-2 gap-4">
+            <div className="text-xs text-[#ff0033]/80">
+              {error}
+            </div>
 
-            {structure[activeFolder].map((file, i) => (
-              <div
-                key={i}
-                onClick={() => setOpenFile(file)}
-                className="flex flex-col items-center cursor-pointer hover:scale-110 transition"
-              >
-                <div className="text-3xl">📄</div>
-                <div className="text-xs mt-1 text-white/70">
-                  {file.name}
-                </div>
-              </div>
-            ))}
-
-          </div>
-        </div>
-      )}
-
-      {/* ================= FILE VIEW ================= */}
-      {openFile && (
-        <div className="fixed inset-0 flex items-center justify-center z-[9999]">
-
-          <div className="w-[600px] bg-black border border-[#ff0033] shadow-[0_0_30px_#ff0033] p-5 relative">
-
-            {/* CLOSE */}
             <button
-              onClick={() => setOpenFile(null)}
-              className="absolute top-2 right-3 text-[#ff0033]"
+              onClick={() => setError(null)}
+              className="mt-4 px-3 py-1 border border-[#ff0033] text-xs hover:bg-[#ff0033] hover:text-black transition"
             >
-              ✕
+              OK
             </button>
-
-            {/* TITLE */}
-            <h1 className="text-white mb-3">
-              {openFile.name}
-            </h1>
-
-            {/* CONTENT */}
-            <pre className="text-[#ff0033]/80 text-sm whitespace-pre-wrap">
-              {openFile.content}
-            </pre>
 
           </div>
         </div>

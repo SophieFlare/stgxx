@@ -12,17 +12,17 @@ const CV = () => {
 
   /* ================= DESKTOP ICONS ================= */
   const items = [
-    { id: "sopo", label: "SOPØ", icon: "📁", x: 85, y: 15 },
-    { id: "skills", label: "TECH SKILLS", icon: "📁", x: 85, y: 25 },
-    { id: "certificate", label: "CERTIFICATES", icon: "📁", x: 85, y: 35 },
-    { id: "experience", label: "EXPERIENCE", icon: "📁", x: 85, y: 45 },
-    { id: "contact", label: "CONTACT", icon: "📁", x: 85, y: 55 },
+    { id: "sopo", label: "SOPØ", icon: "📁", x: 4, y: 35 },
+    { id: "skills", label: "TECH SKILLS", icon: "📁", x: 3, y: 45 },
+    { id: "certificate", label: "CERTIFICATES", icon: "📁", x: 2.5, y: 55 },
+    { id: "experience", label: "EXPERIENCE", icon: "📁", x: 3, y: 65 },
+    { id: "contact", label: "CONTACT", icon: "📁", x: 3.5, y: 75 },
   ];
 
   const systemItems = [
-    { id: "trash", label: "Recycle Bin", icon: "🗑️", x: 5, y: 85 },
-    { id: "thispc", label: "This PC", icon: "💻", x: 5, y: 10 },
-    { id: "network", label: "Network", icon: "🌐", x: 5, y: 25 },
+    { id: "trash", label: "Recycle Bin", icon: "🗑️", x: 3, y: 25 },
+    { id: "thispc", label: "This PC", icon: "💻", x: 4, y: 5 },
+    { id: "network", label: "Network", icon: "🌐", x: 4, y: 15 },
   ];
 
   const allItems = [...items, ...systemItems];

@@ -1,6 +1,21 @@
-import React from "react";
+import React, { useState } from "react";
 
 const Certificate = ({ onClose }) => {
+  const images = [
+    "/assets/certificate/fcc_certificate.jpg",
+    "/assets/certificate/sololearn_certificate.jpg", // add your second one here
+  ];
+
+  const [index, setIndex] = useState(0);
+
+  const next = () => {
+    setIndex((prev) => (prev + 1) % images.length);
+  };
+
+  const prev = () => {
+    setIndex((prev) => (prev - 1 + images.length) % images.length);
+  };
+
   return (
     <div className="fixed inset-0 flex items-center justify-center z-[9999]">
 
@@ -9,7 +24,9 @@ const Certificate = ({ onClose }) => {
 
         {/* TOP BAR */}
         <div className="flex justify-between items-center px-3 py-2 border-b border-[#ff0033]/30 bg-black">
-          <span className="text-[#ff0033] text-sm">CERTIFICATES.exe</span>
+          <span className="text-[#ff0033] text-sm">
+            CERTIFICATES.exe ({index + 1}/{images.length})
+          </span>
 
           <button
             onClick={onClose}
@@ -20,15 +37,34 @@ const Certificate = ({ onClose }) => {
         </div>
 
         {/* CONTENT */}
-        <div className="p-4">
+        <div className="p-4 flex flex-col items-center">
 
           {/* IMAGE VIEWER */}
-          <div className="border border-[#ff0033]/40 p-2 bg-black">
+          <div className="relative w-full border border-[#ff0033]/40 bg-black">
+
+            {/* LEFT ARROW */}
+            <button
+              onClick={prev}
+              className="absolute left-2 top-1/2 -translate-y-1/2 text-[#ff0033] text-xl hover:text-white"
+            >
+              &lt;
+            </button>
+
+            {/* IMAGE */}
             <img
-              src="/assets/fcc_certificate.jpg"   // put your image in public/assets/
+              src={images[index]}
               alt="certificate"
-              className="w-full h-auto object-contain"
+              className="w-full h-auto max-h-[450px] object-contain"
             />
+
+            {/* RIGHT ARROW */}
+            <button
+              onClick={next}
+              className="absolute right-2 top-1/2 -translate-y-1/2 text-[#ff0033] text-xl hover:text-white"
+            >
+              &gt;
+            </button>
+
           </div>
 
           {/* LABEL */}
