@@ -26,15 +26,15 @@ const Carousel = () => {
   const images = [
     "/red/1.jpg",
     "/red/2.jpg",
-    "/red/3.jpg",
+    "/red/3.gif",
     "/red/4.jpg",
     "/red/5.jpg",
     "/red/6.jpg",
     "/red/7.jpg",
-    "/red/8.jpg",
-    "/red/9.jpg",
+    "/red/8.gif",
+    "/red/17.jpg",
     "/red/10.jpg",
-    "/red/11.jpg",
+    "/red/14.gif",
     "/red/12.jpg",
   ];
 

@@ -28,13 +28,13 @@ import {
 } from "../assets";
 
 export const navLinks = [
-  { id: "home", title: "<HOME/>", type: "route", path: "/" },
-  { id: "itSupport", title: "<IT/>", type: "route", path: "/it/itSupport" },
- { id: "projectss", title: "<PROJECTS/>", type: "route", path: "/pages/projectss" },
+  { id: "home", title: "// HOME", type: "route", path: "/" },
+  { id: "itSupport", title: "// IT", type: "route", path: "/it/itSupport" },
+ { id: "projectss", title: "// PROJECTS", type: "route", path: "/pages/projectss" },
   
-  { id: "cv", title: "<CV/>", type: "route", path: "/pages/cv" },
-  { id: "terminal", title: "<TERMINAL/>", type: "action" },
-  { id: "contact", title: "<CONTACT/>", type: "route", path: "/pages/contact" },
+  { id: "cv", title: "// CV", type: "route", path: "/pages/cv" },
+  { id: "terminal", title: "// TERMINAL", type: "action" },
+  { id: "contact", title: "// CONTACT", type: "route", path: "/pages/contact" },
   
 ];
 const services = [
