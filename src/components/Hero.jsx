@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ComputersCanvas } from "./canvas";
 import GlitchText from "./atoms/GlitchText";
 import "../styles/hero.css";
-import AkamePFP from "../assets/scarlet.jpg";
+import sopo from "../assets/sopo.jpg";
 
 const Hero = () => {
   const [systemStats, setSystemStats] = useState({
@@ -41,7 +41,7 @@ const Hero = () => {
       {/* USER PFP PANEL */}
       <div className="pfp-panel absolute md:translate-x-[10%] md:translate-y-[40%]">
         <img
-          src={AkamePFP}
+          src={sopo}
           alt="User Avatar"
           className="rounded-full w-full h-auto aspect-square border-2 border-[#ff0033] shadow-glow object-cover"
         />

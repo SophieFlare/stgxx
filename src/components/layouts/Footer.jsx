@@ -30,7 +30,7 @@ const Footer = () => {
     onClick={handleClick}
   >
     <GlitchText className="text-[#ff0033] font-mono text-3xl whitespace-nowrap chaos-hover">
-      → Let's_Work_tgtr!()
+      → Let's_Wo___rk_tgtr!()
     </GlitchText>
   </div>
 

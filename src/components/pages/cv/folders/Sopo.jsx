@@ -1,5 +1,5 @@
 import React from "react";
-import akamePfp from "./scarlet.jpg";
+import sopo from "./sopo.jpg";
 
 const Sopo = () => {
   return (
@@ -9,7 +9,7 @@ const Sopo = () => {
         {/* LEFT IMAGE SIDE */}
         <div className="w-1/2 flex items-center justify-center border-r border-[#ff0033]/30">
           <img
-            src={akamePfp}
+            src={sopo}
             alt="SOPØ"
             className="w-[70%] aspect-square object-cover rounded-md border border-[#ff0033] shadow-[0_0_20px_#ff0033]"
           />
@@ -29,6 +29,7 @@ const Sopo = () => {
 
   <p>→ STATUS: AVAILABLE FOR WORK</p>
   <p>→ LOCATION: TBILISI, GEORGIA</p>
+   <p>→ Phonr Num: 593833833</p>
   <p>→ EXPERIENCE: SELF-TAUGHT / PROJECT BASED</p>
 
 </div>
@@ -36,9 +37,7 @@ const Sopo = () => {
 <div className="text-xs text-white/60 space-y-2 mt-4">
 
   <p>• JAVASCRIPT / PYTHON</p>
-  <p>• BASIC NETWORKING </p>
-  <p>• LINUX / KALI BASICS</p>
-  <p>• HARDWARE TROUBLESHOOTING</p>
+ 
 
 </div>
 

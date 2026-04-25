@@ -40,11 +40,13 @@ export default function Ftr() {
             <Link className="text-[#ff0033] hover:text-white hover:scale-[1.03] transform-gpu transition-transform duration-200" to="/">
               / HOME
             </Link>
-
+    <Link className="text-[#ff0033] hover:text-white hover:scale-[1.03] transform-gpu transition-transform duration-200" to="/pages/cv">
+              / CV
+            </Link>
             <Link className="text-[#ff0033] hover:text-white hover:scale-[1.03] transform-gpu transition-transform duration-200" to="/it/itsupport">
               / IT PANEL
             </Link>
-
+   
             <Link className="text-[#ff0033] hover:text-white hover:scale-[1.03] transform-gpu transition-transform duration-200" to="/projects">
               / PROJECTS
             </Link>
