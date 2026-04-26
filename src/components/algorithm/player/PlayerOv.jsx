@@ -11,7 +11,7 @@ export default function PlayerOv({ open, setOpen, onComplete }) {
   const canStart = name.trim().length > 0;
 
   const avatarMap = {
-    male: "/player/male.jpg",
+    male: "/player/malee.png",
     female: "/player/femaleeee.png",
   };
 
@@ -43,9 +43,13 @@ window.__gameNext = true;
       {/* CLOSE FIXED */}
       <button
         onClick={() => setOpen(false)}
-        className="absolute top-4 right-4 z-[100000] bg-red-600 px-3 py-1 rounded-lg hover:bg-red-500"
+        className=" fixed bottom-2 right-[6%] -translate-x-1/2
+        z-[999]
+        px-4 py-2
+        text-[#ff0033]
+        font-mono text-5xl"
       >
-        ✕
+          ⚡︎
       </button>
 
       {/* LEFT */}

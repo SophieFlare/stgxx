@@ -22,7 +22,7 @@ export default function AlgMap() {
   const player = JSON.parse(localStorage.getItem("player") || "null");
 
   const avatarMap = {
-    male: "/player/male.jpg",
+    male: "/player/malee.png",
     female: "/player/femaleeee.png",
   };
 
@@ -55,31 +55,7 @@ export default function AlgMap() {
   return (
     <div className="fixed inset-0 z-[99999] flex bg-black overflow-hidden">
 
-      {/* BACKGROUND */}
-      <div className="absolute inset-0 overflow-hidden">
-
-        <h1 className="absolute top-6 left-1/2 -translate-x-1/2 z-[10000]
-               text-2xl tracking-widest text-red-500
-               drop-shadow-[0_0_15px_red]">
-          CYBER MAP
-        </h1>
-
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,_#0a0a0a,_#000)]" />
-
-        <div className="absolute inset-0 opacity-[0.07]
-          bg-[linear-gradient(to_right,#ff0033_1px,transparent_1px),
-              linear-gradient(to_bottom,#ff0033_1px,transparent_1px)]
-          bg-[size:60px_60px]" />
-
-        <div className="absolute inset-0 opacity-[0.05]
-          bg-[linear-gradient(to_bottom,transparent,red,transparent)]
-          animate-scan" />
-
-        <div className="absolute inset-0 opacity-[0.04]
-          bg-[repeating-linear-gradient(135deg,transparent,transparent_40px,red_41px)]" />
-
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_70%,rgba(255,0,50,0.15),transparent_60%)] animate-pulse" />
-      </div>
+      
 
       {/* START BUTTON */}
       <button
@@ -168,7 +144,7 @@ export default function AlgMap() {
         {/* PLAYER */}
         {player && (
           <div className="absolute bottom-0 right-0 z-[9999] flex items-end">
-            <img src={petMap[player.pet]} className="w-24 h-24 object-contain translate-x-16" />
+            <img src={petMap[player.pet]} className="w-24 h-24 object-contain right-" />
             <img src={avatarMap[player.gender]} className="w-80 h-80 object-contain translate-x-16" />
           </div>
         )}

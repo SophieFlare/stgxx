@@ -14,7 +14,9 @@ const LoadingCore = ({ onFinish }) => {
   const [startUnlocked, setStartUnlocked] = useState(false);
   const [started, setStarted] = useState(false);
   const [showButton, setShowButton] = useState(false);
+  
   const [showWarning, setShowWarning] = useState(false);
+
 const [storyOpen, setStoryOpen] = useState(false);
   // unlock listener
   useEffect(() => {
@@ -24,6 +26,7 @@ const [storyOpen, setStoryOpen] = useState(false);
 
     return () => unsubscribe();
   }, []);
+
 useEffect(() => {
   window.__closeStory = () => {
     setStoryOpen(false);
@@ -41,15 +44,17 @@ useEffect(() => {
 
     return () => clearTimeout(t);
   }, []);
+useEffect(() => {
+  const accepted = localStorage.getItem("warningAccepted");
 
-  // warning overlay after 15s
-  useEffect(() => {
+  if (!accepted) {
     const t = setTimeout(() => {
       setShowWarning(true);
     }, 5000);
 
     return () => clearTimeout(t);
-  }, []);
+  }
+}, []);
 
   const handleStart = async () => {
     if (!startUnlocked || started) return;
@@ -81,12 +86,13 @@ useEffect(() => {
       )}
 
 {showWarning && (
-  <Warning
-    onAccept={() => {
-      setShowWarning(false);
-      setStoryOpen(true); // 🚀 open story after accept
-    }}
-  />
+ <Warning
+  onAccept={() => {
+    localStorage.setItem("warningAccepted", "true"); // 🔥 persist forever
+    setShowWarning(false);
+    setStoryOpen(true);
+  }}
+/>
 )}
 {storyOpen && (
   <StoryOv onClose={() => setStoryOpen(false)} />

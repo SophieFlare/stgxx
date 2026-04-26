@@ -3,7 +3,7 @@ import React, { useState } from "react";
 const Warning = ({ onAccept }) => {
  
   return (
-    <div className="fixed inset-0 bg-black/90 flex items-center justify-center text-[#ff0033] z-50">
+    <div className="fixed inset-0 bg-black/90 flex items-center justify-center text-[#ff0033] z-[999]">
       <div className="border border-[#ff0033] p-6 text-center">
         ⚠ This system contains flashing animations and glitch effects
         <br /><br />
