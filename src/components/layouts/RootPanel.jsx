@@ -13,6 +13,9 @@ import InboxOv from "../network/InboxOv";
 import AdminBtn from "./admin/AdminBtn";
 import AdminTerminal from "./admin/AdminTerminal";
 
+import StoryOv from "../algorithm/StoryOv";
+import AlgBtn from "../algorithm/AlgBtn"; // ✅ ADD THIS
+
 const RootPanel = () => {
   const [monitorOpen, setMonitorOpen] = useState(false);
   const [sopoOpen, setSopoOpen] = useState(false);
@@ -23,8 +26,13 @@ const RootPanel = () => {
 
   // 🔒 MQTT LOCK STATE
   const [mqttUnlocked, setMqttUnlocked] = useState(false);
-const [adminOpen, setAdminOpen] = useState(false);
-const [adminUnlocked, setAdminUnlocked] = useState(false);
+
+  const [adminOpen, setAdminOpen] = useState(false);
+  const [adminUnlocked, setAdminUnlocked] = useState(false);
+
+  // 🧠 STORY STATE
+  const [storyOpen, setStoryOpen] = useState(false);
+
   // auto open system monitor
   useEffect(() => {
     setMonitorOpen(true);
@@ -53,9 +61,11 @@ const [adminUnlocked, setAdminUnlocked] = useState(false);
         <SystemMonitor onClose={() => setMonitorOpen(false)} />
       )}
 
+      {/* SOPOS */}
       <SoposBtn setOpen={setSopoOpen} />
       <SoposTerm open={sopoOpen} setOpen={setSopoOpen} logs={[]} />
 
+      {/* USER TERMINAL */}
       <UserTBtn setOpen={setUserOpen} />
 
       {userOpen && (
@@ -78,12 +88,12 @@ const [adminUnlocked, setAdminUnlocked] = useState(false);
         }}
       />
 
-      {/* ✅ MQTT ALWAYS VISIBLE */}
+      {/* MQTT */}
       <Mqtt locked={!mqttUnlocked} />
-  {/* ADMIN BUTTON (bottom center) */}
+
+      {/* ADMIN */}
       <AdminBtn onClick={() => setAdminOpen(true)} />
 
-      {/* ADMIN TERMINAL */}
       {adminOpen && (
         <AdminTerminal
           onClose={() => setAdminOpen(false)}
@@ -93,6 +103,17 @@ const [adminUnlocked, setAdminUnlocked] = useState(false);
           }}
         />
       )}
+
+      {/* 🟣 ALG BUTTON */}
+  <AlgBtn 
+  onClick={() => setStoryOpen((prev) => !prev)} 
+  active={storyOpen}
+/>
+      {/* 🟣 STORY OVERLAY */}
+      {storyOpen && (
+        <StoryOv onClose={() => setStoryOpen(false)} />
+      )}
+
     </div>
   );
 };

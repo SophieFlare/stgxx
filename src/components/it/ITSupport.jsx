@@ -5,18 +5,20 @@ import About from "./About"
 import NetworkMap from "./NetworkMap"
 import OSI from "./OSI"
 import Ftr from '../layouts/Ftr'
-
+import StarsBgIT from '../atoms/StarsBgIT'
 
 const ITSupport = ({ setMpt }) => {
 
 return (
     <div><Navbar setMpt={setMpt} />
-    <div className='bg-terminal'>
-         <Hero/>
+    <div className='bg-terminal relative'>
+        
+         
+         <StarsBgIT/> <Hero/>
     
-      <NetworkMap />
+      <NetworkMap /></div>
    <Ftr/>
-    </div>
+    
  </div>
   )
 }

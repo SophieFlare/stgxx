@@ -22,6 +22,16 @@ const networkSkills = [
   { name: "Microsoft Office Suite", level: 88 },
   { name: "Remote Support Tools", level: 55 },
 ];
+const microsoftSkills = [
+  { name: "Windows Administration", level: 85 },
+  { name: "Microsoft Excel", level: 85 },
+  { name: "Microsoft Word", level: 90 },
+  { name: "Microsoft Outlook", level: 80 },
+  { name: "System Configuration", level: 35 },
+  { name: "User & Access Management", level: 40 },
+  { name: "Remote Desktop (RDP)", level: 75 },
+  { name: "Software Installation", level: 85 },
+];
 
 const Skills = () => {
   const [folder, setFolder] = useState(null);
@@ -60,33 +70,45 @@ const Skills = () => {
       </div>
 
       {/* MAIN VIEW (2 REAL FOLDERS) */}
-      {!folder && (
-        <div className="flex gap-10 items-start">
+  {/* MAIN VIEW (3 REAL FOLDERS) */}
+{!folder && (
+  <div className="flex gap-10 items-start">
 
-          {/* WEB FOLDER */}
-          <div
-            onClick={() => setFolder("web")}
-            className="flex flex-col items-center cursor-pointer hover:scale-105 transition"
-          >
-            <div className="text-5xl">📁</div>
-            <div className="text-xs mt-2 text-center text-white/80">
-              Web Development
-            </div>
-          </div>
+    {/* WEB */}
+    <div
+      onClick={() => setFolder("web")}
+      className="flex flex-col items-center cursor-pointer hover:scale-105 transition"
+    >
+      <div className="text-5xl">📁</div>
+      <div className="text-xs mt-2 text-center text-white/80">
+        Web Development
+      </div>
+    </div>
 
-          {/* NETWORK FOLDER */}
-          <div
-            onClick={() => setFolder("network")}
-            className="flex flex-col items-center cursor-pointer hover:scale-105 transition"
-          >
-            <div className="text-5xl">🌐</div>
-            <div className="text-xs mt-2 text-center text-white/80">
-              Networking & IT
-            </div>
-          </div>
+    {/* NETWORK */}
+    <div
+      onClick={() => setFolder("network")}
+      className="flex flex-col items-center cursor-pointer hover:scale-105 transition"
+    >
+      <div className="text-5xl">🌐</div>
+      <div className="text-xs mt-2 text-center text-white/80">
+        Networking & IT
+      </div>
+    </div>
 
-        </div>
-      )}
+    {/* MICROSOFT */}
+    <div
+      onClick={() => setFolder("microsoft")}
+      className="flex flex-col items-center cursor-pointer hover:scale-105 transition"
+    >
+      <div className="text-5xl">🪟</div>
+      <div className="text-xs mt-2 text-center text-white/80">
+        Microsoft Environment
+      </div>
+    </div>
+
+  </div>
+)}
 
       {/* WEB SKILLS */}
       {folder === "web" && (
@@ -115,7 +137,19 @@ const Skills = () => {
           {renderSkills(networkSkills)}
         </>
       )}
+      {/* NETWORK SKILLS */}
+      {folder === "microsoft" && (
+        <>
+          <button
+            onClick={() => setFolder(null)}
+            className="text-xs mb-3 text-white/50 hover:text-white"
+          >
+            ← back
+          </button>
 
+          {renderSkills(microsoftSkills)}
+        </>
+      )}
     </div>
   );
 };

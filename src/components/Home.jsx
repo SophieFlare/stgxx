@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import LoadingPage from "./LoadingPage";
-
+import StarsBg from "./atoms/StarsBg";
 import Navbar from "./layouts/Navbar";
 import Hero from "./Hero";
 import About from "./About";
@@ -32,8 +32,15 @@ export default function Home() {
       {showIntro ? (
         <LoadingPage onFinish={handleFinish} />
       ) : (
-        <div className="bg-terminal text-white min-h-screen">
-          <Navbar />
+        <div className="bg-terminal text-white min-h-screen relative">
+       
+          
+          <StarsBg />
+           <div className="relative z-10">
+
+
+           
+           <Navbar />
           <Hero />
           <About />
           <Journey />
@@ -44,6 +51,8 @@ export default function Home() {
           <Skills />
           <Carousel />
           <Footer />
+       
+        </div>
         </div>
       )}
     </>
