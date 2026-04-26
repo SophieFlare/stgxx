@@ -66,7 +66,7 @@ export default function StoryOv({ onClose }) {
       {/* 👤 Character */}
       <div className="absolute left-[9%] top-1/2">
         <img
-          src="/assets/scarlet_game.png"
+          src="/player/sccaaa.png"
           alt="me"
           className="w-80 "
         />

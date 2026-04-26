@@ -14,12 +14,16 @@ import AdminBtn from "./admin/AdminBtn";
 import AdminTerminal from "./admin/AdminTerminal";
 
 import StoryOv from "../algorithm/StoryOv";
-import AlgBtn from "../algorithm/AlgBtn"; // ✅ ADD THIS
+import AlgBtn from "../algorithm/AlgBtn";
 
 import MapBtn from "../algorithm/MapBtn";
 import AlgMap from "../algorithm/AlgMap";
-import PlayerOv from "../algorithm/PlayerOv";
-import PlayerBtn from "../algorithm/PlayerBtn";
+
+import PlayerOv from "../algorithm/player/PlayerOv";
+import PlayerBtn from "../algorithm/player/PlayerBtn";
+
+import { setPlayer } from "../algorithm/player/playerStore";
+
 const RootPanel = () => {
   const [monitorOpen, setMonitorOpen] = useState(false);
   const [sopoOpen, setSopoOpen] = useState(false);
@@ -28,49 +32,36 @@ const RootPanel = () => {
 
   const [inboxOpen, setInboxOpen] = useState(false);
 
-  // 🔒 MQTT LOCK STATE
   const [mqttUnlocked, setMqttUnlocked] = useState(false);
 
   const [adminOpen, setAdminOpen] = useState(false);
-  const [adminUnlocked, setAdminUnlocked] = useState(false);
 
-  // 🧠 STORY STATE
-    const [playerOpen, setPlayerOpen] = useState(false);
   const [storyOpen, setStoryOpen] = useState(false);
   const [mapOpen, setMapOpen] = useState(false);
-  // auto open system monitor
+  const [playerOpen, setPlayerOpen] = useState(false);
+
   useEffect(() => {
     setMonitorOpen(true);
   }, []);
 
-  // inbox trigger (global call)
   useEffect(() => {
     window.__showInbox = () => {
       setInboxOpen(true);
-
-      setTimeout(() => {
-        setInboxOpen(false);
-      }, 45000);
+      setTimeout(() => setInboxOpen(false), 45000);
     };
-
-    return () => {
-      delete window.__showInbox;
-    };
+    return () => delete window.__showInbox;
   }, []);
 
   return (
     <div>
 
-      {/* SYSTEM MONITOR */}
       {monitorOpen && (
         <SystemMonitor onClose={() => setMonitorOpen(false)} />
       )}
 
-      {/* SOPOS */}
       <SoposBtn setOpen={setSopoOpen} />
       <SoposTerm open={sopoOpen} setOpen={setSopoOpen} logs={[]} />
 
-      {/* USER TERMINAL */}
       <UserTBtn setOpen={setUserOpen} />
 
       {userOpen && (
@@ -83,59 +74,45 @@ const RootPanel = () => {
         </div>
       )}
 
-      {/* INBOX OVERLAY */}
       <InboxOv
         open={inboxOpen}
         onClose={() => setInboxOpen(false)}
         onOpenMqtt={() => {
           setInboxOpen(false);
-          setMqttUnlocked(true); // 🔓 unlock mqtt here
+          setMqttUnlocked(true);
         }}
       />
 
-      {/* MQTT */}
       <Mqtt locked={!mqttUnlocked} />
 
-      {/* ADMIN */}
       <AdminBtn onClick={() => setAdminOpen(true)} />
 
       {adminOpen && (
-        <AdminTerminal
-          onClose={() => setAdminOpen(false)}
-          onSuccess={() => {
-            setAdminUnlocked(true);
-            setAdminOpen(false);
+        <AdminTerminal onClose={() => setAdminOpen(false)} />
+      )}
+
+      {/* STORY */}
+      <AlgBtn onClick={() => setStoryOpen((p) => !p)} />
+      {storyOpen && <StoryOv onClose={() => setStoryOpen(false)} />}
+
+      {/* MAP */}
+      <MapBtn onClick={() => setMapOpen((p) => !p)} />
+      {mapOpen && <AlgMap onClose={() => setMapOpen(false)} />}
+
+      {/* PLAYER CREATION */}
+      <PlayerBtn onClick={() => setPlayerOpen(true)} />
+
+      {playerOpen && (
+        <PlayerOv
+          onClose={() => setPlayerOpen(false)}
+          onComplete={(data) => {
+            setPlayer(data);          // 💾 SAVE GLOBAL PLAYER
+            setPlayerOpen(false);
+            setMapOpen(true);         // 🚀 AUTO OPEN MAP
           }}
         />
       )}
 
-      {/* 🟣 ALG BUTTON */}
-  <AlgBtn 
-  onClick={() => setStoryOpen((prev) => !prev)} 
-  active={storyOpen}
-/>
-      {/* 🟣 STORY OVERLAY */}
-      {storyOpen && (
-        <StoryOv onClose={() => setStoryOpen(false)} />
-      )}
-
-  <MapBtn 
-  onClick={() => setMapOpen((prev) => !prev)} 
-  active={mapOpen}
-/>
-      {mapOpen && (
-        <AlgMap onClose={() => setMapOpen(false)} />
-      )}
-
-          
-<PlayerBtn 
-  onClick={() => setPlayerOpen((prev) => !prev)} 
-  active={playerOpen}
-/>
-
-{playerOpen && (
-  <PlayerOv onClose={() => setPlayerOpen(false)} />
-)}
     </div>
   );
 };
