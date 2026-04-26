@@ -1,10 +1,12 @@
 import React, { useState } from "react";
 
-export default function PlayerOv({ onComplete, onClose }) {
+export default function PlayerOv({ open, setOpen, onComplete }) {
   const [name, setName] = useState("");
   const [gender, setGender] = useState("male");
   const [profession, setProfession] = useState("hacker");
   const [pet, setPet] = useState("drone");
+
+  if (!open) return null;
 
   const canStart = name.trim().length > 0;
 
@@ -32,20 +34,21 @@ export default function PlayerOv({ onComplete, onClose }) {
     localStorage.setItem("player", JSON.stringify(playerData));
 
     onComplete?.(playerData);
+window.__gameNext = true;
   };
 
   return (
     <div className="fixed inset-0 z-[99999] flex bg-black text-white">
 
-      {/* CLOSE */}
+      {/* CLOSE FIXED */}
       <button
-        onClick={onClose}
+        onClick={() => setOpen(false)}
         className="absolute top-4 right-4 z-[100000] bg-red-600 px-3 py-1 rounded-lg hover:bg-red-500"
       >
         ✕
       </button>
 
-      {/* LEFT SIDE */}
+      {/* LEFT */}
       <div className="w-1/2 h-full flex items-center justify-center bg-[radial-gradient(circle_at_center,_#111,_#000)]">
 
         <div className="relative text-center">
@@ -75,10 +78,9 @@ export default function PlayerOv({ onComplete, onClose }) {
         </div>
       </div>
 
-      {/* RIGHT SIDE */}
+      {/* RIGHT */}
       <div className="w-1/2 h-full flex items-center justify-center bg-black border-l border-red-600/30">
 
-        {/* ✅ FORM FIX */}
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -91,7 +93,6 @@ export default function PlayerOv({ onComplete, onClose }) {
             CREATE CHARACTER
           </h1>
 
-          {/* NAME */}
           <input
             value={name}
             onChange={(e) => setName(e.target.value)}
@@ -99,7 +100,6 @@ export default function PlayerOv({ onComplete, onClose }) {
             className="w-full px-3 py-2 mb-5 bg-black border border-zinc-700 rounded-lg focus:outline-none focus:border-red-500"
           />
 
-          {/* GENDER */}
           <div className="flex gap-2 mb-5">
             {["male", "female"].map((g) => (
               <button
@@ -117,7 +117,6 @@ export default function PlayerOv({ onComplete, onClose }) {
             ))}
           </div>
 
-          {/* PROFESSION */}
           <div className="mb-5">
             <p className="text-xs text-zinc-500 mb-2">PROFESSION</p>
 
@@ -139,7 +138,6 @@ export default function PlayerOv({ onComplete, onClose }) {
             </div>
           </div>
 
-          {/* PET */}
           <div className="mb-6">
             <p className="text-xs text-zinc-500 mb-2">SELECT PET</p>
 
@@ -161,7 +159,6 @@ export default function PlayerOv({ onComplete, onClose }) {
             </div>
           </div>
 
-          {/* SUBMIT */}
           <button
             type="submit"
             disabled={!canStart}

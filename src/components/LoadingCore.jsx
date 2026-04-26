@@ -6,6 +6,8 @@ import LContent from "./load/LContent";
 import StartSection from "./load/StartSection";
 import Warning from "./load/Warning";
 import StoryOv from "./algorithm/StoryOv";
+
+
 const LoadingCore = ({ onFinish }) => {
   const { startMusic } = useAudio();
 
@@ -22,7 +24,15 @@ const [storyOpen, setStoryOpen] = useState(false);
 
     return () => unsubscribe();
   }, []);
+useEffect(() => {
+  window.__closeStory = () => {
+    setStoryOpen(false);
+  };
 
+  return () => {
+    delete window.__closeStory;
+  };
+}, []);
   // show button after boot delay
   useEffect(() => {
     const t = setTimeout(() => {

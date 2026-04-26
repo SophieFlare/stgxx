@@ -91,26 +91,46 @@ const RootPanel = () => {
         <AdminTerminal onClose={() => setAdminOpen(false)} />
       )}
 
+
+
+
       {/* STORY */}
       <AlgBtn onClick={() => setStoryOpen((p) => !p)} />
-      {storyOpen && <StoryOv onClose={() => setStoryOpen(false)} />}
-
+  {storyOpen && (
+  <StoryOv
+    onClose={() => setStoryOpen(false)}
+    setStoryOpen={setStoryOpen}   // 🔥 ADD THIS
+  />
+)}
       {/* MAP */}
       <MapBtn onClick={() => setMapOpen((p) => !p)} />
-      {mapOpen && <AlgMap onClose={() => setMapOpen(false)} />}
+   {mapOpen && (
+  <AlgMap
+    onClose={() => setMapOpen(false)}
+    onStart={() => {
+      setMapOpen(false);   // close map
+      setStoryOpen(false); // 💥 CLOSE STORY TOO
+    }}
+  />
+)}
+
+
+
 
       {/* PLAYER CREATION */}
       <PlayerBtn onClick={() => setPlayerOpen(true)} />
 
       {playerOpen && (
-        <PlayerOv
-          onClose={() => setPlayerOpen(false)}
-          onComplete={(data) => {
-            setPlayer(data);          // 💾 SAVE GLOBAL PLAYER
-            setPlayerOpen(false);
-            setMapOpen(true);         // 🚀 AUTO OPEN MAP
-          }}
-        />
+      <PlayerOv
+  onClose={() => setPlayerOpen(false)}
+  onComplete={(data) => {
+    setPlayer(data);
+    setPlayerOpen(false);
+
+    setStoryOpen(false);   // 🔥 CLOSE STORY HERE
+    setMapOpen(true);
+  }}
+/>
       )}
 
     </div>

@@ -16,6 +16,8 @@ import Projects from "./components/Projects";
 // ✅ ADD THIS
 import RootPanel from "./components/layouts/RootPanel";
 
+import AlgMap from "./components/algorithm/AlgMap";
+import LoadingCore from "./components/LoadingCore";
 const App = () => {
   new Lenis({ autoRaf: true });
 
@@ -26,7 +28,13 @@ const App = () => {
     <>      <BrowserRouter>
       <AudioProvider>
  <ScrollToTop /> 
+
+
         <Routes>
+ <Route path="/algmap" element={<AlgMap />} />
+ <Route path="/loadingcore" element={<LoadingCore />} />
+
+
           <Route path="/" element={<Home setTerminalOpen={setTerminalOpen} setMpt={setMpt} />} />
           <Route path="/it/itSupport" element={<ITSupport setMpt={setMpt} />} />
           <Route path="/pages/projectss" element={<Projectss setMpt={setMpt} />} />

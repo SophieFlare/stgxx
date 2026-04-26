@@ -1,5 +1,9 @@
 import { useState } from "react";
-
+import SoposFBtn from "./SoposFBtn"
+import SoposFTerm from "./SoposFTerm";
+import PlayerBtn from "./player/PlayerBtn"
+import PlayerOv from "./player/PlayerOv"
+import { useNavigate } from "react-router-dom";
 const story = [
   {
     text: "Welcome... You found my virtual world!",
@@ -7,20 +11,19 @@ const story = [
     {
     text: " This project demonstrates network systems & interactive UI logic★",
   },
-  {
-    text: "To Enter my main system of data/cv etc/ U have to play game and i created algorithm map for you (arrow/orshine brigh)",
-  },
-  {
-    text: "To open START:443 BTN you have to connect to sopos terminal by using command + password",
-  },
+
+
     {
     text: "start with exploring btns",
   },
 ];
 
 export default function StoryOv({ onClose }) {
+const navigate = useNavigate();
   const [step, setStep] = useState(0);
   const [input, setInput] = useState("");
+const [sopoOpen, setSopoOpen] = useState(false);
+const [playerOpen, setPlayerOpen] = useState(false);
 
   const current = story[step];
 
@@ -64,9 +67,9 @@ export default function StoryOv({ onClose }) {
       onTouchEnd={handleEnd}
     >
       {/* 👤 Character */}
-      <div className="absolute left-[9%] top-1/2">
+      <div className="absolute left-[9%] top-[22%]">
         <img
-          src="/player/sccaaa.png"
+          src="/player/sc_mask.png"
           alt="me"
           className="w-80 "
         />
@@ -86,21 +89,30 @@ export default function StoryOv({ onClose }) {
         )}
 
         {/* ⬅️➡️ Navigation */}
-        <div className="mt-5 flex justify-center gap-6">
+        <div className="mt-5 flex justify-between">
           <button
             onClick={prev}
-            className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-lg transition"
+            className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700  transition"
           >
             {"<"}
           </button>
           <button
             onClick={next}
-            className="px-4 py-2 bg-red-600 hover:bg-red-500 rounded-lg transition"
+            className="px-4 py-2 bg-red-600 hover:bg-red-500  transition"
           >
             {">"}
           </button>
         </div>
       </div>
-    </div>
+<PlayerBtn onClick={() => setPlayerOpen(true)} />
+<PlayerOv
+  open={playerOpen}
+  setOpen={setPlayerOpen}
+onComplete={() => navigate("/algmap")}
+/>
+
+
+  <SoposFBtn setOpen={setSopoOpen} />
+<SoposFTerm open={sopoOpen} setOpen={setSopoOpen} />    </div>
   );
 }

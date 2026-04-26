@@ -1,22 +1,20 @@
-import React from 'react'
+import React from "react";
 
-const PlayerBtn = ({onClick}) => {
+const PlayerBtn = ({ onClick }) => {
   return (
-    <div>
-        <button
-          onClick={onClick}
-          className="
-            fixed bottom-2 right-[30%] -translate-x-1/2
-            z-[9999]
-            px-4 py-2
-            
-            text-[#ff0033]
-            font-mono text-5xl
-           ">
-        𖨆
-        </button>
-     </div>
-  )
-}
+    <button
+      onClick={onClick}
+      className="
+        fixed bottom-2 right-[6%] -translate-x-1/2
+        z-[999]
+        px-4 py-2
+        text-[#ff0033]
+        font-mono text-5xl
+      "
+    >
+      ⚡︎
+    </button>
+  );
+};
 
-export default PlayerBtn
+export default PlayerBtn;
