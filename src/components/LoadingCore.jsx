@@ -5,7 +5,7 @@ import { on } from "./network/terminal/eventBus";
 import LContent from "./load/LContent";
 import StartSection from "./load/StartSection";
 import Warning from "./load/Warning";
-
+import StoryOv from "./algorithm/StoryOv";
 const LoadingCore = ({ onFinish }) => {
   const { startMusic } = useAudio();
 
@@ -13,7 +13,7 @@ const LoadingCore = ({ onFinish }) => {
   const [started, setStarted] = useState(false);
   const [showButton, setShowButton] = useState(false);
   const [showWarning, setShowWarning] = useState(false);
-
+const [storyOpen, setStoryOpen] = useState(false);
   // unlock listener
   useEffect(() => {
     const unsubscribe = on("CONNECT_SOPO", () => {
@@ -70,11 +70,17 @@ const LoadingCore = ({ onFinish }) => {
         />
       )}
 
-      {/* WARNING MODULE */}
-      {showWarning && (
-        <Warning onAccept={() => setShowWarning(false)} />
-      )}
-
+{showWarning && (
+  <Warning
+    onAccept={() => {
+      setShowWarning(false);
+      setStoryOpen(true); // 🚀 open story after accept
+    }}
+  />
+)}
+{storyOpen && (
+  <StoryOv onClose={() => setStoryOpen(false)} />
+)}
     </div>
   );
 };

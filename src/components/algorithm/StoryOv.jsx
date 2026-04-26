@@ -2,18 +2,23 @@ import { useState } from "react";
 
 const story = [
   {
-    text: "Welcome... You found my world.",
+    text: "Welcome... You found my virtual world!",
+  },
+    {
+    text: " This project demonstrates network systems & interactive UI logic★",
   },
   {
-    text: "To enter, solve this: Reverse 'hello'",
-    task: { answer: "olleh" },
+    text: "To Enter my main system of data/cv etc/ U have to play game and i created algorithm map for you (arrow/orshine brigh)",
   },
   {
-    text: "Good. You may proceed.",
+    text: "To open START:443 BTN you have to connect to sopos terminal by using command + password",
+  },
+    {
+    text: "start with exploring btns",
   },
 ];
 
-export default function StoryOv() {
+export default function StoryOv({ onClose }) {
   const [step, setStep] = useState(0);
   const [input, setInput] = useState("");
 
@@ -52,23 +57,23 @@ export default function StoryOv() {
 
   return (
     <div
-      className="fixed inset-0 bg-black/80 flex items-center justify-center"
+      className="fixed inset-0 bg-black flex items-center justify-center z-[1000]"
       onMouseDown={handleStart}
       onMouseUp={handleEnd}
       onTouchStart={handleStart}
       onTouchEnd={handleEnd}
     >
       {/* 👤 Character */}
-      <div className="absolute left-10 bottom-10">
+      <div className="absolute left-[9%] top-1/2">
         <img
-          src="/assets/scarlet.jpg"
+          src="/assets/scarlet_game.png"
           alt="me"
-          className="w-32 rounded-xl shadow-lg"
+          className="w-80 "
         />
       </div>
 
       {/* 💬 Story Box */}
-      <div className="bg-zinc-900 text-white p-6 rounded-2xl w-[420px] text-center shadow-2xl border border-zinc-700">
+      <div className="bg-black text-white p-6  w-[420px]  h-[200px] text-center shadow-2xl border border-[#ff0033]">
         <p className="text-lg leading-relaxed">{current.text}</p>
 
         {current.task && (
@@ -90,7 +95,7 @@ export default function StoryOv() {
           </button>
           <button
             onClick={next}
-            className="px-4 py-2 bg-purple-600 hover:bg-purple-500 rounded-lg transition"
+            className="px-4 py-2 bg-red-600 hover:bg-red-500 rounded-lg transition"
           >
             {">"}
           </button>

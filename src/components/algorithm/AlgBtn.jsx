@@ -4,13 +4,15 @@ const AlgBtn = ({ onClick }) => {
   return (
     <button
       onClick={onClick}
-      className="fixed bottom-6 right-24 z-[9999]
-                 bg-black border border-purple-500
-                 text-purple-400 px-4 py-2 rounded-lg
-                 hover:bg-purple-500 hover:text-black
-                 transition shadow-lg"
-    >
-      alg.exe
+      className="
+        fixed bottom-2 right-[20%] -translate-x-1/2
+        z-[9999]
+        px-4 py-2
+        
+        text-[#ff0033]
+        font-mono text-5xl
+       ">
+    ✩
     </button>
   );
 };

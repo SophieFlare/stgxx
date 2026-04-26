@@ -16,6 +16,10 @@ import AdminTerminal from "./admin/AdminTerminal";
 import StoryOv from "../algorithm/StoryOv";
 import AlgBtn from "../algorithm/AlgBtn"; // ✅ ADD THIS
 
+import MapBtn from "../algorithm/MapBtn";
+import AlgMap from "../algorithm/AlgMap";
+import PlayerOv from "../algorithm/PlayerOv";
+import PlayerBtn from "../algorithm/PlayerBtn";
 const RootPanel = () => {
   const [monitorOpen, setMonitorOpen] = useState(false);
   const [sopoOpen, setSopoOpen] = useState(false);
@@ -31,8 +35,9 @@ const RootPanel = () => {
   const [adminUnlocked, setAdminUnlocked] = useState(false);
 
   // 🧠 STORY STATE
+    const [playerOpen, setPlayerOpen] = useState(false);
   const [storyOpen, setStoryOpen] = useState(false);
-
+  const [mapOpen, setMapOpen] = useState(false);
   // auto open system monitor
   useEffect(() => {
     setMonitorOpen(true);
@@ -114,6 +119,23 @@ const RootPanel = () => {
         <StoryOv onClose={() => setStoryOpen(false)} />
       )}
 
+  <MapBtn 
+  onClick={() => setMapOpen((prev) => !prev)} 
+  active={mapOpen}
+/>
+      {mapOpen && (
+        <AlgMap onClose={() => setMapOpen(false)} />
+      )}
+
+          
+<PlayerBtn 
+  onClick={() => setPlayerOpen((prev) => !prev)} 
+  active={playerOpen}
+/>
+
+{playerOpen && (
+  <PlayerOv onClose={() => setPlayerOpen(false)} />
+)}
     </div>
   );
 };
