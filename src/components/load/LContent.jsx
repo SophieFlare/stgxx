@@ -73,6 +73,7 @@ useEffect(() => {
 
   return (
     <>
+    
   <h1
   ref={titleRef}
   className="text-8xl font-mono font-bold text-[#ff0033]

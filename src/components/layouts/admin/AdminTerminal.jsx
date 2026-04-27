@@ -16,7 +16,7 @@ if (cmd === "bypass666") {
   sessionStorage.setItem("loaded", "true");
 
   setTimeout(() => {
-    window.location.href = "/"; // 🔥 HARD REDIRECT FIX
+    window.location.href = "/home"; // 🔥 HARD REDIRECT FIX
   }, 400);
 } else {
       setLogs((p) => [...p, "ACCESS DENIED ✖"]);
