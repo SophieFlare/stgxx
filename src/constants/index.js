@@ -28,7 +28,7 @@ import {
 } from "../assets";
 
 export const navLinks = [
-  { id: "home", title: "// HOME", type: "route", path: "/" },
+  { id: "home", title: "// HOME", type: "route", path: "/home" },
   { id: "itSupport", title: "// IT", type: "route", path: "/it/itSupport" },
  { id: "projectss", title: "// PROJECTS", type: "route", path: "/pages/projectss" },
   

@@ -12,7 +12,7 @@ const StartBtn = ({ unlocked = false, started = false, onClick }) => {
 
       {/* BUTTON */}
       <button
-        onClick={() => unlocked && !started && onClick?.()}
+    onClick={() => unlocked && !started && onClick?.()}
         disabled={!unlocked || started}
         className={`
           px-5 py-3 border-2 rounded-lg font-mono transition-all

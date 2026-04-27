@@ -1,15 +1,21 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import TerminalLogs from "./TerminalLogs";
 import TerminalBoot from "./TerminalBoot";
 import BinaryOverlay from "./binary/components/BinaryOverlay";
 import BinaryWindow from "./binary/components/BinaryWindow";
 
 const UserTerminal = ({ onClose, booted, setBooted }) => {
-  // ✅ controlled by parent
-  const [booting, setBooting] = useState(!booted);
+  const booting = !booted;
 
   const [binaryActive, setBinaryActive] = useState(false);
   const [showBinaryWindow, setShowBinaryWindow] = useState(false);
+
+  const hasBootedRef = useRef(false);
+
+  useEffect(() => {
+    if (booted || hasBootedRef.current) return;
+    hasBootedRef.current = true;
+  }, [booted]);
 
   useEffect(() => {
     window.__triggerBinaryChaos = () => {
@@ -33,20 +39,22 @@ const UserTerminal = ({ onClose, booted, setBooted }) => {
   return (
     <div className="relative">
 
+      {/* BOOT */}
       {booting ? (
         <TerminalBoot
           onFinish={() => {
-            setBooting(false);
             setBinaryActive(false);
-            setBooted(true); // ✅ persist in RootPanel
+            setBooted(true); // ✅ ONLY THIS MATTERS
           }}
         />
       ) : (
         <TerminalLogs onClose={onClose} />
       )}
 
+      {/* CHAOS OVERLAY */}
       {binaryActive && <BinaryOverlay />}
 
+      {/* POPUP WINDOW */}
       {showBinaryWindow && (
         <BinaryWindow
           onClose={() => {
@@ -56,6 +64,7 @@ const UserTerminal = ({ onClose, booted, setBooted }) => {
           }}
         />
       )}
+
     </div>
   );
 };

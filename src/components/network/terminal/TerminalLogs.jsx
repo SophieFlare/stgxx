@@ -73,7 +73,7 @@ const TerminalLogs = ({ onClose }) => {
       </div>
 
       {/* OUTPUT */}
-      <div className="h-[480px] overflow-y-auto px-5 py-3 text-[#ff0033] space-y-1 bg-black/90 text-[11px] leading-[1.25] scrollbar-thin scrollbar-thumb-[#ff0033]/40">
+      <div className="h-[380px] overflow-y-auto px-5 py-3 text-[#ff0033] space-y-1 bg-black/90 text-[11px] leading-[1.25] scrollbar-thin scrollbar-thumb-[#ff0033]/40">
 
         {/* faint glitch glow layer */}
         <div className="absolute inset-0 pointer-events-none opacity-[0.03] bg-[radial-gradient(#ff0033_1px,transparent_1px)] bg-[size:4px_4px]" />

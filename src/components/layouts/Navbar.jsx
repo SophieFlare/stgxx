@@ -27,7 +27,7 @@ const [hoveredSection, setHoveredSection] = useState(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
 
     // soft navigation (prevents weird remount feel)
-    navigate("/");
+    navigate("/home");
   };
 
   return (

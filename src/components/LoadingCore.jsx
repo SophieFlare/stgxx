@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { useAudio } from "./ui/devices/audio/AudiotContext";
 import { on } from "./network/terminal/eventBus";
-
+import { useNavigate } from "react-router-dom";
 import LContent from "./load/LContent";
 import StartSection from "./load/StartSection";
 import Warning from "./load/Warning";
@@ -16,7 +16,7 @@ const LoadingCore = ({ onFinish }) => {
 
   const [showWarning, setShowWarning] = useState(false);
   const [storyOpen, setStoryOpen] = useState(false);
-
+const navigate = useNavigate();
   // unlock listener
   useEffect(() => {
     const unsubscribe = on("CONNECT_SOPO", () => {
@@ -60,19 +60,22 @@ const LoadingCore = ({ onFinish }) => {
     return () => clearTimeout(timer);
   }, []);
 
-  const handleStart = async () => {
-    if (!startUnlocked || started) return;
+const handleStart = async () => {
+  if (!startUnlocked || started) return;
 
-    setStarted(true);
+  setStarted(true);
+  setShowButton(false);
 
-    try {
-      await startMusic();
-    } catch (err) {
-      console.error(err);
-    }
+  try {
+    await startMusic();
+  } catch (err) {
+    console.error(err);
+  }
 
-    onFinish?.();
-  };
+  setTimeout(() => {
+    navigate("/home"); // 🚀 OPEN HOME PAGE
+  }, 300);
+};
 
   return (
     <div className="bg-black min-h-screen flex flex-col justify-center items-center">
