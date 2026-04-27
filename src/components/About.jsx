@@ -1,8 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import "../styles/introduction.css";
-import { initAllGlitch, update } from "../utils/helloWorld";
 import akamePfp from "../assets/sopooooo.jpg";
-import GlitchText from "./atoms/GlitchText";
 import Scanner from "./ui/device/Scanner";
 
 const About = () => {
@@ -16,7 +14,6 @@ const About = () => {
   const [warningFlash, setWarningFlash] = useState(false);
   const [panelActivated, setPanelActivated] = useState(true);
 
-  // ✅ NEW VIRUS POPUPS
   const [virusPopups, setVirusPopups] = useState([]);
 
   const terminalRef = useRef(null);
@@ -30,9 +27,6 @@ const About = () => {
 
   /* ---------------- BOOT LOGS ---------------- */
   useEffect(() => {
-    initAllGlitch();
-    update();
-
     const bootLines = [
       "[*] Initializing secure environment...",
       "[*] Loading cyber modules...",
@@ -62,23 +56,12 @@ const About = () => {
       "!! SECURITY BREACH DETECTED !!",
       `Unauthorized user: ${username || "unknown"}`,
       "Injecting defense protocol...",
-      "██▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒▒",
       "Bypassing firewall...",
       "Accessing kernel memory...",
-      "0xFF23A1 :: corruption detected",
-      "0xFF23A2 :: override engaged",
-      "SYSTEM ERROR: STACK OVERFLOW",
-      "Attempting containment...",
+      "SYSTEM ERROR",
       "Containment FAILED",
-      "████ VIRUS.EXE EXECUTING ████",
-      ">>> rewriting sectors...",
-      ">>> injecting payload...",
-      ">>> root access compromised",
-      "ALERT ALERT ALERT ALERT",
-      ".... .... .... ....",
-      "purge --force --all",
+      "VIRUS.EXE EXECUTING",
       "Cleaning...",
-      "Restoring system...",
       "System stabilized.",
     ];
 
@@ -99,7 +82,6 @@ const About = () => {
   const handleAuthentication = () => {
     if (!username) return;
 
-    // 🔴 SINGLE FLASH ONLY
     setFlash(true);
     setWarningFlash(true);
 
@@ -110,21 +92,20 @@ const About = () => {
       setTerminalOpen(true);
       setVirusTriggered(true);
 
-      // 🔴 VIRUS POPUPS (2 RANDOM WINDOWS)
-   setVirusPopups([
-  {
-    id: 1,
-    text: "WARNING: UNKNOWN PROCESS DETECTED",
-    x: Math.random() * 70 + "%",
-    y: 30 + Math.random() * 50 + "%", // 👈 starts BELOW 30%
-  },
-  {
-    id: 2,
-    text: "MALWARE SIGNATURE FOUND IN MEMORY",
-    x: Math.random() * 70 + "%",
-    y: 30 + Math.random() * 50 + "%", // 👈 same rule
-  },
-]);
+      setVirusPopups([
+        {
+          id: 1,
+          text: "WARNING: UNKNOWN PROCESS DETECTED",
+          x: Math.random() * 70 + "%",
+          y: 30 + Math.random() * 50 + "%",
+        },
+        {
+          id: 2,
+          text: "MALWARE SIGNATURE FOUND IN MEMORY",
+          x: Math.random() * 70 + "%",
+          y: 30 + Math.random() * 50 + "%",
+        },
+      ]);
     }, 1000);
   };
 
@@ -137,11 +118,9 @@ const About = () => {
   }));
 
   return (
-    <section
-      id="about"
-      className="relative w-full min-h-screen flex items-center justify-center overflow-hidden"
-    >
-      {/* FLOATING RED NODES */}
+    <section className="relative w-full min-h-screen flex items-center justify-center overflow-hidden">
+
+      {/* FLOATING NODES */}
       {nodes.map((n) => (
         <div
           key={n.id}
@@ -173,27 +152,22 @@ const About = () => {
 
         {/* LEFT */}
         <div className="flex flex-col items-center md:items-start gap-5 md:w-1/3">
+
           <img
             src={akamePfp}
             className="rounded-full w-52 h-52 border-4 border-[#ff0033] shadow-[0_0_20px_#ff0033]"
           />
 
-       <h1 className="text-5xl font-bold text-[#ff0033] whitespace-nowrap">
-  <GlitchText>HELLO_WORLD.exe</GlitchText>
-</h1>
-<div className="glow-red flex flex-col space-y-3">
-  <p className="font-mono text-[#ff0033]/80">
-    → Networking Systems Initialized
-  </p>
+          {/* NORMAL H1 (FIXED) */}
+          <h1 className="text-5xl font-bold text-[#ff0033] tracking-wider">
+            HELLO_WORLD.exe
+          </h1>
 
-  <p className="font-mono text-[#ff0033]/80">
-    → Programming Modules Active
-  </p>
-
-  <p className="font-mono text-[#ff0033]/80">
-    → Secure Channel Established
-  </p>
-</div>
+          <div className="glow-red flex flex-col space-y-3">
+            <p className="font-mono text-[#ff0033]/80">→ Networking Systems Initialized</p>
+            <p className="font-mono text-[#ff0033]/80">→ Programming Modules Active</p>
+            <p className="font-mono text-[#ff0033]/80">→ Secure Channel Established</p>
+          </div>
         </div>
 
         {/* RIGHT PANEL */}
@@ -230,9 +204,7 @@ const About = () => {
               className="h-60 overflow-y-auto text-sm space-y-1"
             >
               {terminalOutput.map((line, i) => (
-                <p key={i} className="animate-pulse">
-                  {line}
-                </p>
+                <p key={i}>{line}</p>
               ))}
             </div>
           </div>
@@ -240,25 +212,14 @@ const About = () => {
 
         <Scanner />
 
-        {/* 🔴 VIRUS POPUPS */}
+        {/* POPUPS */}
         {virusPopups.map((p) => (
           <div
             key={p.id}
             className="fixed w-[260px] bg-black border border-[#ff0033] text-[#ff0033] font-mono p-3 shadow-[0_0_20px_#ff0033] z-[99999]"
             style={{ top: p.y, left: p.x }}
           >
-            <div className="flex justify-between text-xs mb-2">
-              <span>VIRUS_ALERT.exe</span>
-              <button
-                onClick={() =>
-                  setVirusPopups((prev) => prev.filter((x) => x.id !== p.id))
-                }
-              >
-                ✕
-              </button>
-            </div>
-
-            <p className="text-sm animate-pulse">{p.text}</p>
+            <p>{p.text}</p>
           </div>
         ))}
       </div>
