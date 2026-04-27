@@ -7,17 +7,16 @@ import StartSection from "./load/StartSection";
 import Warning from "./load/Warning";
 import StoryOv from "./algorithm/StoryOv";
 
-
 const LoadingCore = ({ onFinish }) => {
   const { startMusic } = useAudio();
 
   const [startUnlocked, setStartUnlocked] = useState(false);
   const [started, setStarted] = useState(false);
   const [showButton, setShowButton] = useState(false);
-  
-  const [showWarning, setShowWarning] = useState(false);
 
-const [storyOpen, setStoryOpen] = useState(false);
+  const [showWarning, setShowWarning] = useState(false);
+  const [storyOpen, setStoryOpen] = useState(false);
+
   // unlock listener
   useEffect(() => {
     const unsubscribe = on("CONNECT_SOPO", () => {
@@ -27,16 +26,18 @@ const [storyOpen, setStoryOpen] = useState(false);
     return () => unsubscribe();
   }, []);
 
-useEffect(() => {
-  window.__closeStory = () => {
-    setStoryOpen(false);
-  };
+  // story close bridge
+  useEffect(() => {
+    window.__closeStory = () => {
+      setStoryOpen(false);
+    };
 
-  return () => {
-    delete window.__closeStory;
-  };
-}, []);
-  // show button after boot delay
+    return () => {
+      delete window.__closeStory;
+    };
+  }, []);
+
+  // start button delay
   useEffect(() => {
     const t = setTimeout(() => {
       setShowButton(true);
@@ -44,17 +45,20 @@ useEffect(() => {
 
     return () => clearTimeout(t);
   }, []);
-useEffect(() => {
-  const accepted = localStorage.getItem("warningAccepted");
 
-  if (!accepted) {
-    const t = setTimeout(() => {
+  // ⚠️ WARNING (SESSION ONLY)
+  useEffect(() => {
+    const seen = sessionStorage.getItem("warningSeen");
+
+    if (seen) return;
+
+    const timer = setTimeout(() => {
       setShowWarning(true);
-    }, 5000);
+      sessionStorage.setItem("warningSeen", "true"); // mark for this session only
+    }, 2500);
 
-    return () => clearTimeout(t);
-  }
-}, []);
+    return () => clearTimeout(timer);
+  }, []);
 
   const handleStart = async () => {
     if (!startUnlocked || started) return;
@@ -71,12 +75,10 @@ useEffect(() => {
   };
 
   return (
-    <div className="bg-black min-h-screen flex flex-col justify-center items-center ">
+    <div className="bg-black min-h-screen flex flex-col justify-center items-center">
 
-      {/* TEXT MODULE */}
       <LContent />
 
-      {/* START MODULE */}
       {showButton && (
         <StartSection
           unlocked={startUnlocked}
@@ -85,18 +87,19 @@ useEffect(() => {
         />
       )}
 
-{showWarning && (
- <Warning
-  onAccept={() => {
-    localStorage.setItem("warningAccepted", "true"); // 🔥 persist forever
-    setShowWarning(false);
-    setStoryOpen(true);
-  }}
-/>
-)}
-{storyOpen && (
-  <StoryOv onClose={() => setStoryOpen(false)} />
-)}
+      {showWarning && (
+        <Warning
+          onAccept={() => {
+            setShowWarning(false);
+            setStoryOpen(true);
+          }}
+        />
+      )}
+
+      {storyOpen && (
+        <StoryOv onClose={() => setStoryOpen(false)} />
+      )}
+
     </div>
   );
 };

@@ -54,7 +54,6 @@ const RootPanel = () => {
 
   return (
     <div>
-
       {monitorOpen && (
         <SystemMonitor onClose={() => setMonitorOpen(false)} />
       )}

@@ -27,6 +27,10 @@ const TypingLine = ({ text, delay = 0 }) => {
   return <span>{display}</span>;
 };
 
+
+
+
+
 export default function SystemMonitor() {
   const [monitorOpen, setMonitorOpen] = useState(false);
   const [scannerOpen, setScannerOpen] = useState(false);
@@ -91,17 +95,18 @@ export default function SystemMonitor() {
 
   return (
   <>
+  <div className="">
   {/* FLOATING SYSTEM BUTTON */}
   {!monitorOpen && (
     <div
       onClick={openMonitor}
-      className="fixed top-[37%] right-0 z-50 flex flex-col items-center
+      className="fixed top-[37%] right-0 z-[9999] flex flex-col items-center
       bg-[#ff003322] hover:bg-[#ff003355]
       text-[#ff0033] font-bold
       w-10 py-12   /* 👈 tall + thin */
       rounded-l-xl border border-[#ff0033]
       shadow-[0_0_15px_#ff0033]
-      backdrop-blur-sm cursor-pointer"
+      backdrop-blur-sm cursor-pointer "
     >
         <div className="text-center mb-2">
 
@@ -120,7 +125,7 @@ export default function SystemMonitor() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-2"
+            className="fixed inset-0  z-[9999] flex items-center justify-center bg-black/70 backdrop-blur-sm p-2"
           >
             <motion.div
               initial={{ scale: 0.9, opacity: 0 }}
@@ -205,7 +210,7 @@ export default function SystemMonitor() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black backdrop-blur-sm p-2"
+            className="fixed inset-0  z-[999999] flex items-center justify-center bg-black backdrop-blur-sm p-2"
           >
             <motion.div
               initial={{ scale: 0.9 }}
@@ -236,6 +241,7 @@ export default function SystemMonitor() {
           </motion.div>
         )}
       </AnimatePresence>
+      </div>
     </>
   );
 }
