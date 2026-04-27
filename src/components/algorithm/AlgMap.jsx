@@ -1,11 +1,11 @@
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import PcBg from "./PcBg";
-
+import Players from "./player/Players";
 const nodes = [
   { id: 1, x: 5, y: 40, label: "START", desc: "Initialize system", instructions: ["▶ Begin journey", "▶ Create / customize player", "▶ Unlock map access"] },
   { id: 2, x: 20, y: 17, label: "BOOT", desc: "System boot", instructions: ["▶ Boot terminal", "▶ Learn basic commands", "▶ Prepare environment"] },
-  { id: 3, x: 40, y: 65, label: "NMAP", desc: "Scan network", instructions: ["▶ Scan open ports", "▶ Find hidden service", "▶ Discover target IP"] },
+  { id: 3, x: 40, y: 55, label: "NMAP", desc: "Scan network", instructions: ["▶ Scan open ports", "▶ Find hidden service", "▶ Discover target IP"] },
   { id: 4, x: 45, y: 25, label: "PORTFOLIO", desc: "Build identity", instructions: ["▶ Create portfolio", "▶ Showcase skills", "▶ Unlock reputation"] },
   { id: 5, x: 60, y: 42, label: "HOME", desc: "Base system", instructions: ["▶ Access home system", "▶ Store data", "▶ Upgrade tools"] },
   { id: 6, x: 72, y: 25, label: "IT SUPPORT", desc: "Diagnostics", instructions: ["▶ Fix system issues", "▶ Analyze logs", "▶ Restore services"] },
@@ -27,16 +27,7 @@ export default function AlgMap({ onClose }) {
 
   const player = JSON.parse(localStorage.getItem("player") || "null");
 
-  const avatarMap = {
-    male: "/player/malee.png",
-    female: "/player/femaleeee.png",
-  };
-
-  const petMap = {
-    drone: "/player/pets/dog.jpg",
-    cat: "/player/pets/cat.jpg",
-    wolf: "/player/pets/b.jpg",
-  };
+  
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -164,44 +155,8 @@ export default function AlgMap({ onClose }) {
         ))}
 
         {/* PLAYER */}
-{player && (
-  <div className="absolute bottom-0 right-0 z-[9999]">
-    <div className="relative translate-x-[16%]">
 
-      {/* PLAYER */}
-      <img
-        src={avatarMap[player.gender]}
-        className="w-80 h-80 object-contain"
-      />
-
-      {/* PET (bottom-left of player) */}
-      <img
-        src={petMap[player.pet]}
-        className="w-24 h-24 object-contain absolute bottom-0 left-0"
-      />
-
-    </div>
-  </div>
-)}
-
-<div className="absolute bottom-0 left-0 z-[9999]">
-  <div className="relative -translate-x-[16%]">
-
-    {/* PLAYER */}
-    <img
-      src="/player/sc_mirrored.png"
-      className="w-80 h-80 object-contain"
-    />
-
-    {/* PET (bottom-right of player) */}
-    <img
-      src="/player/pets/kot.png"
-      className="w-32 h-32 object-contain absolute bottom-0 right-0"
-    />
-
-  </div>
-</div>
-
+<Players player={player} />
 
  </div>
       {/* SCAN ANIMATION */}
