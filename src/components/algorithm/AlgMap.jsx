@@ -1,18 +1,24 @@
 import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
+import PcBg from "./PcBg";
 
 const nodes = [
   { id: 1, x: 5, y: 40, label: "START", desc: "Initialize system", instructions: ["▶ Begin journey", "▶ Create / customize player", "▶ Unlock map access"] },
   { id: 2, x: 20, y: 17, label: "BOOT", desc: "System boot", instructions: ["▶ Boot terminal", "▶ Learn basic commands", "▶ Prepare environment"] },
   { id: 3, x: 40, y: 65, label: "NMAP", desc: "Scan network", instructions: ["▶ Scan open ports", "▶ Find hidden service", "▶ Discover target IP"] },
-  { id: 4, x: 55, y: 35, label: "PORTFOLIO", desc: "Build identity", instructions: ["▶ Create portfolio", "▶ Showcase skills", "▶ Unlock reputation"] },
-  { id: 5, x: 70, y: 60, label: "HOME", desc: "Base system", instructions: ["▶ Access home system", "▶ Store data", "▶ Upgrade tools"] },
-  { id: 6, x: 82, y: 35, label: "IT SUPPORT", desc: "Diagnostics", instructions: ["▶ Fix system issues", "▶ Analyze logs", "▶ Restore services"] },
-  { id: 7, x: 92, y: 55, label: "CV", desc: "Career profile", instructions: ["▶ Build CV", "▶ Unlock job missions", "▶ Gain experience"] },
-  { id: 8, x: 96, y: 25, label: "FINAL", desc: "Final challenge", instructions: ["▶ Full system breach", "▶ Combine all skills", "▶ Complete storyline"] },
+  { id: 4, x: 45, y: 25, label: "PORTFOLIO", desc: "Build identity", instructions: ["▶ Create portfolio", "▶ Showcase skills", "▶ Unlock reputation"] },
+  { id: 5, x: 60, y: 42, label: "HOME", desc: "Base system", instructions: ["▶ Access home system", "▶ Store data", "▶ Upgrade tools"] },
+  { id: 6, x: 72, y: 25, label: "IT SUPPORT", desc: "Diagnostics", instructions: ["▶ Fix system issues", "▶ Analyze logs", "▶ Restore services"] },
+  { id: 7, x: 92, y: 45, label: "CV", desc: "Career profile", instructions: ["▶ Build CV", "▶ Unlock job missions", "▶ Gain experience"] },
+    { id: 9, x: 82, y: 35, label: "PROJECTS", desc: "Webs", instructions: ["▶ Build CV", "▶ Unlock job missions", "▶ Gain experience"] },
+  
+  { id: 8, x: 96, y: 15, label: "FINAL", desc: "Final challenge", instructions: ["▶ Full system breach", "▶ Combine all skills", "▶ Complete storyline"] },
 ];
 
-const connections = [[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8]];
+const connections = [[1,2],[2,3],[3,4],[4,5],[5,6],[5,7],[7,8],[6,8],[5,9],[8,9]];
+
+
+
 
 export default function AlgMap({ onClose }) {
   const navigate = useNavigate();
@@ -59,18 +65,31 @@ export default function AlgMap({ onClose }) {
 
   return (
     <div className="fixed inset-0 z-[99999] flex bg-black overflow-hidden">
-
+<PcBg />
       {/* START BUTTON */}
-      <button
-        onClick={handleStart}
-        className="absolute bottom-16 left-1/2 -translate-x-1/2 z-[100000]
-             bg-red-600/80 px-6 py-2 rounded-lg
-             text-white tracking-wide
-             shadow-[0_0_20px_rgba(255,0,0,0.4)]
-             hover:bg-red-500 hover:scale-105 transition"
-      >
-        START
-      </button>
+{/* START BUTTON */}
+<button
+  onClick={handleStart}
+  className="absolute bottom-8 left-1/2 -translate-x-1/2 z-[100000]
+
+  px-10 py-4
+
+  text-[#ff0033] text-lg tracking-[0.3em] uppercase font-mono
+
+  border border-[#ff0033]
+  bg-black/60 backdrop-blur-md
+
+  shadow-[0_0_20px_rgba(255,0,51,0.5)]
+  hover:shadow-[0_0_35px_rgba(255,0,51,0.9)]
+
+  hover:scale-110 active:scale-95
+  transition-all duration-200
+
+  rounded-md
+"
+>
+  START
+</button>
 
       {/* MAP */}
       <div className="relative w-full h-full">
@@ -145,21 +164,46 @@ export default function AlgMap({ onClose }) {
         ))}
 
         {/* PLAYER */}
-        {player && (
-          <div className="absolute bottom-0 right-0 z-[9999] flex items-end">
-            <img src={petMap[player.pet]} className="w-24 h-24 object-contain " />
-            <img src={avatarMap[player.gender]} className="w-80 h-80 object-contain translate-x-16" />
-          </div>
-        )}
+{player && (
+  <div className="absolute bottom-0 right-0 z-[9999]">
+    <div className="relative translate-x-[16%]">
 
-        {/* SOPOS */}
-        <div className="absolute bottom-0 left-0 z-[9999] flex items-end gap-3">
-          <img src="/player/scarlet_mi.png" className="w-80 h-80 object-contain -translate-x-16" />
-          <img src="/player/pets/kot.jpg" className="w-24 h-24 object-contain -translate-x-6" />
-        </div>
+      {/* PLAYER */}
+      <img
+        src={avatarMap[player.gender]}
+        className="w-80 h-80 object-contain"
+      />
 
-      </div>
+      {/* PET (bottom-left of player) */}
+      <img
+        src={petMap[player.pet]}
+        className="w-24 h-24 object-contain absolute bottom-0 left-0"
+      />
 
+    </div>
+  </div>
+)}
+
+<div className="absolute bottom-0 left-0 z-[9999]">
+  <div className="relative -translate-x-[16%]">
+
+    {/* PLAYER */}
+    <img
+      src="/player/sc_mirrored.png"
+      className="w-80 h-80 object-contain"
+    />
+
+    {/* PET (bottom-right of player) */}
+    <img
+      src="/player/pets/kot.png"
+      className="w-32 h-32 object-contain absolute bottom-0 right-0"
+    />
+
+  </div>
+</div>
+
+
+ </div>
       {/* SCAN ANIMATION */}
       <style>
         {`

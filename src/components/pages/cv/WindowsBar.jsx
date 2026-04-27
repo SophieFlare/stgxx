@@ -49,7 +49,7 @@ const WindowsBar = () => {
 
   {/* HOME */}
   <Link
-    to="/"
+    to="/home"
     onClick={() => setStartOpen(false)}
     className="px-3 py-2 flex items-center gap-2 text-[#ff0033] hover:bg-[#ff0033]/10 hover:text-white transition"
   >

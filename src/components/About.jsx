@@ -1,7 +1,7 @@
 import { useEffect, useState, useRef } from "react";
 import "../styles/introduction.css";
 import { initAllGlitch, update } from "../utils/helloWorld";
-import akamePfp from "../assets/scarlet.jpg";
+import akamePfp from "../assets/sopooooo.jpg";
 import GlitchText from "./atoms/GlitchText";
 import Scanner from "./ui/device/Scanner";
 

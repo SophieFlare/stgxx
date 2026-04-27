@@ -4,37 +4,31 @@ import GlitchText from "./atoms/GlitchText";
 
 import { styles } from "../styles";
 
-import {
-  reactjs,
-  nodejs,
-  threejs,
-  tailwind,
-  figma,
-} from "../assets";
+
 const highlights = [
   {
     text: "Analysis, debugging, and structured solution building.",
     name: "Problem Solving",
     title: "Core",
-    avatarImg: nodejs,
+    avatarImg: "/assets/icon-pics/1.jpg",
   },
   {
     text: "Discipline, structure, stability in development workflow.",
     name: "Discipline",
     title: "Workflow",
-    avatarImg: tailwind,
+    avatarImg: "/assets/icon-pics/2.jpg",
   },
   {
     text: "Researching and fixing technical/system issues.",
     name: "Research",
     title: "Mindset",
-    avatarImg: reactjs,
+    avatarImg: "/assets/icon-pics/3.jpg",
   },
   {
     text: "Planning, visualization, and algorithm thinking.",
     name: "System Thinking",
     title: "Architecture",
-    avatarImg: threejs,
+    avatarImg: "/assets/icon-pics/4.jpg",
   },
 ];
 const Skills = () => {

@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { ComputersCanvas } from "./canvas";
 import GlitchText from "./atoms/GlitchText";
 import "../styles/hero.css";
-import sopo from "../assets/sopooo.jpg";
+import sopo from "../assets/sopooooo.jpg";
 
 const Hero = () => {
   const [systemStats, setSystemStats] = useState({

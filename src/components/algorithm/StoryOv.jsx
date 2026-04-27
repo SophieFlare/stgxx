@@ -60,14 +60,14 @@ const [playerOpen, setPlayerOpen] = useState(false);
 
   return (
     <div
-      className="fixed inset-0 bg-black flex items-center justify-center z-[1000]"
+      className="fixed inset-0 bg-black flex items-center justify-center z-[1000]  left-10"
       onMouseDown={handleStart}
       onMouseUp={handleEnd}
       onTouchStart={handleStart}
       onTouchEnd={handleEnd}
     >
       {/* 👤 Character */}
-      <div className="absolute left-[9%] top-[22%]">
+      <div className="absolute left-[12%] top-[22%]">
         <img
           src="/player/sc_mask.png"
           alt="me"
