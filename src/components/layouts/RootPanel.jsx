@@ -33,6 +33,7 @@ const RootPanel = () => {
   const [inboxOpen, setInboxOpen] = useState(false);
 
   const [mqttUnlocked, setMqttUnlocked] = useState(false);
+const [mqttOpen, setMqttOpen] = useState(false);
 
   const [adminOpen, setAdminOpen] = useState(false);
 
@@ -79,10 +80,15 @@ const RootPanel = () => {
         onOpenMqtt={() => {
           setInboxOpen(false);
           setMqttUnlocked(true);
+            setMqttOpen(true);
         }}
       />
 
-      <Mqtt locked={!mqttUnlocked} />
+    <Mqtt 
+  locked={!mqttUnlocked} 
+  open={mqttOpen} 
+  setOpen={setMqttOpen} 
+/>
 
       <AdminBtn onClick={() => setAdminOpen(true)} />
 

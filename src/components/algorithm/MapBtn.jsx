@@ -5,7 +5,7 @@ const MapBtn = ({ onClick }) => {
     <button
       onClick={onClick}
       className="
-        fixed bottom-2 right-[10%] -translate-x-1/2
+        fixed bottom-2 right-[8%] -translate-x-1/2
         z-[99]
         px-4 py-2
         

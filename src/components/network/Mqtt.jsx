@@ -1,14 +1,13 @@
 import React, { useState } from "react";
 
-const Mqtt = ({ locked = true }) => {
-  const [open, setOpen] = useState(false);
+const Mqtt = ({ locked, open, setOpen }) => {
   const [hovered, setHovered] = useState(false);
 
   return (
     <div className="fixed bottom-4 right-16 z-[9999] font-mono">
       <div className="relative flex flex-col items-end">
 
-        {/* PANEL */}
+        {/* PANEL (only when open) */}
         {open && !locked && (
           <div className="absolute bottom-full mb-2 w-[260px] border border-[#ff0033] bg-black/70 p-3 text-xs text-[#ff0033]/80 shadow-[0_0_20px_#ff0033]">
             
@@ -28,11 +27,11 @@ const Mqtt = ({ locked = true }) => {
         {/* HOVER INFO WHEN LOCKED */}
         {locked && hovered && (
           <div className="absolute bottom-full mb-2 w-[160px] text-center text-[10px] text-[#ff0033]/70 bg-black/80 border border-[#ff0033] p-2">
-            0 notifications
+            0 Notifications
           </div>
         )}
 
-        {/* BUTTON */}
+        {/* BUTTON (ALWAYS VISIBLE) */}
         <button
           onClick={() => {
             if (locked) return;

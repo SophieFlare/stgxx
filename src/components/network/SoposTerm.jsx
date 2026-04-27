@@ -52,7 +52,7 @@ const SoposTerm = ({ logs = [], open, setOpen }) => {
   const allLogs = [...logs, ...internalLogs];
 
   return (
-    <div className="fixed bottom-20 right-4 z-50 w-[320px] bg-black border border-red-600 p-3 font-mono text-xs shadow-[0_0_25px_rgba(255,0,0,0.5)]">
+    <div className="fixed bottom-20 right-4 z-[999999] w-[320px] bg-black border border-red-600 p-3 font-mono text-xs shadow-[0_0_25px_rgba(255,0,0,0.5)]">
 
       {/* HEADER */}
       <div className="text-[#ff0033] mb-2 tracking-widest flex justify-between items-center">

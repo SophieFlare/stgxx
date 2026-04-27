@@ -9,7 +9,7 @@ const AlgBtn = ({ onClick }) => {
         z-[9]
         px-4 py-2
         
-        text-[#ff0033]
+        text-[#000000]
         font-mono text-5xl
        ">
     ✩

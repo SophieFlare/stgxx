@@ -117,7 +117,7 @@ const Mail = ({ onClose, onNext }) => {
                 transition-all animate-pulse
               "
             >
-              NETCAT:666 ▶
+              NMAP:9999 ▶
             </button>
           )}
 

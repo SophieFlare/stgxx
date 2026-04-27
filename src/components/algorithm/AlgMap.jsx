@@ -14,7 +14,7 @@ const nodes = [
 
 const connections = [[1,2],[2,3],[3,4],[4,5],[5,6],[6,7],[7,8]];
 
-export default function AlgMap() {
+export default function AlgMap({ onClose }) {
   const navigate = useNavigate();
 
   const getNode = (id) => nodes.find((n) => n.id === id);
@@ -43,19 +43,22 @@ export default function AlgMap() {
   }, []);
 
   const handleStart = () => {
-    // safety cleanup for overlays
+    // 🔥 1. close Story if exists
     window.__closeStory?.();
 
-    // force small delay = smoother transition (important for React router)
+    // 🔥 2. close AlgMap if it's overlay
+    if (onClose) {
+      onClose();
+    }
+
+    // 🔥 3. navigate ALWAYS
     setTimeout(() => {
       navigate("/loadingcore", { replace: true });
-    }, 120);
+    }, 100);
   };
 
   return (
     <div className="fixed inset-0 z-[99999] flex bg-black overflow-hidden">
-
-      
 
       {/* START BUTTON */}
       <button
@@ -144,7 +147,7 @@ export default function AlgMap() {
         {/* PLAYER */}
         {player && (
           <div className="absolute bottom-0 right-0 z-[9999] flex items-end">
-            <img src={petMap[player.pet]} className="w-24 h-24 object-contain right-" />
+            <img src={petMap[player.pet]} className="w-24 h-24 object-contain " />
             <img src={avatarMap[player.gender]} className="w-80 h-80 object-contain translate-x-16" />
           </div>
         )}
